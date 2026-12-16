@@ -9,12 +9,12 @@
   const QUERY_NAME = 'UserReactionMoviesPage';
   // Kinopoisk public-profile website operation; keep the document unchanged.
   const WEBSITE_QUERY = "query UserReactionMoviesPage($isAuthorized: Boolean!, $socialAlias: String!, $includeTypes: [ReactionType!]!, $limit: Int!, $offset: Int!, $orderBy: MovieReactionsOrderBy, $supportedFilterTypes: [FilterType]!, $filters: FilterValuesInput, $singleSelectFiltersLimit: Int!, $singleSelectFiltersOffset: Int!) {\n  userProfileBySocialAlias(socialAlias: { socialAlias: $socialAlias }) {\n    ...SocialUserProfileId\n    userData {\n      movieReactions(\n        limit: $limit\n        offset: $offset\n        orderBy: $orderBy\n        includeTypes: $includeTypes\n        supportedFilterTypes: $supportedFilterTypes\n        filters: $filters\n      ) {\n        ...UserReactionMoviesAvailableFilters\n        items {\n          ...UserReaction\n          __typename\n        }\n        total\n        limit\n        offset\n        __typename\n      }\n      __typename\n    }\n    __typename\n  }\n}\n\nfragment UserReactionToggleFilter on BooleanFilter {\n  id\n  enabled\n  name {\n    russian\n    __typename\n  }\n  __typename\n}\n\nfragment UserReactionSingleSelectFilters on SingleSelectFilter {\n  id\n  name {\n    russian\n    __typename\n  }\n  hint {\n    russian\n    __typename\n  }\n  values(offset: $singleSelectFiltersOffset, limit: $singleSelectFiltersLimit) {\n    items {\n      name {\n        russian\n        __typename\n      }\n      selectable\n      value\n      __typename\n    }\n    __typename\n  }\n  __typename\n}\n\nfragment KpRatingValue on RatingValue {\n  value\n  isActive\n  count\n  __typename\n}\n\nfragment MovieForPoster on Movie {\n  id\n  title {\n    russian\n    original\n    __typename\n  }\n  poster {\n    avatarsUrl\n    __typename\n  }\n  genres {\n    id\n    name\n    __typename\n  }\n  rating {\n    kinopoisk {\n      ...KpRatingValue\n      __typename\n    }\n    __typename\n  }\n  userData @include(if: $isAuthorized) {\n    watchStatuses {\n      watched {\n        value\n        __typename\n      }\n      __typename\n    }\n    __typename\n  }\n  viewOption {\n    buttonText\n    isAvailableOnline: isWatchable(filter: { anyDevice: false, anyRegion: false })\n    purchasabilityStatus\n    contentPackageToBuy {\n      billingFeatureName\n      __typename\n    }\n    subscriptionBadge {\n      image {\n        avatarsUrl\n        __typename\n      }\n      __typename\n    }\n    type\n    posterWithRightholderLogo\n    __typename\n  }\n  ... on Film {\n    productionYear\n    __typename\n  }\n  ... on Video {\n    productionYear\n    __typename\n  }\n  ... on TvSeries {\n    releaseYears {\n      start\n      end\n      __typename\n    }\n    __typename\n  }\n  ... on TvShow {\n    releaseYears {\n      start\n      end\n      __typename\n    }\n    __typename\n  }\n  ... on MiniSeries {\n    releaseYears {\n      start\n      end\n      __typename\n    }\n    __typename\n  }\n  __typename\n}\n\nfragment SocialUserProfileId on UserProfileInterface {\n  id {\n    kpId\n    ottId\n    puid\n    __typename\n  }\n  __typename\n}\n\nfragment UserReactionMoviesAvailableFilters on PagingList_UserMovieReactions {\n  availableFilters {\n    ... on BooleanFilter {\n      ...UserReactionToggleFilter\n      __typename\n    }\n    ... on SingleSelectFilter {\n      ...UserReactionSingleSelectFilters\n      __typename\n    }\n    __typename\n  }\n  __typename\n}\n\nfragment UserReaction on UserMovieReactions {\n  movie {\n    ...MovieForPoster\n    contentId\n    __typename\n  }\n  reactions(includeTypes: $includeTypes) {\n    __typename\n    ... on Watched {\n      watched\n      __typename\n    }\n    ... on Vote {\n      value\n      __typename\n    }\n    ... on PlannedToWatch {\n      plannedToWatch\n      __typename\n    }\n  }\n  __typename\n}";
-  const DEFAULT_PROFILE = 'https://www.kinopoisk.ru/user/hanatos/movies/planned-to-watch/';
+  const DEFAULT_PROFILE = 'hanatos';
   const CACHE_KEY = 'kinopolka_public_cache_v1';
   const SELECTED_KEY = 'kinopolka_selected_folders';
   const PAGE_SIZE = 20;
   const MAX_ITEMS = 5000;
-  const ICON = '<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="6" width="26" height="32" rx="5" stroke="currentColor" stroke-width="2.2"/><path d="M15 6v6m7-6v6m7-6v6M15 20h14M15 26h14M15 32h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  const ICON = '<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#FFD18A"><rect x="9" y="6" width="26" height="32" rx="5" stroke-width="2.2"/><path d="M15 6v6m7-6v6m7-6v6M15 20h14M15 26h14M15 32h8" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const FOLDERS = [
     { id: 'planned', title: 'Буду смотреть', includeTypes: ['PLANNED_TO_WATCH'] },
     { id: 'watched', title: 'Просмотрено', includeTypes: ['WATCHED'] },
@@ -50,8 +50,12 @@
   function getProfileAlias() {
     const value = String(Lampa.Storage.field('kinopolka_profile') || DEFAULT_PROFILE).trim();
     const match = value.match(/(?:^|\/)user\/([^/?#]+)/i);
-    if (!match) throw new Error('Укажите ссылку на публичный профиль Kinopoisk в настройках КиноПолки.');
-    return decodeURIComponent(match[1]);
+    let alias = match ? match[1] : value.replace(/^@/, '');
+    try { alias = decodeURIComponent(alias).trim(); } catch {}
+    if (!/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(alias)) {
+      throw new Error('Укажите ID или имя публичного профиля Kinopoisk, например hanatos.');
+    }
+    return alias;
   }
 
   function emptyFilters() {
@@ -275,6 +279,31 @@
     autoTimer = setInterval(() => refreshIfStale(false), 60000);
   }
 
+  function showFolderPicker(onClose) {
+    const alias = (() => { try { return getProfileAlias(); } catch { return ''; } })();
+    const cache = alias ? readCache(alias) : blankCache('');
+    let items = [];
+    items = FOLDERS.map((folder) => ({
+      id: folder.id,
+      title: folder.title,
+      subtitle: ((cache.folders[folder.id] && cache.folders[folder.id].total) || 0) + ' записей в кэше',
+      checkbox: true,
+      checked: readSelected().includes(folder.id),
+      onCheck: () => {
+        const ids = items.filter((item) => item.checked).map((item) => item.id);
+        saveSelected(ids);
+        if (ids.length) refreshIfStale(false);
+        if (onClose) onClose(ids);
+      }
+    }));
+    Lampa.Select.show({
+      title: 'Списки Kinopoisk',
+      items,
+      nohide: true,
+      onBack: () => { if (onClose) onClose(readSelected()); }
+    });
+  }
+
   function escapeHtml(value) {
     return String(value || '').replace(/[&<>"']/g, (char) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -348,6 +377,8 @@
     const style = document.createElement('style');
     style.id = 'kinopolka-styles';
     style.textContent = `
+      .kinopolka-menu__icon svg{stroke:#FFD18A}
+      .menu__item.focus .kinopolka-menu__icon svg,.menu__item:hover .kinopolka-menu__icon svg{stroke:#382B68}
       .kinopolka-screen{height:100%;min-height:100%;overflow:auto;padding:2.1rem 4.2vw 3rem;color:var(--text-color,#fff);background:radial-gradient(ellipse at 86% 0,rgba(97,74,185,.18),transparent 36%)}
       .kinopolka__head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin:0 0 1.65rem}
       .kinopolka__eyebrow{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;color:#b5aaff;font-weight:700;margin-bottom:.3rem}
@@ -454,33 +485,7 @@
       });
     }
 
-    function showFolders() {
-      const selected = readSelected();
-      const alias = (() => { try { return getProfileAlias(); } catch { return ''; } })();
-      const cache = alias ? readCache(alias) : blankCache('');
-      const items = FOLDERS.map((folder) => ({
-        id: folder.id,
-        title: folder.title,
-        subtitle: ((cache.folders[folder.id] && cache.folders[folder.id].total) || 0) + ' записей в кэше',
-        checkbox: true,
-        checked: selected.includes(folder.id),
-        onCheck: () => {
-          const ids = items.filter((item) => item.checked).map((item) => item.id);
-          saveSelected(ids);
-          renderItems();
-          if (ids.length) refreshIfStale(true);
-          else setStatus('Выберите список для отображения.');
-        }
-      }));
-      Lampa.Select.show({
-        title: 'Списки Kinopoisk',
-        items,
-        nohide: true,
-        onBack: () => renderItems()
-      });
-    }
-
-    html.find('[data-action="folders"]').on('hover:enter', showFolders);
+    html.find('[data-action="folders"]').on('hover:enter', () => showFolderPicker(() => renderItems()));
     html.find('[data-action="refresh"]').on('hover:enter', () => {
       if (refreshClickBusy) return;
       refreshClickBusy = true;
@@ -529,8 +534,8 @@
     Lampa.SettingsApi.addComponent({ component: PLUGIN_ID, name: 'КиноПолка', icon: ICON, before: 'plugins' });
     Lampa.SettingsApi.addParam({
       component: PLUGIN_ID,
-      param: { name: 'kinopolka_profile', type: 'input', placeholder: 'https://www.kinopoisk.ru/user/имя/', default: DEFAULT_PROFILE },
-      field: { name: 'Ссылка на публичный профиль', description: 'Профиль Kinopoisk должен быть открыт для всех. Вход и пароль не нужны.' },
+      param: { name: 'kinopolka_profile', type: 'input', values: '', placeholder: 'hanatos', default: DEFAULT_PROFILE },
+      field: { name: 'ID профиля Kinopoisk', description: 'Введите только имя из адреса профиля, например hanatos. Профиль должен быть публичным.' },
       onChange: () => { lastError = ''; refreshIfStale(true); }
     });
     Lampa.SettingsApi.addParam({
@@ -539,6 +544,25 @@
       field: { name: 'Автообновление', description: 'Список читается напрямую устройством, пока запущена Lampa.' },
       onChange: () => { scheduleAutoRefresh(); }
     });
+    Lampa.SettingsApi.addParam({
+      component: PLUGIN_ID,
+      param: { name: 'kinopolka_folders_action', type: 'button' },
+      field: { name: 'Выбрать списки', description: 'Отметьте разделы Kinopoisk, которые нужно показывать в КиноПолке.' },
+      onChange: () => showFolderPicker()
+    });
+    Lampa.SettingsApi.addParam({
+      component: PLUGIN_ID,
+      param: { name: 'kinopolka_refresh_action', type: 'button' },
+      field: { name: 'Обновить сейчас', description: 'Загрузить выбранные списки прямо из Kinopoisk.' },
+      onChange: () => {
+        refreshLists().then(() => Lampa.Noty.show('КиноПолка: списки обновлены.')).catch((error) => Lampa.Noty.show('КиноПолка: ' + error.message));
+      }
+    });
+    Lampa.SettingsApi.addParam({
+      component: PLUGIN_ID,
+      param: { name: 'kinopolka_about', type: 'static' },
+      field: { name: 'О плагине', description: 'КиноПолка показывает публичные списки Kinopoisk в Lampa. Списки загружаются напрямую на устройство; сервер и вход в аккаунт Kinopoisk не нужны.' }
+    });
   }
 
   function registerMenu() {
@@ -546,7 +570,7 @@
     const menu = $('.menu .menu__list').eq(0);
     if (!menu.length) return;
     window.kinopolka_menu_registered = true;
-    const button = $('<li class="menu__item selector"><div class="menu__ico">' + ICON + '</div><div class="menu__text">КиноПолка</div></li>');
+    const button = $('<li class="menu__item selector"><div class="menu__ico kinopolka-menu__icon">' + ICON + '</div><div class="menu__text">КиноПолка</div></li>');
     button.on('hover:enter', () => Lampa.Activity.push({ url: '', title: 'КиноПолка', component: 'kinopolka_screen' }));
     menu.append(button);
   }
@@ -554,6 +578,7 @@
   function init() {
     if (!window.Lampa || window.kinopolka_initialized) return;
     window.kinopolka_initialized = true;
+    addStyles();
     Lampa.Component.add('kinopolka_screen', Screen);
     registerSettings();
     registerMenu();
