@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1600 680" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="36" x2="1492" y2="676" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10121D"/>
+      <stop offset=".54" stop-color="#17172A"/>
+      <stop offset="1" stop-color="#252044"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="1098" y1="80" x2="1550" y2="571" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB06B" stop-opacity=".8"/>
+      <stop offset=".46" stop-color="#A17BFF" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#5D6EFF" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="cardOne" x1="1050" y1="149" x2="1313" y2="541" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6986F"/>
+      <stop offset=".46" stop-color="#704D8F"/>
+      <stop offset="1" stop-color="#28294C"/>
+    </linearGradient>
+    <linearGradient id="cardTwo" x1="1229" y1="133" x2="1512" y2="568" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5D75AF"/>
+      <stop offset=".49" stop-color="#765BB0"/>
+      <stop offset="1" stop-color="#251F3D"/>
+    </linearGradient>
+    <linearGradient id="cardThree" x1="923" y1="181" x2="1199" y2="574" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D68F54"/>
+      <stop offset=".52" stop-color="#9E496C"/>
+      <stop offset="1" stop-color="#30223D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="117" y1="429" x2="474" y2="429" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFC16B"/>
+      <stop offset="1" stop-color="#F48C68"/>
+    </linearGradient>
+    <filter id="blur" x="872" y="39" width="790" height="654" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="66"/>
+    </filter>
+    <filter id="shadow" x="861" y="73" width="732" height="589" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="20"/>
+      <feOffset dy="22"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="clipOne"><rect x="1044" y="157" width="245" height="367" rx="24"/></clipPath>
+    <clipPath id="clipTwo"><rect x="1225" y="133" width="267" height="402" rx="24"/></clipPath>
+    <clipPath id="clipThree"><rect x="890" y="190" width="245" height="367" rx="24"/></clipPath>
+  </defs>
+
+  <rect width="1600" height="680" rx="34" fill="url(#bg)"/>
+  <circle cx="1282" cy="360" r="250" fill="url(#glow)" opacity=".55" filter="url(#blur)"/>
+
+  <g opacity=".18" stroke="#BDB8E8">
+    <path d="M0 568.5h1600M0 616.5h1600M0 664.5h1600"/>
+    <path d="M944 0v680M1008 0v680M1072 0v680M1136 0v680M1200 0v680M1264 0v680M1328 0v680M1392 0v680M1456 0v680M1520 0v680" opacity=".35"/>
+  </g>
+
+  <g transform="translate(116 106)">
+    <rect width="54" height="54" rx="16" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".15"/>
+    <path d="M17 15.5h20a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3v-18a3 3 0 0 1 3-3Z" stroke="#FFD18A" stroke-width="2.5"/>
+    <path d="M20 15.5v24m14-24v24M14.5 22h5m-5 11h5m15-11h5m-5 11h5" stroke="#FFD18A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m25 23 8 4-8 4v-8Z" fill="#FFD18A"/>
+  </g>
+
+  <text x="188" y="141" fill="#C8C5DC" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3.8">LAMPA  ×  KINOPOISK</text>
+
+  <text x="116" y="282" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="82" font-weight="750" letter-spacing="-3.8">КиноПолка</text>
+  <rect x="119" y="316" width="188" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="116" y="382" fill="#DDD9EC" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="450">Публичные списки Kinopoisk</text>
+  <text x="116" y="421" fill="#DDD9EC" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="450">внутри Lampa на Android TV</text>
+
+  <g transform="translate(116 469)">
+    <rect width="154" height="43" rx="21.5" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <circle cx="22" cy="21.5" r="5" fill="#9BE6C0"/>
+    <text x="38" y="27" fill="#F4F1FF" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="650" letter-spacing=".7">БЕЗ СЕРВЕРА</text>
+    <rect x="166" width="176" height="43" rx="21.5" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M188 16v11m-5.5-5.5h11" stroke="#FFD18A" stroke-width="2" stroke-linecap="round"/>
+    <text x="208" y="27" fill="#F4F1FF" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="650" letter-spacing=".5">АВТООБНОВЛЕНИЕ</text>
+    <rect x="354" width="169" height="43" rx="21.5" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M377 14v15m-4-4 4 4 4-4" stroke="#BCA8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="393" y="27" fill="#F4F1FF" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="650" letter-spacing=".5">КАРТОЧКИ LAMPA</text>
+  </g>
+
+  <text x="116" y="600" fill="#9692AC" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" letter-spacing="1.3">БУДУ СМОТРЕТЬ  ·  ПРОСМОТРЕНО  ·  ОЦЕНЕНО</text>
+
+  <g filter="url(#shadow)">
+    <g transform="rotate(-10 1012 373)" clip-path="url(#clipThree)">
+      <rect x="890" y="190" width="245" height="367" rx="24" fill="url(#cardThree)"/>
+      <circle cx="1057" cy="275" r="105" fill="#FFD5A2" fill-opacity=".42"/>
+      <path d="M873 458c56-89 111-100 151-37s76 72 133 0v178H873V458Z" fill="#241D36" fill-opacity=".76"/>
+      <path d="M890 449c38-59 70-68 100-26 27 38 53 44 79 16" stroke="#F7D9B6" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="1011" cy="374" r="30" fill="#FFD4A0" fill-opacity=".86"/>
+      <rect x="914" y="488" width="112" height="7" rx="3.5" fill="#FFF2DF" fill-opacity=".84"/>
+      <rect x="914" y="507" width="74" height="5" rx="2.5" fill="#FFF2DF" fill-opacity=".46"/>
+      <rect x="908" y="208" width="42" height="4" rx="2" fill="#FFFFFF" fill-opacity=".6"/>
+    </g>
+    <g transform="rotate(7 1167 342)" clip-path="url(#clipOne)">
+      <rect x="1044" y="157" width="245" height="367" rx="24" fill="url(#cardOne)"/>
+      <circle cx="1125" cy="281" r="77" fill="#F5C29A" fill-opacity=".7"/>
+      <path d="M1027 445c52-76 92-86 129-33 33 47 77 54 148 2v145h-277V445Z" fill="#28243B" fill-opacity=".88"/>
+      <path d="M1046 431c36-50 67-55 95-16 31 44 63 48 104 17" stroke="#EFD9CA" stroke-opacity=".76" stroke-width="4" stroke-linecap="round"/>
+      <rect x="1067" y="465" width="147" height="7" rx="3.5" fill="#FFFFFF" fill-opacity=".86"/>
+      <rect x="1067" y="484" width="94" height="5" rx="2.5" fill="#FFFFFF" fill-opacity=".5"/>
+      <rect x="1062" y="174" width="48" height="4" rx="2" fill="#FFFFFF" fill-opacity=".58"/>
+    </g>
+    <g transform="rotate(13 1358 334)" clip-path="url(#clipTwo)">
+      <rect x="1225" y="133" width="267" height="402" rx="24" fill="url(#cardTwo)"/>
+      <circle cx="1408" cy="227" r="96" fill="#D9D5FF" fill-opacity=".6"/>
+      <path d="M1202 422c65-72 112-69 145 9 37 88 78 90 170-2v150h-315V422Z" fill="#1F2038" fill-opacity=".84"/>
+      <path d="M1233 413c44-46 78-39 105 13 32 61 74 64 133 17" stroke="#DDDFFF" stroke-opacity=".76" stroke-width="4" stroke-linecap="round"/>
+      <rect x="1250" y="468" width="151" height="7" rx="3.5" fill="#FFFFFF" fill-opacity=".84"/>
+      <rect x="1250" y="487" width="89" height="5" rx="2.5" fill="#FFFFFF" fill-opacity=".48"/>
+      <rect x="1243" y="152" width="48" height="4" rx="2" fill="#FFFFFF" fill-opacity=".58"/>
+    </g>
+  </g>
+
+  <g transform="translate(1265 575)">
+    <rect width="212" height="48" rx="24" fill="#211F36" stroke="#FFFFFF" stroke-opacity=".2"/>
+    <circle cx="26" cy="24" r="5" fill="#9BE6C0"/>
+    <text x="43" y="30" fill="#E7E3F3" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing=".6">ВАШИ СПИСКИ</text>
+  </g>
+</svg>
