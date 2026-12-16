@@ -1,3 +1,4 @@
+/* КиноПолка для Lampa — создатель: Hanatos */
 (function () {
   'use strict';
 
@@ -5,6 +6,7 @@
   window.kinopolka_plugin_loaded = true;
 
   const PLUGIN_ID = 'kinopolka';
+  const PLUGIN_AUTHOR = 'Hanatos';
   const API_URL = 'https://graphql.kinopoisk.ru/graphql/';
   const QUERY_NAME = 'UserReactionMoviesPage';
   // Kinopoisk public-profile website operation; keep the document unchanged.
@@ -12,6 +14,7 @@
   const DEFAULT_PROFILE = 'hanatos';
   const CACHE_KEY = 'kinopolka_public_cache_v1';
   const SELECTED_KEY = 'kinopolka_selected_folders';
+  const DISPLAY_MODE_KEY = 'kinopolka_display_mode';
   const PAGE_SIZE = 20;
   const MAX_ITEMS = 5000;
   const ICON = '<svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="31" height="27" rx="5"/><path d="M11 6v27M28 6v27M4 13h7M4 19.5h7M4 26h7M28 13h7M28 19.5h7M28 26h7"/><path d="m16.5 14.5 8 5-8 5z" fill="currentColor" stroke="none"/></svg>';
@@ -48,6 +51,11 @@
     const ids = [...new Set(value.filter((id) => FOLDERS.some((folder) => folder.id === id)))];
     Lampa.Storage.set(SELECTED_KEY, ids);
     return ids;
+  }
+
+  function getDisplayMode() {
+    const value = String(Lampa.Storage.field(DISPLAY_MODE_KEY) || 'separate');
+    return ['separate', 'together', 'movies', 'series'].includes(value) ? value : 'separate';
   }
 
   function getProfileAlias() {
@@ -129,7 +137,7 @@
     });
   }
 
-  function mapItem(item, folderId) {
+  function mapItem(item, folderId, position) {
     const movie = item && item.movie;
     if (!movie || !movie.id) return null;
     const series = /Series|Show/i.test(movie.__typename || '');
@@ -141,7 +149,8 @@
       year: year ? String(year) : '',
       mediaType: series ? 'tv' : 'movie',
       poster: (movie.poster && movie.poster.avatarsUrl) || '',
-      folder: folderId
+      folder: folderId,
+      kinopoiskPosition: Number(position) || 0
     };
   }
 
@@ -152,6 +161,7 @@
       includeTypes: folder.includeTypes,
       limit: PAGE_SIZE,
       offset: 0,
+      // Kinopoisk orders the list by latest reaction update; a new addition is the update for this folder.
       orderBy: 'UPDATED_AT_DESC',
       supportedFilterTypes: ['BOOLEAN', 'SINGLE_SELECT'],
       filters: emptyFilters(),
@@ -170,8 +180,8 @@
       if (total === null) total = Number(response.total) || 0;
       else if (Number(response.total) !== total) throw new Error('Список изменился во время загрузки. Повторите обновление.');
 
-      for (const row of response.items) {
-        const item = mapItem(row, folder.id);
+      for (let index = 0; index < response.items.length; index++) {
+        const item = mapItem(response.items[index], folder.id, offset + index);
         if (!item || seen.has(item.id)) continue;
         seen.add(item.id);
         records.push(item);
@@ -349,27 +359,80 @@
   }
 
   function searchLampaCard(item, callback) {
-    try {
-      Lampa.Api.search({ query: encodeURIComponent(item.title) }, (result) => {
-        const candidates = [];
-        ['movie', 'tv'].forEach((type) => {
-          const list = result && result[type] && Array.isArray(result[type].results) ? result[type].results : [];
-          list.forEach((card) => candidates.push({ card, type, score: matchScore(card, item, type) }));
+    const year = String(item.year || '').trim();
+    const queries = [...new Set([item.title, item.originalTitle, year && (item.title + ' ' + year), year && (item.originalTitle + ' ' + year)]
+      .map((query) => String(query || '').trim()).filter(Boolean))];
+    let queryIndex = 0;
+    let best = null;
+    let complete = false;
+
+    const finish = (match) => {
+      if (complete) return;
+      complete = true;
+      callback(match ? Object.assign({}, match.card, { source: 'tmdb' }) : null, match && match.type);
+    };
+
+    const searchNext = () => {
+      if (complete) return;
+      if (queryIndex >= queries.length) {
+        finish(best && best.score >= 52 ? best : null);
+        return;
+      }
+
+      const query = queries[queryIndex++];
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        searchNext();
+      }, 12000);
+
+      try {
+        Lampa.Api.search({ query: encodeURIComponent(query) }, (result) => {
+          if (settled || complete) return;
+          settled = true;
+          clearTimeout(timer);
+          const candidates = [];
+          ['movie', 'tv'].forEach((type) => {
+            const list = result && result[type] && Array.isArray(result[type].results) ? result[type].results : [];
+            list.forEach((card) => candidates.push({ card, type, score: matchScore(card, item, type) }));
+          });
+          candidates.sort((a, b) => b.score - a.score);
+          if (candidates[0] && (!best || candidates[0].score > best.score)) best = candidates[0];
+          if (best && best.score >= 60) finish(best);
+          else searchNext();
         });
-        candidates.sort((a, b) => b.score - a.score);
-        const match = candidates[0];
-        callback(match && match.score >= 20 ? Object.assign({}, match.card, { source: 'tmdb' }) : null, match && match.type);
-      });
-    } catch {
-      callback(null);
-    }
+      } catch {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          searchNext();
+        }
+      }
+    };
+
+    if (!Lampa.Api || typeof Lampa.Api.search !== 'function') finish(null);
+    else searchNext();
+  }
+
+  function openLampaSearch(item) {
+    const type = item.mediaType === 'tv' ? 'tv' : 'movie';
+    Lampa.Activity.push({
+      url: 'search/' + type,
+      title: 'Поиск в каталоге Lampa · ' + item.title,
+      component: 'category_full',
+      page: 1,
+      query: encodeURIComponent(item.title),
+      source: 'tmdb'
+    });
   }
 
   function openFullCard(item) {
     Lampa.Noty.show('Ищу карточку в каталоге Lampa…');
     searchLampaCard(item, (card, type) => {
       if (!card) {
-        Lampa.Noty.show('Не нашёл совпадение в каталоге Lampa для «' + item.title + '».');
+        Lampa.Noty.show('Точную карточку не нашёл. Открыл поиск Lampa по «' + item.title + '».');
+        openLampaSearch(item);
         return;
       }
       card.kinopolka_item = item;
@@ -386,43 +449,68 @@
   }
 
   function showFavoritePicker(item, currentCard) {
-    const categories = ['book', 'like', 'wath', 'look', 'viewed', 'scheduled', 'continued', 'thrown'];
-    const names = {
-      book: 'Закладки', like: 'Избранное', wath: 'Буду смотреть', look: 'Смотрю',
-      viewed: 'Просмотрено', scheduled: 'Запланировано', continued: 'Продолжить', thrown: 'Брошено'
-    };
+    const categories = [
+      { where: 'book', title: 'Закладки', checkbox: true },
+      { where: 'like', title: 'Нравится', checkbox: true },
+      { where: 'wath', title: 'Позже', checkbox: true },
+      { where: 'history', title: 'История просмотров', checkbox: true },
+      { where: 'look', title: 'Смотрю' },
+      { where: 'viewed', title: 'Просмотрено' },
+      { where: 'scheduled', title: 'Запланировано' },
+      { where: 'continued', title: 'Продолжение следует' },
+      { where: 'thrown', title: 'Брошено' }
+    ];
+    const marks = ['look', 'viewed', 'scheduled', 'continued', 'thrown'];
     let controller = 'content';
     try { controller = Lampa.Controller.enabled().name || controller; } catch {}
-    Lampa.Select.show({
-      title: 'Добавить в категорию Lampa',
-      items: categories.map((where) => ({ title: names[where], where })),
-      onSelect: (choice) => {
-        Lampa.Controller.toggle(controller);
-        const add = (card) => {
-          if (!card || !Lampa.Favorite || typeof Lampa.Favorite.add !== 'function') {
-            Lampa.Noty.show('Не удалось подготовить карточку для избранного Lampa.');
-            return;
-          }
-          const marks = ['look', 'viewed', 'scheduled', 'continued', 'thrown'];
-          if (marks.indexOf(choice.where) >= 0 && typeof Lampa.Favorite.check === 'function') {
-            const status = Lampa.Favorite.check(card);
-            const previous = marks.find((where) => status[where]);
-            if (previous && previous !== choice.where && typeof Lampa.Favorite.remove === 'function') Lampa.Favorite.remove(previous, card);
-          }
-          Lampa.Favorite.add(choice.where, Object.assign({}, card, { source: card.source || 'tmdb' }));
-          Lampa.Noty.show('Добавлено в «' + choice.title + '».');
-        };
-        if (currentCard && currentCard.source === 'tmdb') add(currentCard);
-        else if (item) {
-          Lampa.Noty.show('Ищу карточку в каталоге Lampa…');
-          searchLampaCard(item, (card) => {
-            if (card) add(card);
-            else Lampa.Noty.show('Не нашёл совпадение в каталоге Lampa для «' + item.title + '».');
-          });
+    const open = (card) => {
+      if (!card || !Lampa.Favorite || typeof Lampa.Favorite.toggle !== 'function') {
+        Lampa.Noty.show('Эта версия Lampa не поддерживает управление категориями избранного.');
+        return;
+      }
+      const savedCard = Object.assign({}, card, { source: card.source || 'tmdb' });
+      const status = typeof Lampa.Favorite.check === 'function' ? Lampa.Favorite.check(savedCard) : {};
+      const names = categories.map((category) => {
+        let title = category.title;
+        try {
+          const translated = Lampa.Lang.translate('title_' + category.where);
+          if (translated && translated !== 'title_' + category.where) title = translated;
+        } catch {}
+        const entry = { title, where: category.where };
+        if (category.checkbox) {
+          entry.checkbox = true;
+          entry.checked = Boolean(status[category.where]);
+          entry.onCheck = () => {
+            const added = Lampa.Favorite.toggle(category.where, savedCard);
+            entry.checked = Boolean(added);
+            Lampa.Noty.show((added ? 'Добавлено в «' : 'Удалено из «') + title + '».');
+          };
         }
-      },
-      onBack: () => Lampa.Controller.toggle(controller)
-    });
+        return entry;
+      });
+      Lampa.Select.show({
+        title: 'Избранное',
+        items: names,
+        nohide: true,
+        onSelect: (choice) => {
+          if (!choice || !marks.includes(choice.where)) return;
+          const added = Lampa.Favorite.toggle(choice.where, savedCard);
+          if (Lampa.Select && typeof Lampa.Select.close === 'function') Lampa.Select.close();
+          else Lampa.Controller.toggle(controller);
+          Lampa.Noty.show((added ? 'Добавлено в «' : 'Удалено из «') + choice.title + '».');
+        },
+        onBack: () => Lampa.Controller.toggle(controller)
+      });
+    };
+
+    if (currentCard && currentCard.source === 'tmdb') open(currentCard);
+    else if (item) {
+      Lampa.Noty.show('Ищу карточку в каталоге Lampa…');
+      searchLampaCard(item, (card) => {
+        if (card) open(card);
+        else Lampa.Noty.show('Не нашёл точную карточку «' + item.title + '» в каталоге Lampa.');
+      });
+    }
   }
 
   function registerFavoritePluginAction() {
@@ -432,8 +520,7 @@
       name: 'Добавить в избранное Lampa',
       onContextMenu: () => ({ title: 'Добавить в избранное Lampa' }),
       onContextLauch: (card) => {
-        if (card && card.source === 'tmdb') showFavoritePicker(card.kinopolka_item || null, card);
-        else if (card && card.kinopolka_item) showFavoritePicker(card.kinopolka_item, null);
+        if (card) showFavoritePicker(card.kinopolka_item || null, card);
       }
     };
     Lampa.Manifest.plugins = favoritePluginAction;
@@ -458,8 +545,11 @@
     const style = document.createElement('style');
     style.id = 'kinopolka-styles';
     style.textContent = `
-      .kinopolka-menu__icon svg{width:100%;height:100%;color:#fff;stroke:#fff;transition:color .15s,stroke .15s}
-      .menu__item.focus .kinopolka-menu__icon svg,.menu__item:hover .kinopolka-menu__icon svg{color:#17151e;stroke:#17151e}
+      .menu__item.kinopolka-menu__item .kinopolka-menu__icon{display:flex;align-items:center;justify-content:center}
+      .menu__item.kinopolka-menu__item .kinopolka-menu__icon svg{display:block;width:1.55em!important;height:1.55em!important;max-width:none;color:#fff!important;stroke:#fff!important;transition:color .15s,stroke .15s}
+      .menu__item.kinopolka-menu__item .kinopolka-menu__icon svg path:last-child{fill:currentColor!important;stroke:none!important}
+      .menu__item.kinopolka-menu__item.focus .kinopolka-menu__icon svg,.menu__item.kinopolka-menu__item:hover .kinopolka-menu__icon svg,.menu__item.kinopolka-menu__item:focus .kinopolka-menu__icon svg{color:#17151e!important;stroke:#17151e!important}
+      .menu__item.kinopolka-menu__item.focus .kinopolka-menu__icon svg path:last-child,.menu__item.kinopolka-menu__item:hover .kinopolka-menu__icon svg path:last-child,.menu__item.kinopolka-menu__item:focus .kinopolka-menu__icon svg path:last-child{fill:#17151e!important}
       .head__action.kinopolka-head-action svg{width:1.45em;height:1.45em}
       .kinopolka-screen{box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;padding:1.7rem 3.8vw 0;color:var(--text-color,#fff)}
       .kinopolka__head{flex:0 0 auto;margin:0 0 1.1rem}
@@ -480,9 +570,9 @@
     addStyles();
     const html = $('<div class="kinopolka-screen">' +
       '<div class="kinopolka__head">' +
-        '<div class="kinopolka__eyebrow">Kinopoisk · Lampa</div>' +
+        '<div class="kinopolka__eyebrow">Kinopoisk · Lampa · ' + PLUGIN_AUTHOR + '</div>' +
         '<h1 class="kinopolka__title">КиноПолка</h1>' +
-        '<p class="kinopolka__subtitle">Публичные списки фильмов и сериалов. Обновление и выбор списков — в верхней панели.</p>' +
+        '<p class="kinopolka__subtitle">Публичные списки фильмов и сериалов · порядок Kinopoisk: новые добавления сверху</p>' +
         '<div class="kinopolka__status" aria-live="polite"></div>' +
       '</div>' +
       '<div class="kinopolka__content"></div>' +
@@ -500,15 +590,23 @@
       catch { return []; }
       const cache = readCache(alias);
       const items = new Map();
-      readSelected().forEach((id) => {
+      readSelected().forEach((id, folderOrder) => {
         const folder = cache.folders[id];
-        (folder && folder.items || []).forEach((item) => {
+        (folder && folder.items || []).forEach((item, index) => {
           const previous = items.get(item.id);
           if (previous) previous.folders.push(id);
-          else items.set(item.id, Object.assign({}, item, { folders: [id] }));
+          else items.set(item.id, Object.assign({}, item, {
+            folders: [id],
+            kinopolkaFolderOrder: folderOrder,
+            kinopolkaPosition: Number.isFinite(Number(item.kinopoiskPosition)) ? Number(item.kinopoiskPosition) : index
+          }));
         });
       });
-      return [...items.values()];
+      return [...items.values()].sort((a, b) =>
+        a.kinopolkaFolderOrder - b.kinopolkaFolderOrder ||
+        a.kinopolkaPosition - b.kinopolkaPosition ||
+        String(a.id).localeCompare(String(b.id), 'en')
+      );
     }
 
     function dataSignature() {
@@ -516,7 +614,7 @@
       try { alias = getProfileAlias(); }
       catch { return ''; }
       const cache = readCache(alias);
-      return alias + ':' + readSelected().map((id) => id + ':' + ((cache.folders[id] && cache.folders[id].updatedAt) || 0)).join('|');
+      return alias + ':' + getDisplayMode() + ':' + readSelected().map((id) => id + ':' + ((cache.folders[id] && cache.folders[id].updatedAt) || 0)).join('|');
     }
 
     function renderStatus() {
@@ -555,10 +653,20 @@
 
     function lines() {
       const items = currentItems();
-      return [
-        { title: 'Фильмы · ' + items.filter((item) => item.mediaType === 'movie').length, results: items.filter((item) => item.mediaType === 'movie').map(lineCard), total_pages: 1, params: { items: { view: 20 } } },
-        { title: 'Сериалы · ' + items.filter((item) => item.mediaType === 'tv').length, results: items.filter((item) => item.mediaType === 'tv').map(lineCard), total_pages: 1, params: { items: { view: 20 } } }
-      ].filter((line) => line.results.length);
+      const movies = items.filter((item) => item.mediaType === 'movie');
+      const series = items.filter((item) => item.mediaType === 'tv');
+      const mode = getDisplayMode();
+      const createLine = (title, list) => ({
+        title: title + ' · ' + list.length,
+        results: list.map(lineCard),
+        total_pages: 1,
+        params: { items: { view: 12 } }
+      });
+
+      if (mode === 'together') return items.length ? [createLine('Фильмы и сериалы', items)] : [];
+      if (mode === 'movies') return movies.length ? [createLine('Фильмы', movies)] : [];
+      if (mode === 'series') return series.length ? [createLine('Сериалы', series)] : [];
+      return [createLine('Фильмы', movies), createLine('Сериалы', series)].filter((line) => line.results.length);
     }
 
     function createMain() {
@@ -701,12 +809,12 @@
       if (pollTimer) clearInterval(pollTimer);
       pollTimer = null;
       removeHeadActions();
-      unregisterFavoritePluginAction();
       if (main) main.pause();
     };
     this.stop = this.pause;
     this.destroy = function () {
       this.pause();
+      unregisterFavoritePluginAction();
       if (main) main.destroy();
       main = null;
       html.remove();
@@ -732,6 +840,22 @@
     });
     Lampa.SettingsApi.addParam({
       component: PLUGIN_ID,
+      param: {
+        name: DISPLAY_MODE_KEY,
+        type: 'select',
+        values: {
+          separate: 'Фильмы и сериалы — отдельно',
+          together: 'Фильмы и сериалы — вместе',
+          movies: 'Только фильмы',
+          series: 'Только сериалы'
+        },
+        default: 'separate'
+      },
+      field: { name: 'Отображение каталога', description: 'Порядок Kinopoisk сохраняется: последние добавления идут первыми.' },
+      onChange: () => refreshVisibleScreen()
+    });
+    Lampa.SettingsApi.addParam({
+      component: PLUGIN_ID,
       param: { name: 'kinopolka_folders_action', type: 'button' },
       field: { name: 'Выбрать списки', description: 'Отметьте разделы Kinopoisk, которые нужно показывать в КиноПолке.' },
       onChange: () => showFolderPicker()
@@ -747,7 +871,7 @@
     Lampa.SettingsApi.addParam({
       component: PLUGIN_ID,
       param: { name: 'kinopolka_about', type: 'static' },
-      field: { name: 'О плагине', description: 'КиноПолка показывает публичные списки Kinopoisk в Lampa. Сервер и вход не нужны. В браузерных клиентах Kinopoisk может блокировать прямую загрузку списка (CORS).' }
+      field: { name: 'О плагине', description: 'КиноПолка показывает публичные списки Kinopoisk в Lampa. Создатель: ' + PLUGIN_AUTHOR + '. Сервер, пароль и вход не нужны. В браузерных клиентах, включая LG webOS, Kinopoisk может блокировать прямую загрузку списка (CORS).' }
     });
   }
 
@@ -759,9 +883,13 @@
     const open = () => Lampa.Activity.push({ url: '', title: 'КиноПолка', component: 'kinopolka_screen' });
     if (Lampa.Menu && typeof Lampa.Menu.addButton === 'function') {
       const button = Lampa.Menu.addButton(ICON, 'КиноПолка', open);
-      if (button && button.find) button.find('.menu__ico').addClass('kinopolka-menu__icon');
+      if (button && button.addClass) button.addClass('kinopolka-menu__item');
+      if (button && button.find) {
+        const icon = button.find('.menu__ico').addClass('kinopolka-menu__icon');
+        icon.closest('.menu__item').addClass('kinopolka-menu__item');
+      }
     } else {
-      const button = $('<li class="menu__item selector"><div class="menu__ico kinopolka-menu__icon">' + ICON + '</div><div class="menu__text">КиноПолка</div></li>');
+      const button = $('<li class="menu__item selector kinopolka-menu__item"><div class="menu__ico kinopolka-menu__icon">' + ICON + '</div><div class="menu__text">КиноПолка</div></li>');
       button.on('hover:enter', open);
       menu.append(button);
     }

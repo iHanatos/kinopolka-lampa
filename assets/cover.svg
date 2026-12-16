@@ -63,7 +63,8 @@
   <text x="116" y="282" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="82" font-weight="750" letter-spacing="-3.8">КиноПолка</text>
   <rect x="119" y="316" width="188" height="5" rx="2.5" fill="url(#accent)"/>
   <text x="116" y="382" fill="#DDD9EC" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="450">Публичные списки Kinopoisk</text>
-  <text x="116" y="421" fill="#DDD9EC" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="450">внутри Lampa на Android TV</text>
+  <text x="116" y="421" fill="#DDD9EC" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="450">внутри Lampa, без сервера</text>
+  <text x="116" y="452" fill="#AAA6C0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="1.1">СОЗДАТЕЛЬ: HANATOS</text>
 
   <g transform="translate(116 469)">
     <rect width="154" height="43" rx="21.5" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".14"/>
