@@ -14,12 +14,15 @@
   const DEFAULT_PROFILE = 'hanatos';
   const CACHE_KEY = 'kinopolka_public_cache_v1';
   const SELECTED_KEY = 'kinopolka_selected_folders';
-  const DISPLAY_MODE_KEY = 'kinopolka_display_mode';
+  const FILTER_MODE_KEY = 'kinopolka_filter_mode';
+  const GRID_ROWS_KEY = 'kinopolka_grid_rows';
   const PAGE_SIZE = 20;
   const MAX_ITEMS = 5000;
   const ICON = '<svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="31" height="27" rx="5"/><path d="M11 6v27M28 6v27M4 13h7M4 19.5h7M4 26h7M28 13h7M28 19.5h7M28 26h7"/><path d="m16.5 14.5 8 5-8 5z" fill="currentColor" stroke="none"/></svg>';
   const REFRESH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4.9 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5"/><path d="M19.1 15a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>';
   const FOLDERS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 9h18"/></svg>';
+  const FILTER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6.2 7.1v5.5l-3.6 1.9v-7.4z"/></svg>';
+  const GRID_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="10" y="3" width="5" height="5" rx="1"/><rect x="17" y="3" width="4" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="17" y="10" width="4" height="5" rx="1"/><path d="M3 18h18"/></svg>';
   const FOLDERS = [
     { id: 'planned', title: 'Буду смотреть', includeTypes: ['PLANNED_TO_WATCH'] },
     { id: 'watched', title: 'Просмотрено', includeTypes: ['WATCHED'] },
@@ -53,9 +56,18 @@
     return ids;
   }
 
-  function getDisplayMode() {
-    const value = String(Lampa.Storage.field(DISPLAY_MODE_KEY) || 'separate');
-    return ['separate', 'together', 'movies', 'series'].includes(value) ? value : 'separate';
+  function getFilterMode() {
+    const saved = String(Lampa.Storage.field(FILTER_MODE_KEY) || '');
+    if (['all', 'movie', 'tv'].includes(saved)) return saved;
+    const old = String(Lampa.Storage.field('kinopolka_display_mode') || '');
+    const migrated = old === 'movies' ? 'movie' : old === 'series' ? 'tv' : 'all';
+    Lampa.Storage.set(FILTER_MODE_KEY, migrated);
+    return migrated;
+  }
+
+  function getGridRows() {
+    const rows = Number(Lampa.Storage.field(GRID_ROWS_KEY) || 5);
+    return [1, 3, 5].includes(rows) ? rows : 5;
   }
 
   function getProfileAlias() {
@@ -551,6 +563,7 @@
       .menu__item.kinopolka-menu__item.focus .kinopolka-menu__icon svg,.menu__item.kinopolka-menu__item:hover .kinopolka-menu__icon svg,.menu__item.kinopolka-menu__item:focus .kinopolka-menu__icon svg{color:#17151e!important;stroke:#17151e!important}
       .menu__item.kinopolka-menu__item.focus .kinopolka-menu__icon svg path:last-child,.menu__item.kinopolka-menu__item:hover .kinopolka-menu__icon svg path:last-child,.menu__item.kinopolka-menu__item:focus .kinopolka-menu__icon svg path:last-child{fill:#17151e!important}
       .head__action.kinopolka-head-action svg{width:1.45em;height:1.45em}
+      .kinopolka-grid.mapping--grid > *{box-sizing:border-box}
       .kinopolka-screen{box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;padding:1.7rem 3.8vw 0;color:var(--text-color,#fff)}
       .kinopolka__head{flex:0 0 auto;margin:0 0 1.1rem}
       .kinopolka__eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#b5aaff;font-weight:700;margin-bottom:.35rem}
@@ -572,7 +585,7 @@
       '<div class="kinopolka__head">' +
         '<div class="kinopolka__eyebrow">Kinopoisk · Lampa · ' + PLUGIN_AUTHOR + '</div>' +
         '<h1 class="kinopolka__title">КиноПолка</h1>' +
-        '<p class="kinopolka__subtitle">Публичные списки фильмов и сериалов · порядок Kinopoisk: новые добавления сверху</p>' +
+        '<p class="kinopolka__subtitle">Фильмы и сериалы в порядке Kinopoisk · новые добавления сверху</p>' +
         '<div class="kinopolka__status" aria-live="polite"></div>' +
       '</div>' +
       '<div class="kinopolka__content"></div>' +
@@ -583,6 +596,7 @@
     const headButtons = [];
     let main = null;
     let pollTimer = null;
+    let screenActivity = null;
 
     function currentItems() {
       let alias;
@@ -609,12 +623,25 @@
       );
     }
 
+    function filteredItems(items) {
+      const mode = getFilterMode();
+      return items.filter((item) => mode === 'all' || item.mediaType === mode);
+    }
+
+    function gridColumns(rows) {
+      const width = Math.max(320, content[0].clientWidth || window.innerWidth || 1280);
+      const height = Math.max(240, content[0].clientHeight || (window.innerHeight || 720) * 0.7);
+      const targetWidth = Math.max(44, height / rows / 1.9);
+      return Math.max(2, Math.min(40, Math.ceil(width / targetWidth)));
+    }
+
     function dataSignature() {
       let alias;
       try { alias = getProfileAlias(); }
       catch { return ''; }
       const cache = readCache(alias);
-      return alias + ':' + getDisplayMode() + ':' + readSelected().map((id) => id + ':' + ((cache.folders[id] && cache.folders[id].updatedAt) || 0)).join('|');
+      const rows = getGridRows();
+      return alias + ':' + getFilterMode() + ':' + rows + ':' + gridColumns(rows) + ':' + readSelected().map((id) => id + ':' + ((cache.folders[id] && cache.folders[id].updatedAt) || 0)).join('|');
     }
 
     function renderStatus() {
@@ -624,8 +651,12 @@
       try { alias = getProfileAlias(); } catch { return 'Укажите ID публичного профиля Kinopoisk в настройках.'; }
       const cache = readCache(alias);
       const times = readSelected().map((id) => (cache.folders[id] && cache.folders[id].updatedAt) || 0).filter(Boolean);
-      if (times.length) return 'Обновлено: ' + new Date(Math.max(...times)).toLocaleString('ru-RU');
-      return 'Выберите списки и нажмите «Обновить» в верхней панели.';
+      const all = currentItems();
+      const visible = filteredItems(all).length;
+      const filterTitle = getFilterMode() === 'movie' ? 'фильмы' : getFilterMode() === 'tv' ? 'сериалы' : 'все типы';
+      const count = visible + ' ' + (visible === 1 ? 'карточка' : 'карточек') + ' · ' + filterTitle;
+      if (times.length) return count + ' · обновлено ' + new Date(Math.max(...times)).toLocaleString('ru-RU');
+      return visible ? count : 'Выберите списки Kinopoisk и нажмите «Обновить» в верхней панели.';
     }
 
     function lineCard(item) {
@@ -651,112 +682,97 @@
       return card;
     }
 
-    function lines() {
-      const items = currentItems();
-      const movies = items.filter((item) => item.mediaType === 'movie');
-      const series = items.filter((item) => item.mediaType === 'tv');
-      const mode = getDisplayMode();
-      const createLine = (title, list) => ({
-        title: title + ' · ' + list.length,
-        results: list.map(lineCard),
-        total_pages: 1,
-        params: { items: { view: 12 } }
-      });
-
-      if (mode === 'together') return items.length ? [createLine('Фильмы и сериалы', items)] : [];
-      if (mode === 'movies') return movies.length ? [createLine('Фильмы', movies)] : [];
-      if (mode === 'series') return series.length ? [createLine('Сериалы', series)] : [];
-      return [createLine('Фильмы', movies), createLine('Сериалы', series)].filter((line) => line.results.length);
-    }
-
     function createMain() {
       content.empty();
-      const rows = lines();
-      if (!Lampa.Maker || !Lampa.Maker.get || !Lampa.Utils || !Lampa.Utils.createInstance) {
-        content.append('<div class="kinopolka__empty">Эта версия Lampa не поддерживает встроенную навигацию карточек.</div>');
+      const items = filteredItems(currentItems());
+      if (!items.length) {
+        content.append('<div class="kinopolka__empty">В выбранных списках нет записей этого типа. Нажмите «Фильтр» сверху, чтобы показать остальные.</div>');
         return;
       }
-      main = Lampa.Utils.createInstance(Lampa.Maker.get('Main'), {});
+      if (!Lampa.Maker || !Lampa.Maker.get || !Lampa.Maker.module || !Lampa.Utils || !Lampa.Utils.createInstance) {
+        content.append('<div class="kinopolka__empty">Эта версия Lampa не поддерживает встроенную сетку карточек.</div>');
+        return;
+      }
+
+      const rows = getGridRows();
+      const columns = gridColumns(rows);
+      const pageSize = Math.max(60, Math.min(120, columns * rows * 2));
+      const cards = items.map(lineCard);
+      const totalPages = Math.ceil(cards.length / pageSize);
+      const categoryModules = Lampa.Maker.module('Category');
+      let gridStyle = document.getElementById('kinopolka-grid-runtime');
+      if (!gridStyle) {
+        gridStyle = document.createElement('style');
+        gridStyle.id = 'kinopolka-grid-runtime';
+        document.head.appendChild(gridStyle);
+      }
+      gridStyle.textContent = '.kinopolka-screen .kinopolka-grid.mapping--grid > *{width:' + (100 / columns).toFixed(4) + '%!important;box-sizing:border-box!important}';
+      const object = {
+        url: '',
+        title: 'КиноПолка',
+        page: 1,
+        params: { items: { mapping: 'grid', cols: Math.max(3, Math.min(6, columns)), limit_view: 60, limit_collection: 48 } }
+      };
+
+      main = Lampa.Utils.createInstance(Lampa.Maker.get('Category'), object, { module: categoryModules.MASK.base });
+      main.activity = screenActivity;
       main.dataSignature = dataSignature();
-      main.activity = this.activity;
+      main.kinopolkaColumns = columns;
       main.use({
-        onInstance: (line) => line.use({
-          onInstance: (card, data) => card.use({
-            onEnter: () => data.kinopolka_item && openFullCard(data.kinopolka_item)
-          })
-        })
+        onNext: function (resolve) {
+          const page = Number(this.object && this.object.page) || 1;
+          const start = (page - 1) * pageSize;
+          resolve({ results: cards.slice(start, start + pageSize), total_pages: totalPages });
+        },
+        onInstance: (card, data) => {
+          const element = card.render(true);
+          if (element && element.style) {
+            element.style.width = (100 / columns).toFixed(4) + '%';
+            element.style.boxSizing = 'border-box';
+          }
+          card.use({ onEnter: () => data.kinopolka_item && openFullCard(data.kinopolka_item) });
+        }
       });
       main.create();
-      if (!rows.length) {
-        content.append('<div class="kinopolka__empty">В выбранных списках пока нет записей. Выберите списки и нажмите «Обновить» в верхней панели.</div>');
-      }
-      main.build(rows);
+      main.body.addClass('kinopolka-grid');
       content.append(main.render());
+      main.build({ results: cards.slice(0, pageSize), total_pages: totalPages });
     }
 
-    function syncMain() {
-      if (!main) return;
-      if (main.dataSignature === dataSignature()) {
+    function focusedItemId() {
+      if (!main || !main.items || !main.items.length) return null;
+      const index = Number(main.active) || 0;
+      const card = main.items[index];
+      return card && card.data && card.data.kinopolka_item && String(card.data.kinopolka_item.id);
+    }
+
+    function syncMain(force) {
+      const signature = dataSignature();
+      if (main && !force && main.dataSignature === signature) {
         updateStatus();
         return;
       }
 
-      const state = { controller: 'content', row: main.active || 0, index: 0, id: null };
-      try { state.controller = Lampa.Controller.enabled().name || state.controller; } catch {}
-
-      if (state.controller === 'items_line') {
-        const focused = content[0].querySelector('.card.focus');
-        main.items.some((line, rowIndex) => {
-          const index = line.items.findIndex((card) => card.render(true) === focused);
-          if (index < 0) return false;
-          state.row = rowIndex;
-          state.index = index;
-          state.id = line.items[index].data && line.items[index].data.kinopolka_item && line.items[index].data.kinopolka_item.id;
-          return true;
-        });
-      }
-
-      main.items.slice().forEach((line) => line.destroy());
-      main.items.length = 0;
-      if (Array.isArray(main.loaded)) main.loaded.length = 0;
-      main.active = 0;
-
-      const rows = lines();
-      content.find('.kinopolka__empty').remove();
-      if (!rows.length) content.prepend('<div class="kinopolka__empty">В выбранных списках пока нет записей. Выберите списки и нажмите «Обновить» в верхней панели.</div>');
-
-      const activity = main.activity;
-      const wasStarted = activity && activity.is_started;
-      if (wasStarted) activity.is_started = false;
-      try { main.build(rows); }
-      finally { if (wasStarted) activity.is_started = true; }
-      main.dataSignature = dataSignature();
-
-      if (state.controller === 'items_line' && main.items.length) {
-        let rowIndex = -1;
-        let itemIndex = -1;
-        if (state.id != null) {
-          main.items.some((line, index) => {
-            const found = line.items.findIndex((card) => String(card.data && card.data.kinopolka_item && card.data.kinopolka_item.id) === String(state.id));
-            if (found < 0) return false;
-            rowIndex = index;
-            itemIndex = found;
-            return true;
-          });
+      let controller = '';
+      try { controller = Lampa.Controller.enabled().name || ''; } catch {}
+      const wasStarted = controller === 'content' || controller === 'head';
+      const id = focusedItemId();
+      if (main) main.destroy();
+      main = null;
+      createMain();
+      if (main) {
+        main.dataSignature = signature;
+        if (wasStarted) {
+          main.start();
+          let index = main.items.findIndex((card) => String(card.data && card.data.kinopolka_item && card.data.kinopolka_item.id) === String(id));
+          if (index >= 0) {
+            main.active = index;
+            main.last = main.items[index].render(true);
+            main.scroll.update(main.last, false);
+            if (Lampa.Controller.collectionFocus) Lampa.Controller.collectionFocus(main.last, main.scroll.render(true));
+          }
+          if (controller === 'head') Lampa.Controller.toggle('head');
         }
-        if (rowIndex < 0) {
-          rowIndex = Math.min(state.row, main.items.length - 1);
-          itemIndex = Math.min(state.index, Math.max(0, main.items[rowIndex].items.length - 1));
-        }
-        main.active = rowIndex;
-        const line = main.items[rowIndex];
-        line.active = itemIndex;
-        line.last = line.items[itemIndex].render(true);
-        line.toggle();
-      } else if (state.controller === 'content') {
-        main.start();
-      } else if (state.controller === 'items_line') {
-        Lampa.Controller.toggle('head');
       }
       updateStatus();
     }
@@ -773,6 +789,43 @@
       headButtons.length = 0;
     }
 
+    function showHeadPicker(title, items, onSelect) {
+      let controller = 'head';
+      try { controller = Lampa.Controller.enabled().name || controller; } catch {}
+      Lampa.Select.show({
+        title,
+        items,
+        nohide: true,
+        onSelect: (item) => {
+          if (!item) return;
+          onSelect(item);
+          Lampa.Select.close();
+          Lampa.Controller.toggle(controller);
+          syncMain();
+        },
+        onBack: () => Lampa.Controller.toggle(controller)
+      });
+    }
+
+    function showFilterPicker() {
+      const all = currentItems();
+      const options = [
+        { value: 'all', title: 'Все · ' + all.length, selected: getFilterMode() === 'all' },
+        { value: 'movie', title: 'Фильмы · ' + all.filter((item) => item.mediaType === 'movie').length, selected: getFilterMode() === 'movie' },
+        { value: 'tv', title: 'Сериалы · ' + all.filter((item) => item.mediaType === 'tv').length, selected: getFilterMode() === 'tv' }
+      ];
+      showHeadPicker('Фильтр КиноПолки', options, (option) => Lampa.Storage.set(FILTER_MODE_KEY, option.value));
+    }
+
+    function showGridPicker() {
+      const options = [
+        { value: 1, title: '1 ряд', selected: getGridRows() === 1 },
+        { value: 3, title: '3 ряда', selected: getGridRows() === 3 },
+        { value: 5, title: '5 рядов', selected: getGridRows() === 5 }
+      ];
+      showHeadPicker('Ряды в сетке', options, (option) => Lampa.Storage.set(GRID_ROWS_KEY, Number(option.value)));
+    }
+
     function refreshNow() {
       if (refreshPromise) return Lampa.Noty.show('КиноПолка уже обновляется.');
       lastError = '';
@@ -786,6 +839,8 @@
     function addHeadActions() {
       removeHeadActions();
       addHeadAction(FOLDERS_ICON, 'Выбрать списки Kinopoisk', () => showFolderPicker(syncMain));
+      addHeadAction(FILTER_ICON, 'Фильтр: все, фильмы или сериалы', showFilterPicker);
+      addHeadAction(GRID_ICON, 'Количество рядов: 1, 3 или 5', showGridPicker);
       addHeadAction(REFRESH_ICON, 'Обновить списки Kinopoisk', refreshNow);
     }
 
@@ -793,9 +848,14 @@
       statusNode.text(renderStatus());
     }
 
-    this.create = function () { createMain.call(this); return this.render(); };
+    this.create = function () {
+      screenActivity = this.activity;
+      createMain();
+      return this.render();
+    };
     this.render = function () { return html; };
     this.start = function () {
+      screenActivity = this.activity;
       if (main && main.dataSignature !== dataSignature()) syncMain();
       addHeadActions();
       registerFavoritePluginAction();
@@ -804,7 +864,7 @@
       refreshIfStale(false);
       pollTimer = setInterval(updateStatus, 1000);
     };
-    this.refreshContent = function () { syncMain(); };
+    this.refreshContent = function () { syncMain(true); };
     this.pause = function () {
       if (pollTimer) clearInterval(pollTimer);
       pollTimer = null;
@@ -841,17 +901,16 @@
     Lampa.SettingsApi.addParam({
       component: PLUGIN_ID,
       param: {
-        name: DISPLAY_MODE_KEY,
+        name: GRID_ROWS_KEY,
         type: 'select',
         values: {
-          separate: 'Фильмы и сериалы — отдельно',
-          together: 'Фильмы и сериалы — вместе',
-          movies: 'Только фильмы',
-          series: 'Только сериалы'
+          '1': '1 ряд',
+          '3': '3 ряда',
+          '5': '5 рядов'
         },
-        default: 'separate'
+        default: '5'
       },
-      field: { name: 'Отображение каталога', description: 'Порядок Kinopoisk сохраняется: последние добавления идут первыми.' },
+      field: { name: 'Количество рядов сетки', description: 'Тот же переключатель доступен сверху в КиноПолке. Фильтр фильмов и сериалов находится в верхней панели.' },
       onChange: () => refreshVisibleScreen()
     });
     Lampa.SettingsApi.addParam({
