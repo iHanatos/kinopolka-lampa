@@ -11,18 +11,16 @@
   const QUERY_NAME = 'UserReactionMoviesPage';
   // Kinopoisk public-profile website operation; keep the document unchanged.
   const WEBSITE_QUERY = "query UserReactionMoviesPage($isAuthorized: Boolean!, $socialAlias: String!, $includeTypes: [ReactionType!]!, $limit: Int!, $offset: Int!, $orderBy: MovieReactionsOrderBy, $supportedFilterTypes: [FilterType]!, $filters: FilterValuesInput, $singleSelectFiltersLimit: Int!, $singleSelectFiltersOffset: Int!) {\n  userProfileBySocialAlias(socialAlias: { socialAlias: $socialAlias }) {\n    ...SocialUserProfileId\n    userData {\n      movieReactions(\n        limit: $limit\n        offset: $offset\n        orderBy: $orderBy\n        includeTypes: $includeTypes\n        supportedFilterTypes: $supportedFilterTypes\n        filters: $filters\n      ) {\n        ...UserReactionMoviesAvailableFilters\n        items {\n          ...UserReaction\n          __typename\n        }\n        total\n        limit\n        offset\n        __typename\n      }\n      __typename\n    }\n    __typename\n  }\n}\n\nfragment UserReactionToggleFilter on BooleanFilter {\n  id\n  enabled\n  name {\n    russian\n    __typename\n  }\n  __typename\n}\n\nfragment UserReactionSingleSelectFilters on SingleSelectFilter {\n  id\n  name {\n    russian\n    __typename\n  }\n  hint {\n    russian\n    __typename\n  }\n  values(offset: $singleSelectFiltersOffset, limit: $singleSelectFiltersLimit) {\n    items {\n      name {\n        russian\n        __typename\n      }\n      selectable\n      value\n      __typename\n    }\n    __typename\n  }\n  __typename\n}\n\nfragment KpRatingValue on RatingValue {\n  value\n  isActive\n  count\n  __typename\n}\n\nfragment MovieForPoster on Movie {\n  id\n  title {\n    russian\n    original\n    __typename\n  }\n  poster {\n    avatarsUrl\n    __typename\n  }\n  genres {\n    id\n    name\n    __typename\n  }\n  rating {\n    kinopoisk {\n      ...KpRatingValue\n      __typename\n    }\n    __typename\n  }\n  userData @include(if: $isAuthorized) {\n    watchStatuses {\n      watched {\n        value\n        __typename\n      }\n      __typename\n    }\n    __typename\n  }\n  viewOption {\n    buttonText\n    isAvailableOnline: isWatchable(filter: { anyDevice: false, anyRegion: false })\n    purchasabilityStatus\n    contentPackageToBuy {\n      billingFeatureName\n      __typename\n    }\n    subscriptionBadge {\n      image {\n        avatarsUrl\n        __typename\n      }\n      __typename\n    }\n    type\n    posterWithRightholderLogo\n    __typename\n  }\n  ... on Film {\n    productionYear\n    __typename\n  }\n  ... on Video {\n    productionYear\n    __typename\n  }\n  ... on TvSeries {\n    releaseYears {\n      start\n      end\n      __typename\n    }\n    __typename\n  }\n  ... on TvShow {\n    releaseYears {\n      start\n      end\n      __typename\n    }\n    __typename\n  }\n  ... on MiniSeries {\n    releaseYears {\n      start\n      end\n      __typename\n    }\n    __typename\n  }\n  __typename\n}\n\nfragment SocialUserProfileId on UserProfileInterface {\n  id {\n    kpId\n    ottId\n    puid\n    __typename\n  }\n  __typename\n}\n\nfragment UserReactionMoviesAvailableFilters on PagingList_UserMovieReactions {\n  availableFilters {\n    ... on BooleanFilter {\n      ...UserReactionToggleFilter\n      __typename\n    }\n    ... on SingleSelectFilter {\n      ...UserReactionSingleSelectFilters\n      __typename\n    }\n    __typename\n  }\n  __typename\n}\n\nfragment UserReaction on UserMovieReactions {\n  movie {\n    ...MovieForPoster\n    contentId\n    __typename\n  }\n  reactions(includeTypes: $includeTypes) {\n    __typename\n    ... on Watched {\n      watched\n      __typename\n    }\n    ... on Vote {\n      value\n      __typename\n    }\n    ... on PlannedToWatch {\n      plannedToWatch\n      __typename\n    }\n  }\n  __typename\n}";
-  const DEFAULT_PROFILE = 'hanatos';
+  const DEFAULT_PROFILE = '';
   const CACHE_KEY = 'kinopolka_public_cache_v1';
   const SELECTED_KEY = 'kinopolka_selected_folders';
   const FILTER_MODE_KEY = 'kinopolka_filter_mode';
-  const GRID_ROWS_KEY = 'kinopolka_grid_rows';
   const PAGE_SIZE = 20;
   const MAX_ITEMS = 5000;
   const ICON = '<svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="31" height="27" rx="5"/><path d="M11 6v27M28 6v27M4 13h7M4 19.5h7M4 26h7M28 13h7M28 19.5h7M28 26h7"/><path d="m16.5 14.5 8 5-8 5z" fill="currentColor" stroke="none"/></svg>';
   const REFRESH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4.9 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5"/><path d="M19.1 15a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>';
   const FOLDERS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 9h18"/></svg>';
   const FILTER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6.2 7.1v5.5l-3.6 1.9v-7.4z"/></svg>';
-  const GRID_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="10" y="3" width="5" height="5" rx="1"/><rect x="17" y="3" width="4" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="17" y="10" width="4" height="5" rx="1"/><path d="M3 18h18"/></svg>';
   const FOLDERS = [
     { id: 'planned', title: 'Буду смотреть', includeTypes: ['PLANNED_TO_WATCH'] },
     { id: 'watched', title: 'Просмотрено', includeTypes: ['WATCHED'] },
@@ -65,18 +63,13 @@
     return migrated;
   }
 
-  function getGridRows() {
-    const rows = Number(Lampa.Storage.field(GRID_ROWS_KEY) || 5);
-    return [1, 3, 5].includes(rows) ? rows : 5;
-  }
-
   function getProfileAlias() {
     const value = String(Lampa.Storage.field('kinopolka_profile') || DEFAULT_PROFILE).trim();
     const match = value.match(/(?:^|\/)user\/([^/?#]+)/i);
     let alias = match ? match[1] : value.replace(/^@/, '');
     try { alias = decodeURIComponent(alias).trim(); } catch {}
     if (!/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(alias)) {
-      throw new Error('Укажите ID или имя публичного профиля Kinopoisk, например hanatos.');
+      throw new Error('Укажите ID или имя публичного профиля Kinopoisk, например kino_demo.');
     }
     return alias;
   }
@@ -563,7 +556,6 @@
       .menu__item.kinopolka-menu__item.focus .kinopolka-menu__icon svg,.menu__item.kinopolka-menu__item:hover .kinopolka-menu__icon svg,.menu__item.kinopolka-menu__item:focus .kinopolka-menu__icon svg{color:#17151e!important;stroke:#17151e!important}
       .menu__item.kinopolka-menu__item.focus .kinopolka-menu__icon svg path:last-child,.menu__item.kinopolka-menu__item:hover .kinopolka-menu__icon svg path:last-child,.menu__item.kinopolka-menu__item:focus .kinopolka-menu__icon svg path:last-child{fill:#17151e!important}
       .head__action.kinopolka-head-action svg{width:1.45em;height:1.45em}
-      .kinopolka-grid.mapping--grid > *{box-sizing:border-box}
       .kinopolka-screen{box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;padding:1.7rem 3.8vw 0;color:var(--text-color,#fff)}
       .kinopolka__head{flex:0 0 auto;margin:0 0 1.1rem}
       .kinopolka__eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#b5aaff;font-weight:700;margin-bottom:.35rem}
@@ -572,7 +564,9 @@
       .kinopolka__status{min-height:1.35rem;margin:.75rem 0 0;font-size:.78rem;color:rgba(255,255,255,.52)}
       .kinopolka__content{flex:1 1 auto;min-height:0}
       .kinopolka__content>div{height:100%}
-      .kinopolka__content .scroll{height:100%}
+      .kinopolka__content>div>.scroll{height:100%}
+      .kinopolka-screen .items-line__head{margin-bottom:.45rem}
+      .kinopolka-screen .items-line__title{font-size:1.65rem!important;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--text-color,#fff)}
       .kinopolka__empty{padding:1.2rem 0;color:rgba(255,255,255,.68);line-height:1.5;font-size:1rem}
       @media(max-width:680px){.kinopolka-screen{padding:1.25rem 1rem 0}.kinopolka__title{font-size:1.55rem}}
     `;
@@ -585,7 +579,7 @@
       '<div class="kinopolka__head">' +
         '<div class="kinopolka__eyebrow">Kinopoisk · Lampa · ' + PLUGIN_AUTHOR + '</div>' +
         '<h1 class="kinopolka__title">КиноПолка</h1>' +
-        '<p class="kinopolka__subtitle">Фильмы и сериалы в порядке Kinopoisk · новые добавления сверху</p>' +
+        '<p class="kinopolka__subtitle">Фильмы и сериалы — отдельными рядами, как в Lampa</p>' +
         '<div class="kinopolka__status" aria-live="polite"></div>' +
       '</div>' +
       '<div class="kinopolka__content"></div>' +
@@ -628,20 +622,12 @@
       return items.filter((item) => mode === 'all' || item.mediaType === mode);
     }
 
-    function gridColumns(rows) {
-      const width = Math.max(320, content[0].clientWidth || window.innerWidth || 1280);
-      const height = Math.max(240, content[0].clientHeight || (window.innerHeight || 720) * 0.7);
-      const targetWidth = Math.max(44, height / rows / 1.9);
-      return Math.max(2, Math.min(40, Math.ceil(width / targetWidth)));
-    }
-
     function dataSignature() {
       let alias;
       try { alias = getProfileAlias(); }
       catch { return ''; }
       const cache = readCache(alias);
-      const rows = getGridRows();
-      return alias + ':' + getFilterMode() + ':' + rows + ':' + gridColumns(rows) + ':' + readSelected().map((id) => id + ':' + ((cache.folders[id] && cache.folders[id].updatedAt) || 0)).join('|');
+      return alias + ':' + getFilterMode() + ':' + readSelected().map((id) => id + ':' + ((cache.folders[id] && cache.folders[id].updatedAt) || 0)).join('|');
     }
 
     function renderStatus() {
@@ -654,7 +640,10 @@
       const all = currentItems();
       const visible = filteredItems(all).length;
       const filterTitle = getFilterMode() === 'movie' ? 'фильмы' : getFilterMode() === 'tv' ? 'сериалы' : 'все типы';
-      const count = visible + ' ' + (visible === 1 ? 'карточка' : 'карточек') + ' · ' + filterTitle;
+      const lastTwo = visible % 100;
+      const lastDigit = visible % 10;
+      const label = lastTwo >= 11 && lastTwo <= 14 ? 'карточек' : lastDigit === 1 ? 'карточка' : lastDigit >= 2 && lastDigit <= 4 ? 'карточки' : 'карточек';
+      const count = visible + ' ' + label + ' · ' + filterTitle;
       if (times.length) return count + ' · обновлено ' + new Date(Math.max(...times)).toLocaleString('ru-RU');
       return visible ? count : 'Выберите списки Kinopoisk и нажмите «Обновить» в верхней панели.';
     }
@@ -684,66 +673,64 @@
 
     function createMain() {
       content.empty();
-      const items = filteredItems(currentItems());
-      if (!items.length) {
+      const all = currentItems();
+      const movies = all.filter((item) => item.mediaType === 'movie');
+      const series = all.filter((item) => item.mediaType === 'tv');
+      const mode = getFilterMode();
+      const sections = mode === 'all'
+        ? [{ title: 'Фильмы', items: movies }, { title: 'Сериалы', items: series }]
+        : mode === 'movie' ? [{ title: 'Фильмы', items: movies }] : [{ title: 'Сериалы', items: series }];
+      const rows = sections.filter((section) => section.items.length).map((section) => ({
+        title: section.title,
+        results: section.items.map(lineCard),
+        total_pages: 1,
+        params: { items: { view: 7 } }
+      }));
+
+      if (!rows.length) {
         content.append('<div class="kinopolka__empty">В выбранных списках нет записей этого типа. Нажмите «Фильтр» сверху, чтобы показать остальные.</div>');
         return;
       }
       if (!Lampa.Maker || !Lampa.Maker.get || !Lampa.Maker.module || !Lampa.Utils || !Lampa.Utils.createInstance) {
-        content.append('<div class="kinopolka__empty">Эта версия Lampa не поддерживает встроенную сетку карточек.</div>');
+        content.append('<div class="kinopolka__empty">Эта версия Lampa не поддерживает штатные ряды карточек.</div>');
         return;
       }
 
-      const rows = getGridRows();
-      const columns = gridColumns(rows);
-      const pageSize = Math.max(60, Math.min(120, columns * rows * 2));
-      const cards = items.map(lineCard);
-      const totalPages = Math.ceil(cards.length / pageSize);
-      const categoryModules = Lampa.Maker.module('Category');
-      let gridStyle = document.getElementById('kinopolka-grid-runtime');
-      if (!gridStyle) {
-        gridStyle = document.createElement('style');
-        gridStyle.id = 'kinopolka-grid-runtime';
-        document.head.appendChild(gridStyle);
+      const mainModules = Lampa.Maker.module('Main');
+      if (!mainModules || !mainModules.MASK || !mainModules.MASK.base || !Lampa.Maker.get('Main')) {
+        content.append('<div class="kinopolka__empty">Эта версия Lampa не поддерживает штатные ряды карточек.</div>');
+        return;
       }
-      gridStyle.textContent = '.kinopolka-screen .kinopolka-grid.mapping--grid > *{width:' + (100 / columns).toFixed(4) + '%!important;box-sizing:border-box!important}';
       const object = {
         url: '',
         title: 'КиноПолка',
         page: 1,
-        params: { items: { mapping: 'grid', cols: Math.max(3, Math.min(6, columns)), limit_view: 60, limit_collection: 48 } }
+        params: {}
       };
 
-      main = Lampa.Utils.createInstance(Lampa.Maker.get('Category'), object, { module: categoryModules.MASK.base });
+      main = Lampa.Utils.createInstance(Lampa.Maker.get('Main'), object, { module: mainModules.MASK.base });
       main.activity = screenActivity;
       main.dataSignature = dataSignature();
-      main.kinopolkaColumns = columns;
       main.use({
-        onNext: function (resolve) {
-          const page = Number(this.object && this.object.page) || 1;
-          const start = (page - 1) * pageSize;
-          resolve({ results: cards.slice(start, start + pageSize), total_pages: totalPages });
-        },
-        onInstance: (card, data) => {
-          const element = card.render(true);
-          if (element && element.style) {
-            element.style.width = (100 / columns).toFixed(4) + '%';
-            element.style.boxSizing = 'border-box';
-          }
-          card.use({ onEnter: () => data.kinopolka_item && openFullCard(data.kinopolka_item) });
-        }
+        onInstance: (line) => line.use({
+          onInstance: (card, data) => card.use({
+            onEnter: () => data.kinopolka_item && openFullCard(data.kinopolka_item)
+          })
+        })
       });
       main.create();
-      main.body.addClass('kinopolka-grid');
       content.append(main.render());
-      main.build({ results: cards.slice(0, pageSize), total_pages: totalPages });
+      main.build(rows);
     }
 
-    function focusedItemId() {
+    function focusedItem() {
       if (!main || !main.items || !main.items.length) return null;
-      const index = Number(main.active) || 0;
-      const card = main.items[index];
-      return card && card.data && card.data.kinopolka_item && String(card.data.kinopolka_item.id);
+      const rowIndex = Number(main.active) || 0;
+      const line = main.items[rowIndex];
+      const cardIndex = Number(line && line.active) || 0;
+      const card = line && line.items && line.items[cardIndex];
+      const item = card && card.data && card.data.kinopolka_item;
+      return { id: item && String(item.id), row: rowIndex, card: cardIndex };
     }
 
     function syncMain(force) {
@@ -755,24 +742,41 @@
 
       let controller = '';
       try { controller = Lampa.Controller.enabled().name || ''; } catch {}
-      const wasStarted = controller === 'content' || controller === 'head';
-      const id = focusedItemId();
+      const wasStarted = controller === 'content' || controller === 'items_line' || controller === 'head';
+      const focus = focusedItem();
       if (main) main.destroy();
       main = null;
       createMain();
-      if (main) {
+      if (main && wasStarted) {
         main.dataSignature = signature;
-        if (wasStarted) {
-          main.start();
-          let index = main.items.findIndex((card) => String(card.data && card.data.kinopolka_item && card.data.kinopolka_item.id) === String(id));
-          if (index >= 0) {
-            main.active = index;
-            main.last = main.items[index].render(true);
-            main.scroll.update(main.last, false);
-            if (Lampa.Controller.collectionFocus) Lampa.Controller.collectionFocus(main.last, main.scroll.render(true));
+        main.start();
+        if (main.items.length) {
+          let rowIndex = -1;
+          let cardIndex = -1;
+          if (focus && focus.id) {
+            main.items.some((line, index) => {
+              const found = (line.items || []).findIndex((card) => String(card.data && card.data.kinopolka_item && card.data.kinopolka_item.id) === focus.id);
+              if (found >= 0) {
+                rowIndex = index;
+                cardIndex = found;
+                return true;
+              }
+              return false;
+            });
           }
-          if (controller === 'head') Lampa.Controller.toggle('head');
+          if (rowIndex < 0) rowIndex = Math.max(0, Math.min(focus ? focus.row : 0, main.items.length - 1));
+          const line = main.items[rowIndex];
+          if (line.items && line.items.length) {
+            if (cardIndex < 0) cardIndex = Math.max(0, Math.min(focus ? focus.card : 0, line.items.length - 1));
+            main.active = rowIndex;
+            main.scroll.update(line.render(true), false);
+            line.active = cardIndex;
+            line.last = line.items[cardIndex].render(true);
+            line.scroll.update(line.last, false);
+            line.toggle();
+          }
         }
+        if (controller === 'head') Lampa.Controller.toggle('head');
       }
       updateStatus();
     }
@@ -817,15 +821,6 @@
       showHeadPicker('Фильтр КиноПолки', options, (option) => Lampa.Storage.set(FILTER_MODE_KEY, option.value));
     }
 
-    function showGridPicker() {
-      const options = [
-        { value: 1, title: '1 ряд', selected: getGridRows() === 1 },
-        { value: 3, title: '3 ряда', selected: getGridRows() === 3 },
-        { value: 5, title: '5 рядов', selected: getGridRows() === 5 }
-      ];
-      showHeadPicker('Ряды в сетке', options, (option) => Lampa.Storage.set(GRID_ROWS_KEY, Number(option.value)));
-    }
-
     function refreshNow() {
       if (refreshPromise) return Lampa.Noty.show('КиноПолка уже обновляется.');
       lastError = '';
@@ -840,7 +835,6 @@
       removeHeadActions();
       addHeadAction(FOLDERS_ICON, 'Выбрать списки Kinopoisk', () => showFolderPicker(syncMain));
       addHeadAction(FILTER_ICON, 'Фильтр: все, фильмы или сериалы', showFilterPicker);
-      addHeadAction(GRID_ICON, 'Количество рядов: 1, 3 или 5', showGridPicker);
       addHeadAction(REFRESH_ICON, 'Обновить списки Kinopoisk', refreshNow);
     }
 
@@ -888,8 +882,8 @@
     Lampa.SettingsApi.addComponent({ component: PLUGIN_ID, name: 'КиноПолка', icon: ICON, before: 'plugins' });
     Lampa.SettingsApi.addParam({
       component: PLUGIN_ID,
-      param: { name: 'kinopolka_profile', type: 'input', values: '', placeholder: 'hanatos', default: DEFAULT_PROFILE },
-      field: { name: 'ID профиля Kinopoisk', description: 'Введите только имя из адреса профиля, например hanatos. Профиль должен быть публичным.' },
+      param: { name: 'kinopolka_profile', type: 'input', values: '', placeholder: 'например, kino_demo', default: DEFAULT_PROFILE },
+      field: { name: 'ID профиля Kinopoisk', description: 'Введите имя из адреса после /user/, например kino_demo. Профиль должен быть публичным.' },
       onChange: () => { lastError = ''; refreshIfStale(true); }
     });
     Lampa.SettingsApi.addParam({
@@ -897,21 +891,6 @@
       param: { name: 'kinopolka_refresh_hours', type: 'select', values: { '1': 'Каждый час', '3': 'Каждые 3 часа', '6': 'Каждые 6 часов', '12': 'Каждые 12 часов', '24': 'Раз в сутки' }, default: '6' },
       field: { name: 'Автообновление', description: 'Список читается напрямую устройством, пока запущена Lampa.' },
       onChange: () => { scheduleAutoRefresh(); }
-    });
-    Lampa.SettingsApi.addParam({
-      component: PLUGIN_ID,
-      param: {
-        name: GRID_ROWS_KEY,
-        type: 'select',
-        values: {
-          '1': '1 ряд',
-          '3': '3 ряда',
-          '5': '5 рядов'
-        },
-        default: '5'
-      },
-      field: { name: 'Количество рядов сетки', description: 'Тот же переключатель доступен сверху в КиноПолке. Фильтр фильмов и сериалов находится в верхней панели.' },
-      onChange: () => refreshVisibleScreen()
     });
     Lampa.SettingsApi.addParam({
       component: PLUGIN_ID,
