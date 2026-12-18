@@ -1,7 +1,14 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/language-English-6D4AFF?style=for-the-badge&labelColor=211F36" alt="English (current)"></a>
   <a href="README.ru.md"><img src="https://img.shields.io/badge/language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-6B7280?style=for-the-badge&labelColor=211F36" alt="Русский"></a>
-  <img src="https://img.shields.io/badge/version-0.9-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.9">
+  <img src="https://img.shields.io/badge/version-1.0-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 1.0">
+</p>
+
+<p align="center">
+  <a href="https://www.donationalerts.com/r/hanatos"><img src="https://files.donationalerts.com/uploads/qr/8814263/qr_dd68d9b9710c318188cf427215bebda4.png" alt="QR" width="150"></a>
+  <br>
+  <strong>Support the author</strong> — you can buy me a coffee: <a href="https://www.donationalerts.com/r/hanatos">donationalerts.com/r/hanatos</a><br>
+  <sub>Support is voluntary: the plugin stays free and fully working without it.</sub>
 </p>
 
 <p align="center">
@@ -16,7 +23,7 @@
 </p>
 
 <p align="center">
-  <strong>Author: Hanatos</strong> · <strong>Version 0.9</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
+  <strong>Author: Hanatos</strong> · <strong>Version 1.0</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
 </p>
 
 ## Screenshots
@@ -77,7 +84,7 @@ In CUB open **My plugins → Add a new plugin** and fill in:
 
 Save the plugin. On Android TV, sign in to the same CUB account (**Settings → Sync**), then open **Settings → Extensions → Installed from CUB**, enable **Kinopolka** and restart Lampa.
 
-> This is the one permanent install link, and it never changes: it always serves the **newest release** of the plugin straight from GitHub, so a new version reaches your device after you restart Lampa — no CDN cache delay. If you prefer a fixed address for a specific release, use `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.9/plugin.js`.
+> This is the one permanent install link, and it never changes: it always serves the **newest release** of the plugin straight from GitHub, so a new version reaches your device after you restart Lampa — no CDN cache delay. If you prefer a fixed address for a specific release, use `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v1.0/plugin.js`.
 
 **Without a CUB profile:** in Lampa open **Settings → Extensions → Add plugin**, paste the same URL and confirm. Enable the plugin if it is not enabled yet and restart Lampa.
 
@@ -96,7 +103,7 @@ Save the plugin. On Android TV, sign in to the same CUB account (**Settings → 
 - **Lists:** Plan to watch, Watched, Rated — public Kinopoisk lists of one public profile.
 - **Filter:** All / Movies / TV Series in the top bar.
 - **Layout:** two modes in settings — **Grid** (five posters per row, scroll down) and **Rows** (horizontal Movies and TV Series rows, five posters visible, scroll right to the end of the list); cards are rendered in batches (20 at first, +25 while scrolling) for smooth navigation.
-- **Design:** compact header with the author, customizable backgrounds, plugin icon from the original artwork (colored in the header, white silhouette in the Lampa menu and settings).
+- **Design:** compact header with the author and the plugin version, customizable backgrounds, plugin icon from the original artwork (colored in the header, white silhouette in the Lampa menu and settings).
 - **Backgrounds:** two independent settings — **Header (banner) background** and **Background behind posters** — each with Glass/Cinema scene (default), **Transparent**, **Semi-transparent**, **Black (OLED)**, and three pictures: *Cinema hall*, *Neon reel*, *Film strip*.
 - **Adaptive layout:** full-size layout for LG webOS and 1080p/4K screens, plus a compact layout for Android TV and narrow CSS viewports (~960×540) — the header stays compact and section headings are never hidden under it.
 - **Order:** by date added on Kinopoisk (public profile GraphQL, `UPDATED_AT_DESC`); several selected lists are merged in list order, then by Kinopoisk position.
@@ -108,7 +115,9 @@ Save the plugin. On Android TV, sign in to the same CUB account (**Settings → 
 - **Opening & actions:** OK opens the exact Lampa card or Lampa search; hold OK opens the native Lampa **Action** menu with favorite categories and status marks; the context action **Add to Lampa favorites** is also available from the card menu.
 - **Read-only:** the plugin never modifies Kinopoisk and never removes items from its lists.
 - **Error handling:** if a background refresh fails while cache exists, cached cards stay visible with a compact red notice and the last successful update time; empty states explain whether the profile, lists, loading or an error is the reason.
-- **Settings:** profile, poster overlays on/off, plugin language, layout, header background, screen background, CORS proxy, auto-refresh interval, list selection, refresh now and about.
+- **Settings:** profile, poster overlays on/off, plugin language, layout, header background, screen background, CORS proxy, auto-refresh interval, list selection, refresh now, support the author and about.
+- **A "Buy me a coffee" button in the header:** on the right side of the status line it opens a window with a QR code and a link to the support page https://www.donationalerts.com/r/hanatos.
+- **A "Support the author" item in the settings:** the same QR code and a link to the support page. Support is voluntary — the plugin stays free and fully working without it.
 
 ## Languages
 
@@ -145,8 +154,11 @@ Open **Settings → Kinopolka**:
 - **Header (banner) background** — `Glass` (default), `Transparent`, `Semi-transparent`, `Black (OLED)`, or one of the pictures: `Cinema hall`, `Neon reel`, `Film strip`.
 - **Background behind posters** — `Cinema scene` (default), `Transparent (Lampa background)`, `Semi-transparent`, `Black (OLED)`, or one of the pictures above.
 - **Poster overlays** — a switch right under the Kinopoisk profile field: keep the KP rating, year, Movie/Series badge, genre chips and folder chip on the poster, or turn them off for clean covers.
+- **Support the author** — a QR code and a link to the support page; support is voluntary, the plugin stays free and fully working without it.
 
 The two backgrounds are configured independently. `Transparent` shows Lampa's own background, `Semi-transparent` adds only a light darkening layer, and `Black (OLED)` uses pure black without pictures or gradients for OLED TVs. Background pictures are loaded only when selected.
+
+The plugin header now reads **"BY HANATOS — PLUGIN VERSION 1.0"** (Russian: **"АВТОР HANATOS — ВЕРСИЯ ПЛАГИНА 1.0"**): the version is signed right in the header and is updated together with the plugin.
 
 ## Resource usage
 
@@ -192,10 +204,27 @@ You may not copy the source code, modify it, or make forks, modifications and ne
 
 Kinopolka is not affiliated with Kinopoisk: the author has no relation to that service, does not represent it and receives no income from it. The plugin only reads public lists by the open profile ID, does not sign in to an account and does not store logins, passwords or tokens, so no payment or rights confirmation is required. The full agreement is in the [LICENSE](LICENSE) file.
 
+## Support the author
+
+Support is voluntary: the plugin is free, and without it nothing changes and nothing is switched off.
+
+Two ways to support the author — scan the QR code with your phone camera or open the support page:
+
+<p align="center">
+  <a href="https://www.donationalerts.com/r/hanatos"><img src="https://files.donationalerts.com/uploads/qr/8814263/qr_dd68d9b9710c318188cf427215bebda4.png" alt="QR code for supporting the author" width="180"></a>
+  <br>
+  <a href="https://www.donationalerts.com/r/hanatos">https://www.donationalerts.com/r/hanatos</a>
+</p>
+
+The **"Buy me a coffee"** button is right in the plugin header — at the bottom right, next to the status line: it opens a window with a QR code and a link to the support page. There is a second **"Support the author"** item in **Settings → Kinopolka** — with the same QR code and link.
+
+No mandatory payments, subscriptions or conditions: support changes nothing in the license and in the plugin's features.
+
 ## Version history
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| **1.0** | 2026-12-18 | Added a "Buy me a coffee" button in the screen header and a "Support the author" item in the settings — a QR code and a link to the support page — plus a donation banner in the README; the header now reads "BY HANATOS — PLUGIN VERSION 1.0", and the glow of the focused poster no longer overlaps the strip behind the section heading. |
 | **0.9** | 2026-12-18 | Fixed the Rows layout not scrolling down to the "TV Series" section and clipping the focused poster; the vertical rhythm is aligned, the header now reads "BY HANATOS — 0.9" without Kinopoisk and Lampa mentions, and a "License and disclaimer" item plus the LICENSE file were added. |
 | **0.8** | 2026-12-18 | Fixed the section heading vanishing in the Rows layout when you navigate back up; headings are slightly larger and sit further from the posters so a focused poster never touches them. |
 | **0.7** | 2026-12-18 | The permanent install link now points to the GitHub release asset (`releases/latest/download/plugin.js`), so it always serves the newest release immediately — no CDN branch cache delay; the asset is attached automatically when a release is published. |
@@ -225,5 +254,6 @@ Full details: [CHANGELOG.md](CHANGELOG.md).
 
 <p align="center">
   Created by <a href="https://github.com/iHanatos">Hanatos</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">github.com/iHanatos/kinopolka-lampa</a><br>
+  Support the author: <a href="https://www.donationalerts.com/r/hanatos">donationalerts.com/r/hanatos</a> (voluntary)<br>
   <sub>Kinopolka is free to use, but the plugin code is copyrighted by its author — modifying it or releasing your own builds requires the author's permission (<a href="LICENSE">LICENSE</a>). The code is provided as is, without warranty: the plugin may contain inaccuracies and bugs, and Kinopoisk's unofficial API may change at any time. Kinopoisk is a trademark of its respective owner. Kinopolka is not affiliated with Kinopoisk or Lampa.</sub>
 </p>

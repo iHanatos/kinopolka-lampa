@@ -5,7 +5,7 @@
   if (window.kinopolka_plugin_loaded) return;
   window.kinopolka_plugin_loaded = true;
 
-  const PLUGIN_VERSION = '0.9';
+  const PLUGIN_VERSION = '1.0';
   const PLUGIN_ID = 'kinopolka';
   const PLUGIN_AUTHOR = 'Hanatos';
   const API_URL = 'https://graphql.kinopoisk.ru/graphql/';
@@ -48,6 +48,10 @@
   const REFRESH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4.9 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5"/><path d="M19.1 15a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>';
   const FOLDERS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 9h18"/></svg>';
   const FILTER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6.2 7.1v5.5l-3.6 1.9v-7.4z"/></svg>';
+  const COFFEE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5.5A5.5 5.5 0 0 1 11.5 19h-2A5.5 5.5 0 0 1 4 13.5z"/><path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8.5 2.5c-.7 1 .7 1.7 0 2.8M12.5 2.5c-.7 1 .7 1.7 0 2.8"/></svg>';
+  // Voluntary support: the donation page and its QR code.
+  const DONATE_URL = 'https://www.donationalerts.com/r/hanatos';
+  const DONATE_QR = 'https://files.donationalerts.com/uploads/qr/8814263/qr_dd68d9b9710c318188cf427215bebda4.png';
   const EMPTY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/><path d="m10.2 9.2 4.6 2.8-4.6 2.8z" fill="currentColor" stroke="none"/></svg>';
   const POSTER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8" cy="9" r="1.4"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>';
 
@@ -114,6 +118,7 @@
       menu_title: 'КиноПолка',
       screen_title: 'КиноПолка',
       eyebrow: 'АВТОР HANATOS',
+      version_label: 'версия плагина',
       subtitle: 'Фильмы и сериалы из публичных списков — по дате добавления',
       untitled: 'Без названия',
       section_movies: 'Фильмы',
@@ -237,14 +242,20 @@
       settings_refresh_action_name: 'Обновить сейчас',
       settings_refresh_action_desc: 'Загрузить выбранные списки прямо из Kinopoisk.',
       settings_about_name: 'О плагине',
-      settings_about_desc: 'КиноПолка показывает публичные списки Kinopoisk в Lampa. Создатель: {author}. Сервер и вход не нужны. На Android список загружается напрямую; на LG webOS и в браузере укажите CORS-прокси в настройках. Версия {version}.',
+      settings_about_desc: '<div class="kinopolka-text"><p>КиноПолка показывает публичные списки Kinopoisk в Lampa.</p><p>Создатель: {author}. Сервер и вход не нужны.</p><p>На Android список загружается напрямую; на LG webOS и в браузере укажите CORS-прокси в настройках.</p><p>Версия {version}.</p></div>',
       settings_license_name: 'Лицензия и дисклеймер',
-      settings_license_desc: 'Плагин бесплатный, его можно свободно использовать. Копировать код, изменять его и выпускать собственные сборки без письменного разрешения автора запрещено — авторские права принадлежат автору плагина. Плагин не связан с Кинопоиском: автор не имеет отношения к этому сервису, не представляет его и не получает от него дохода. Данные берутся из публичных списков Кинопоиска, поэтому авторизация и оплата не нужны.'
+      settings_license_desc: '<div class="kinopolka-text"><p>Плагин бесплатный, его можно свободно использовать.</p><p>Копировать код, изменять его и выпускать собственные сборки без письменного разрешения автора запрещено — авторские права принадлежат автору плагина.</p><p>Плагин не связан с Кинопоиском: автор не имеет отношения к этому сервису, не представляет его и не получает от него дохода.</p><p>Данные берутся из публичных списков Кинопоиска, поэтому авторизация и оплата не нужны.</p></div>',
+      donate_name: 'Угостить кофе',
+      donate_title: 'Поддержать автора',
+      donate_text: 'Поддержка добровольная: плагин остаётся бесплатным и полностью рабочим без неё. Отсканируйте код камерой телефона или откройте страницу поддержки.',
+      donate_note: 'Спасибо!',
+      donate_settings_name: 'Поддержать автора'
     },
     en: {
       menu_title: 'Kinopolka',
       screen_title: 'Kinopolka',
       eyebrow: 'BY HANATOS',
+      version_label: 'plugin version',
       subtitle: 'Movies and TV series from public lists — ordered by date added',
       untitled: 'Untitled',
       section_movies: 'Movies',
@@ -368,9 +379,14 @@
       settings_refresh_action_name: 'Refresh now',
       settings_refresh_action_desc: 'Load the selected lists directly from Kinopoisk.',
       settings_about_name: 'About',
-      settings_about_desc: 'Kinopolka shows public Kinopoisk lists in Lampa. Author: {author}. No server or sign-in required. On Android the list loads directly; on LG webOS and in browsers set a CORS proxy in the settings. Version {version}.',
+      settings_about_desc: '<div class="kinopolka-text"><p>Kinopolka shows public Kinopoisk lists in Lampa.</p><p>Author: {author}. No server or sign-in required.</p><p>On Android the list loads directly; on LG webOS and in browsers set a CORS proxy in the settings.</p><p>Version {version}.</p></div>',
       settings_license_name: 'License and disclaimer',
-      settings_license_desc: 'The plugin is free and may be used freely. You may not copy the code, modify it, or publish your own builds of it without the author’s written permission — the copyright belongs to the plugin author. The plugin is not affiliated with Kinopoisk: the author has no connection to that service, does not represent it and receives no income from it. The data comes from public Kinopoisk lists, so no authorization or payment is required.'
+      settings_license_desc: '<div class="kinopolka-text"><p>The plugin is free and may be used freely.</p><p>You may not copy the code, modify it, or publish your own builds of it without the author’s written permission — the copyright belongs to the plugin author.</p><p>The plugin is not affiliated with Kinopoisk: the author has no connection to that service, does not represent it and receives no income from it.</p><p>The data comes from public Kinopoisk lists, so no authorization or payment is required.</p></div>',
+      donate_name: 'Buy me a coffee',
+      donate_title: 'Support the author',
+      donate_text: 'Support is voluntary: the plugin stays free and fully working without it. Scan the code with your phone camera or open the support page.',
+      donate_note: 'Thank you!',
+      donate_settings_name: 'Support the author'
     }
   };
 
@@ -1272,6 +1288,26 @@
       @keyframes kinopolka-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
       @keyframes kinopolka-progress{0%{left:-40%}100%{left:104%}}
 
+      /* support the author (voluntary donation) */
+      .kinopolka-donate{flex:0 0 auto;display:inline-flex;align-items:center;gap:.42rem;height:1.75rem;padding:0 .85rem;margin-left:auto;border:1px solid rgba(255,209,138,.38);border-radius:999px;background:linear-gradient(120deg,rgba(255,209,138,.18),rgba(167,139,255,.18));color:#ffe2ab;font-family:inherit;font-size:.72rem;font-weight:700;letter-spacing:.01em;white-space:nowrap;cursor:pointer;outline:none;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+      .kinopolka-donate__icon{display:flex;align-items:center;justify-content:center}
+      .kinopolka-donate__icon svg{width:1.05rem;height:1.05rem}
+      .kinopolka-donate:hover{border-color:rgba(255,209,138,.7)}
+      .kinopolka-donate.focus{border-color:rgba(255,209,138,.95);box-shadow:0 0 0 .1rem rgba(255,209,138,.4),0 .5rem 1.4rem rgba(0,0,0,.42);transform:translateY(-1px)}
+      .kinopolka-donate-modal{display:flex;align-items:center;gap:1.2rem;padding:.5rem .2rem}
+      .kinopolka-donate-modal__qr{flex:0 0 auto;width:11rem;height:11rem;border-radius:1rem;background:#fff;padding:.5rem;box-sizing:content-box}
+      .kinopolka-donate-modal__text{min-width:0;font-size:.92rem;line-height:1.5;color:rgba(245,243,255,.86)}
+      .kinopolka-donate-modal__lead{margin:0 0 .7rem}
+      .kinopolka-donate-modal__link{display:inline-block;color:#ffd18a;font-weight:700;text-decoration:none;word-break:break-all}
+      .kinopolka-donate-modal__note{margin:.7rem 0 0;color:rgba(230,227,248,.6)}
+      .kinopolka-donate-box{display:flex;align-items:center;gap:.9rem;margin-top:.4rem}
+      .kinopolka-donate-box__qr{flex:0 0 auto;width:7.5rem;height:7.5rem;border-radius:.7rem;background:#fff;padding:.4rem;box-sizing:content-box}
+      .kinopolka-donate-box__text{min-width:0;font-size:.85rem;line-height:1.45}
+      .kinopolka-donate-box__text p{margin:0 0 .5rem}
+      .kinopolka-donate-box__link{color:#ffd18a;font-weight:700;text-decoration:none;word-break:break-all}
+      .kinopolka-text p{margin:0 0 .7rem}
+      .kinopolka-text p:last-child{margin-bottom:0}
+
       /* header (banner) background variants */
       .kinopolka-hero.kinopolka-hero--transparent{background:none;border-color:transparent;box-shadow:none}
       .kinopolka-hero.kinopolka-hero--transparent .kinopolka-hero__aurora,.kinopolka-hero.kinopolka-hero--transparent .kinopolka-hero__grid{display:none}
@@ -1303,8 +1339,8 @@
 
       .kinopolka-section{position:relative;z-index:2}
       .kinopolka-section+.kinopolka-section{margin-top:2.2rem}
-      .kinopolka-section__head{position:relative;z-index:3;display:flex;align-items:center;margin:0 0 1rem;padding:0 .1rem}
-      .kinopolka-section__head:before{content:"";position:absolute;left:-.8rem;right:-.8rem;top:-.6rem;bottom:-.6rem;z-index:-1;border-radius:1.1rem;background:linear-gradient(90deg,rgba(8,9,18,.88) 0%,rgba(8,9,18,.6) 40%,rgba(8,9,18,0) 100%)}
+      .kinopolka-section__head{position:relative;z-index:3;display:flex;align-items:center;margin:0 0 1.35rem;padding:0 .1rem}
+      .kinopolka-section__head:before{content:"";position:absolute;left:-.8rem;right:-.8rem;top:-.55rem;bottom:-.2rem;z-index:-1;border-radius:1.1rem;background:linear-gradient(90deg,rgba(8,9,18,.88) 0%,rgba(8,9,18,.6) 40%,rgba(8,9,18,0) 100%)}
       .kinopolka-section__mark{flex:0 0 auto;width:.38rem;height:2.1rem;border-radius:99px;background:linear-gradient(180deg,#ffd18a 0%,#f48c68 52%,#a78bff 100%);box-shadow:0 0 .9rem rgba(244,140,104,.45)}
       .kinopolka-section__title{flex:0 0 auto;margin:0 0 0 .9rem;font-size:2.15rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;text-shadow:0 .2rem 1.4rem rgba(0,0,0,.7)}
       .kinopolka-section__count{flex:0 0 auto;margin-left:.95rem;padding:.36rem .85rem;border-radius:999px;font-size:.9rem;line-height:1.05;font-weight:800;letter-spacing:.02em;color:var(--kp-amber);background:rgba(255,209,138,.14);border:1px solid rgba(255,209,138,.3);box-shadow:0 .3rem .9rem rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
@@ -1312,9 +1348,9 @@
 
       .kinopolka-section__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.55rem 1.1rem;align-items:start}
       .kinopolka-section--rows .kinopolka-section__head{margin-bottom:0}
-      .kinopolka-section--rows .kinopolka-row__viewport{position:relative;overflow:hidden;margin:0 -3.2vw;padding:1rem 3.2vw 1rem}
+      .kinopolka-section--rows .kinopolka-row__viewport{position:relative;overflow:hidden;margin:0 -3.2vw;padding:1.35rem 3.2vw 1rem}
       .kinopolka-section--rows .kinopolka-section__grid{display:flex;flex-wrap:nowrap;gap:1.1rem;width:max-content;align-items:flex-start;padding-right:1.4rem;will-change:transform;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
-      .kinopolka-section--rows .kinopolka-card{flex:0 0 auto;width:min(calc((93.6vw - 4.4rem) / 5),calc((100vh - 19rem) / 1.5))}
+      .kinopolka-section--rows .kinopolka-card{flex:0 0 auto;width:min(calc((93.6vw - 4.4rem) / 5),calc((100vh - 20rem) / 1.5))}
       .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:1.35rem}
       .kinopolka-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:.95rem;outline:none;cursor:pointer;transform-origin:50% 50%;transition:transform .2s cubic-bezier(.2,.7,.2,1);will-change:transform}
       .kinopolka-card__poster{position:relative;height:0;padding-top:150%;border-radius:.85rem;overflow:hidden;background:linear-gradient(155deg,#27263c 0%,#16161f 100%);border:1px solid rgba(255,255,255,.09);box-shadow:0 .55rem 1.35rem rgba(0,0,0,.4);transition:border-color .2s ease,box-shadow .2s ease}
@@ -1342,12 +1378,12 @@
       .kinopolka-card__body{padding:.5rem .12rem 0;min-width:0}
       .kinopolka-screen.kinopolka-hide-overlays .kinopolka-card__topleft,.kinopolka-screen.kinopolka-hide-overlays .kinopolka-card__type,.kinopolka-screen.kinopolka-hide-overlays .kinopolka-card__genres{display:none}
       .kinopolka-card__title{font-size:.9rem;font-weight:650;line-height:1.27;color:#f1effb;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.54em;word-break:break-word;transition:color .2s ease}
-      .kinopolka-card.focus{transform:scale(1.05);z-index:3}
+      .kinopolka-card.focus{transform:scale(1.04);z-index:3}
       .kinopolka-card.focus .kinopolka-card__poster{border-color:rgba(255,209,138,.9);box-shadow:0 0 0 .12rem rgba(255,209,138,.55),0 0 0 .34rem rgba(167,139,255,.28),0 1.3rem 2.6rem rgba(0,0,0,.62)}
       .kinopolka-card.focus .kinopolka-card__title{color:#fff}
       .kinopolka-card.focus .kinopolka-card__img{filter:brightness(1.06)}
       @media(hover:hover){
-        .kinopolka-card:hover{transform:scale(1.05);z-index:3}
+        .kinopolka-card:hover{transform:scale(1.04);z-index:3}
         .kinopolka-card:hover .kinopolka-card__poster{border-color:rgba(255,209,138,.9);box-shadow:0 0 0 .12rem rgba(255,209,138,.55),0 0 0 .34rem rgba(167,139,255,.28),0 1.3rem 2.6rem rgba(0,0,0,.62)}
         .kinopolka-card:hover .kinopolka-card__title{color:#fff}
         .kinopolka-card:hover .kinopolka-card__img{filter:brightness(1.06)}
@@ -1377,6 +1413,8 @@
         .kinopolka-stat__kicker{font-size:.46rem;letter-spacing:.1em;margin-bottom:.2rem}
         .kinopolka-stat__text{font-size:.62rem;max-width:7rem}
         .kinopolka-hero__foot{min-height:1rem;padding:.06rem .9rem .28rem;font-size:.56rem}
+        .kinopolka-donate{height:1.35rem;padding:0 .6rem;font-size:.55rem;gap:.3rem}
+        .kinopolka-donate__icon svg{width:.85rem;height:.85rem}
         .kinopolka-hero__dot{width:.3rem;height:.3rem;margin-right:.35rem}
         .kinopolka-notice{margin:.5rem 2.2vw 0;padding:.45rem .7rem;font-size:.64rem;border-radius:.7rem}
         .kinopolka-notice__icon{width:.9rem;height:.9rem;font-size:.54rem;margin-right:.45rem;margin-top:0}
@@ -1384,16 +1422,16 @@
         .kinopolka__content:before{height:.6rem}
         .kinopolka__content .scroll__body{padding:.1rem 2.2vw 1.6rem}
         .kinopolka-section+.kinopolka-section{margin-top:1.35rem}
-        .kinopolka-section__head{margin-bottom:.5rem}
-        .kinopolka-section__head:before{left:-.5rem;right:-.5rem;top:-.4rem;bottom:-.4rem}
+        .kinopolka-section__head{margin-bottom:.8rem}
+        .kinopolka-section__head:before{left:-.5rem;right:-.5rem;top:-.35rem;bottom:-.15rem}
         .kinopolka-section__mark{width:.28rem;height:1.45rem}
         .kinopolka-section__title{margin-left:.65rem;font-size:1.4rem}
         .kinopolka-section__count{margin-left:.55rem;padding:.22rem .55rem;font-size:.68rem}
         .kinopolka-section__line{margin-left:.7rem}
         .kinopolka-section__grid{gap:.95rem .55rem}
-        .kinopolka-section--rows .kinopolka-row__viewport{margin:0 -2.2vw;padding:.5rem 2.2vw .5rem}
+        .kinopolka-section--rows .kinopolka-row__viewport{margin:0 -2.2vw;padding:.8rem 2.2vw .5rem}
         .kinopolka-section--rows .kinopolka-section__grid{gap:.55rem;padding-right:.9rem}
-        .kinopolka-section--rows .kinopolka-card{width:min(calc((95.6vw - 2.2rem) / 5),calc((100vh - 12rem) / 1.5))}
+        .kinopolka-section--rows .kinopolka-card{width:min(calc((95.6vw - 2.2rem) / 5),calc((100vh - 13rem) / 1.5))}
         .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:1.05rem}
         .kinopolka-card__poster{border-radius:.62rem}
         .kinopolka-card__placeholder svg{width:1.5rem;height:1.5rem}
@@ -1425,6 +1463,55 @@
       }
     `;
     document.head.appendChild(style);
+  }
+
+  // Support the author: a small modal with the donation QR code and the link.
+  function donateSettingsHtml() {
+    return '<div class="kinopolka-donate-box">' +
+      '<img class="kinopolka-donate-box__qr" src="' + DONATE_QR + '" alt="QR">' +
+      '<div class="kinopolka-donate-box__text">' +
+      '<p>' + t('donate_text') + '</p>' +
+      '<a class="kinopolka-donate-box__link" href="' + DONATE_URL + '" target="_blank" rel="noopener">' + DONATE_URL + '</a>' +
+      '</div></div>';
+  }
+
+  function openDonateModal() {
+    if (!Lampa.Modal || typeof Lampa.Modal.open !== 'function') return;
+    if (typeof Lampa.Modal.opened === 'function' && Lampa.Modal.opened()) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'kinopolka-donate-modal';
+    const qr = document.createElement('img');
+    qr.className = 'kinopolka-donate-modal__qr';
+    qr.alt = 'QR';
+    qr.src = DONATE_QR;
+    const text = document.createElement('div');
+    text.className = 'kinopolka-donate-modal__text';
+    const lead = document.createElement('p');
+    lead.className = 'kinopolka-donate-modal__lead';
+    lead.textContent = t('donate_text');
+    const link = document.createElement('a');
+    link.className = 'kinopolka-donate-modal__link selector';
+    link.href = DONATE_URL;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = DONATE_URL;
+    const openLink = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      try { window.open(DONATE_URL, '_blank', 'noopener'); } catch (error) {}
+    };
+    link.addEventListener('click', openLink);
+    link.addEventListener('hover:enter', openLink);
+    const note = document.createElement('p');
+    note.className = 'kinopolka-donate-modal__note';
+    note.textContent = t('donate_note');
+    text.appendChild(lead);
+    text.appendChild(link);
+    text.appendChild(note);
+    wrap.appendChild(qr);
+    wrap.appendChild(text);
+    try {
+      Lampa.Modal.open({ title: t('donate_title'), html: $(wrap), size: 'medium' });
+    } catch (error) {}
   }
 
   function Screen() {
@@ -1467,6 +1554,10 @@
             '<span class="kinopolka-hero__dot" aria-hidden="true"></span>' +
             '<span class="kinopolka-hero__status" aria-live="polite"></span>' +
             '<span class="kinopolka-hero__progress" aria-hidden="true"></span>' +
+            '<button type="button" class="kinopolka-donate selector">' +
+              '<span class="kinopolka-donate__icon" aria-hidden="true">' + COFFEE_ICON + '</span>' +
+              '<span class="kinopolka-donate__text"></span>' +
+            '</button>' +
           '</div>' +
         '</header>' +
         '<div class="kinopolka-notice" role="alert"><span class="kinopolka-notice__icon" aria-hidden="true">!</span><span class="kinopolka-notice__text"></span></div>' +
@@ -1489,6 +1580,12 @@
     const profileText = html.find('.kinopolka-stat--profile .kinopolka-stat__text');
     const noticeNode = html.find('.kinopolka-notice');
     const noticeText = html.find('.kinopolka-notice__text');
+    const donateNode = html.find('.kinopolka-donate');
+    const donateElement = donateNode && donateNode.length ? donateNode[0] : null;
+    if (donateElement) {
+      donateElement.addEventListener('click', () => openDonateModal());
+      donateElement.addEventListener('hover:enter', () => openDonateModal());
+    }
 
     let scroll = null;
     let sections = [];
@@ -1615,9 +1712,13 @@
     }
 
     function updateStaticTexts() {
-      eyebrowNode.text(t('eyebrow') + ' — ' + PLUGIN_VERSION);
+      eyebrowNode.text(t('eyebrow') + ' — ' + t('version_label') + ' ' + PLUGIN_VERSION);
       titleNode.text(t('screen_title'));
       subtitleNode.text(t('subtitle'));
+      if (donateNode && donateNode.length) {
+        donateNode.find('.kinopolka-donate__text').text(t('donate_name'));
+        donateNode.attr('aria-label', t('donate_title'));
+      }
       filterKicker.text(t('stat_filter'));
       profileKicker.text(t('stat_profile'));
       updateHeaderMeta();
@@ -1964,6 +2065,24 @@
       }
     }
 
+    // True when the focus is on a card of the first section — the support button of the header goes above it.
+    function isFirstSectionFocused() {
+      if (!sections.length || !donateElement) return false;
+      const focused = document.querySelector('.selector.focus');
+      if (!focused || !focused.classList.contains('kinopolka-card')) return false;
+      const section = focused.closest ? focused.closest('.kinopolka-section') : null;
+      if (!section || section.getAttribute('data-section') !== sections[0].id) return false;
+      return true;
+    }
+
+    // The support button lives in the header, so it is added to the navigation collection separately.
+    function syncCollection() {
+      try {
+        Lampa.Controller.collectionSet(scroll.render(true));
+        if (donateNode && donateNode.length) Lampa.Controller.collectionAppend(donateNode);
+      } catch {}
+    }
+
     function buildContent(force, options) {
       if (!scroll || destroyed) return;
       options = options || {};
@@ -2085,7 +2204,7 @@
           ensureCardVisible(targetEl);
           if (isContentActive()) {
             try {
-              Lampa.Controller.collectionSet(scroll.render(true));
+              syncCollection();
               Lampa.Controller.collectionFocus(targetEl, scroll.render(true));
             } catch {}
           }
@@ -2094,7 +2213,7 @@
         lastFocusedId = '';
         lastFocusedSection = '';
         if (isContentActive()) {
-          try { Lampa.Controller.collectionSet(scroll.render(true)); } catch {}
+          try { syncCollection(); } catch {}
         }
       }
     }
@@ -2125,7 +2244,7 @@
       toggle: () => {
         if (!scroll || destroyed) return;
         scroll.restorePosition();
-        Lampa.Controller.collectionSet(scroll.render(true));
+        syncCollection();
         let target = lastCard && document.body.contains(lastCard) ? lastCard : null;
         if (!target) target = findCardById(lastFocusedId);
         if (!target) target = scroll.render(true).querySelector('.kinopolka-card.selector');
@@ -2144,6 +2263,16 @@
         if (Navigator.canmove('right')) Navigator.move('right');
       },
       up: () => {
+        // Up from the first section goes to the support button in the header, and from there to the Lampa header.
+        const focused = document.querySelector('.selector.focus');
+        if (donateElement && focused === donateElement) {
+          Lampa.Controller.toggle('head');
+          return;
+        }
+        if (isFirstSectionFocused()) {
+          try { Lampa.Controller.collectionFocus(donateElement, scroll.render(true)); } catch {}
+          return;
+        }
         if (Navigator.canmove('up')) Navigator.move('up');
         else Lampa.Controller.toggle('head');
       },
@@ -2510,6 +2639,11 @@
       component: PLUGIN_ID,
       param: { name: 'kinopolka_license', type: 'static' },
       field: { name: t('settings_license_name'), description: t('settings_license_desc') }
+    });
+    settingsApi.addParam({
+      component: PLUGIN_ID,
+      param: { name: 'kinopolka_donate', type: 'static' },
+      field: { name: t('donate_settings_name'), description: donateSettingsHtml() }
     });
   }
 

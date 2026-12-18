@@ -3,6 +3,24 @@
 All notable changes to **Kinopolka for Lampa** are documented in this file.
 Russian version: [CHANGELOG.ru.md](CHANGELOG.ru.md) · Repository: [iHanatos/kinopolka-lampa](https://github.com/iHanatos/kinopolka-lampa)
 
+## [1.0] — 2026-12-18
+
+### Added
+
+- **A "Buy me a coffee" button right in the screen header** (bottom right, next to the status line): it opens a window with a QR code and a link to the support page https://www.donationalerts.com/r/hanatos.
+- **A "Support the author" item in "Settings → Kinopolka"** — the same QR code and link.
+- **A donation banner with a QR code and a link in the README** (RU/EN) and in the repository description on GitHub. Support is voluntary: the plugin stays free and fully working without it.
+
+### Fixed
+
+- **The glow of the focused poster and the dark strip behind the section heading no longer overlap each other or the "Movies" / "TV Series" titles** — the scale of the focused card is reduced from 1.05 to 1.04, and the strip behind the heading is shorter at the bottom.
+
+### Changed
+
+- **The header now reads "BY HANATOS — PLUGIN VERSION 1.0"** (Russian: "АВТОР HANATOS — ВЕРСИЯ ПЛАГИНА 1.0") — the plugin version is signed right in the header.
+- **The "About the plugin" and "License and disclaimer" texts in the settings are split into separate paragraphs**: first what is allowed, then a separate paragraph with what is not.
+- **The gap from the section heading to the posters is a little larger now** (21 px instead of 16 px on 1080p), so a row does not stick to the title; in compact mode — 13 px instead of 8 px.
+
 ## [0.9] — 2026-12-18
 
 ### Fixed
