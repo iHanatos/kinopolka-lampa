@@ -4,8 +4,9 @@
 
 - Репозиторий: https://github.com/iHanatos/kinopolka-lampa
 - Ветка: `main`; текущая версия плагина: `0.4` (`PLUGIN_VERSION` в `plugin.js`), дата релиза 2026-12-18.
-- Ссылка установки для CUB и прямой установки:
-  https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/plugin.js
+- Ссылка установки для CUB и прямой установки (закреплённая за релизом, отдаётся сразу):
+  https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.4/plugin.js
+  Автообновляемая: https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/plugin.js — ветка @main на jsDelivr кэшируется (до 12 ч), поэтому после push свежий файл может появиться не сразу; purge API имеет throttling. Для мгновенной проверки использовать закреплённую ссылку или `@<tag>/plugin.js`.
 - История версий: `CHANGELOG.md` (EN) и `CHANGELOG.ru.md` (RU): `0.1` (2026-12-17), `0.2` (2026-12-18), `0.3` (2026-12-18), `0.4` (2026-12-18, текущий). Каждый выпуск сопровождается тегом и GitHub Release (`v0.1` … `v0.4`).
 - Документация: `README.md` (EN, по умолчанию) и `README.ru.md` (RU) с кнопками переключения языка сверху; в README есть разделы «Потребление ресурсов» и «Платформы».
 

@@ -36,7 +36,7 @@
   const FOLDER_MINI_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>';
   // Where the plugin was loaded from (jsDelivr, mirror or local dev server) — used for background image assets.
   const PLUGIN_SCRIPT_SRC = (function () { try { return (document.currentScript && document.currentScript.src) || ''; } catch (e) { return ''; } })();
-  const FALLBACK_ASSET_BASE = 'https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/';
+  const FALLBACK_ASSET_BASE = 'https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v' + PLUGIN_VERSION + '/';
   const BG_IMAGES = {
     img1: 'assets/backgrounds/cinema-hall.webp',
     img2: 'assets/backgrounds/neon-reel.webp',
