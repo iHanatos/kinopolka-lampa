@@ -3,6 +3,22 @@
 All notable changes to **Kinopolka for Lampa** are documented in this file.
 Russian version: [CHANGELOG.ru.md](CHANGELOG.ru.md) · Repository: [iHanatos/kinopolka-lampa](https://github.com/iHanatos/kinopolka-lampa)
 
+## [0.4] — 2026-12-18
+
+### Added
+
+- **New plugin icon from the original artwork:** the colored icon (background removed) is shown in the hero tile; a white silhouette version is used in the Lampa side menu and in Settings → Kinopolka, turning black on the highlighted row in the glass theme like native icons.
+- **Layout setting** (`Settings → Kinopolka → Layout`): **Grid** — 5 posters per row with vertical scrolling (current behaviour) or **Rows** — separate horizontal Movies and TV Series rows with 5 visible posters, press right to scroll to the end of the list while further cards keep loading.
+- **Header (banner) background setting:** Glass (default), Transparent, Semi-transparent, **Black (OLED)**, and three pictures — *Cinema hall*, *Neon reel*, *Film strip*.
+- **Background behind posters setting:** Cinema scene (default), Transparent (Lampa background), Semi-transparent, **Black (OLED)**, and the same three pictures. Both backgrounds are configured independently.
+- **Folder chip on posters:** the Kinopoisk list name (e.g. "Plan to watch") is now a chip with a small folder icon at the bottom of the poster, placed right after the genre chips and in the same iOS-style pill format; the year stays below the poster.
+- **Resource usage and Platforms sections in the README** (English and Russian), including the measured plugin size, cache size per record, network/timer behaviour and notes on which Lampa platforms work directly and which need the CORS proxy.
+
+### Changed
+
+- Header and screen backgrounds are now switchable presets; background pictures are loaded from the plugin CDN only when selected.
+- README screenshots updated (new icon, folder chips) and extended with Rows layout, Neon reel, Cinema hall and Black (OLED) examples.
+
 ## [0.3] — 2026-12-18
 
 ### Added

@@ -1,7 +1,7 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/language-English-6D4AFF?style=for-the-badge&labelColor=211F36" alt="English (current)"></a>
   <a href="README.ru.md"><img src="https://img.shields.io/badge/language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-6B7280?style=for-the-badge&labelColor=211F36" alt="Русский"></a>
-  <img src="https://img.shields.io/badge/version-0.3-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.3">
+  <img src="https://img.shields.io/badge/version-0.4-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.4">
 </p>
 
 <p align="center">
@@ -16,12 +16,12 @@
 </p>
 
 <p align="center">
-  <strong>Author: Hanatos</strong> · <strong>Version 0.3</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
+  <strong>Author: Hanatos</strong> · <strong>Version 0.4</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
 </p>
 
 ## Screenshots
 
-In **All** mode, Movies and TV Series are shown in separate sections. Each section is a grid of five posters per row that scrolls down through the entire list; every poster carries a KP rating badge, a Movie/Series badge and iOS-style genre chips. The filter in the top bar narrows the screen to movies, TV series, or both.
+In **All** mode, Movies and TV Series are shown in separate sections. Each section is a grid of five posters per row that scrolls down through the entire list; every poster carries a KP rating badge, a Movie/Series badge and iOS-style genre chips with a folder chip (the Kinopoisk list the item belongs to). The filter in the top bar narrows the screen to movies, TV series, or both.
 
 ![Kinopolka in All mode — Movies and TV Series sections, five-card grid](docs/screenshots/kinopolka-all-en.jpg)
 
@@ -40,7 +40,26 @@ In **All** mode, Movies and TV Series are shown in separate sections. Each secti
 
 ![Kinopolka settings: profile, language, CORS proxy, auto-refresh](docs/screenshots/kinopolka-settings-en.jpg)
 
-*Settings: profile, plugin language, CORS proxy, auto-refresh, lists, refresh now and about.*
+*Settings: profile, plugin language, layout, header and screen backgrounds, CORS proxy, auto-refresh, lists, refresh now and about.*
+
+### Layout and background options
+
+![Kinopolka in Rows layout](docs/screenshots/kinopolka-rows-en.jpg)
+
+*Rows layout: Movies and TV Series become horizontal rows — 5 posters visible, press right to scroll to the end of the list.*
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/kinopolka-bg-neon-en.jpg" alt="Neon reel background"><br>
+      <sub>Background picture: Neon reel</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/kinopolka-oled-en.jpg" alt="Black OLED background"><br>
+      <sub>Black (OLED) background</sub>
+    </td>
+  </tr>
+</table>
 
 ## Installation via CUB
 
@@ -60,9 +79,9 @@ Save the plugin. On Android TV, sign in to the same CUB account (**Settings → 
 
 1. In Lampa open **Settings → Kinopolka**.
 2. Set the Kinopoisk profile ID — only the part after `/user/` in the profile URL, for example `kino_demo`. The profile must be public.
-3. Choose the Kinopoisk lists to show and the auto-refresh interval. Lists can also be changed from the Kinopolka top bar with the choose-lists button.
+3. Choose the interface language, layout (**Grid** or **Rows**), the header background and the background behind posters. Then choose the Kinopoisk lists to show and the auto-refresh interval. Lists can also be changed from the Kinopolka top bar with the choose-lists button.
 4. Open **Kinopolka** in the side menu. The top bar has three actions: **Refresh** (leftmost), **Filter** (All / Movies / TV Series) and **Choose lists** (checkbox picker with cached item counts).
-5. In **All** mode, Movies and TV Series are separate sections, each a grid of five posters per row. Scroll down to reach the whole list: cards are rendered in batches (first 20, then +25 while scrolling), so even long lists stay smooth.
+5. In **All** mode, Movies and TV Series are separate sections. In **Grid** layout each section is a grid of five posters per row — scroll down to reach the whole list. In **Rows** layout each section is a horizontal row of five visible posters — press right to scroll to the end of the list. In both layouts cards are rendered in batches (first 20, then +25 while scrolling), so even long lists stay smooth.
 6. Press OK on a poster to open the matching card in the Lampa catalog. If there is no exact match, Lampa search opens for the title. In the card context menu choose **Add to Lampa favorites** and the category you need.
 7. Hold OK on a poster to open the native Lampa **Action** menu straight away: Bookmarks, Liked, Watch later, Watch history, and the Status section (Watching, Watched, Planned, Continuing, Dropped).
 
@@ -70,18 +89,19 @@ Save the plugin. On Android TV, sign in to the same CUB account (**Settings → 
 
 - **Lists:** Plan to watch, Watched, Rated — public Kinopoisk lists of one public profile.
 - **Filter:** All / Movies / TV Series in the top bar.
-- **Layout:** separate Movies and TV Series sections, each a five-poster grid with vertical scrolling through the full list; cards are rendered in batches (20 at first, +25 while scrolling) for smooth navigation.
-- **Design:** compact hero header with the author, cinema-themed background (projector beams, film reel, film strip, faint KINOPOLKA wordmark), custom film-reel icon.
+- **Layout:** two modes in settings — **Grid** (five posters per row, scroll down) and **Rows** (horizontal Movies and TV Series rows, five posters visible, scroll right to the end of the list); cards are rendered in batches (20 at first, +25 while scrolling) for smooth navigation.
+- **Design:** compact header with the author, customizable backgrounds, plugin icon from the original artwork (colored in the header, white silhouette in the Lampa menu and settings).
+- **Backgrounds:** two independent settings — **Header (banner) background** and **Background behind posters** — each with Glass/Cinema scene (default), **Transparent**, **Semi-transparent**, **Black (OLED)**, and three pictures: *Cinema hall*, *Neon reel*, *Film strip*.
 - **Adaptive layout:** full-size layout for LG webOS and 1080p/4K screens, plus a compact layout for Android TV and narrow CSS viewports (~960×540) — the header stays compact and section headings are never hidden under it.
 - **Order:** by date added on Kinopoisk (public profile GraphQL, `UPDATED_AT_DESC`); several selected lists are merged in list order, then by Kinopoisk position.
 - **Capacity:** up to 5000 items per profile and selected list set.
 - **Auto-refresh:** every 1, 3, 6, 12 or 24 hours while Lampa is running.
 - **Local cache:** stored on the device; items removed on Kinopoisk disappear after the next successful refresh; cached lists stay available offline.
-- **Cards:** larger KP rating badge, Movie or Series badge in the same style, up to two iOS-style genre chips on the poster, two-line title and year below; focus/hover scale with an amber/violet ring.
+- **Cards:** larger KP rating badge, Movie or Series badge in the same style, up to two iOS-style genre chips and a folder chip with the Kinopoisk list name on the poster, two-line title and year below; focus/hover scale with an amber/violet ring.
 - **Opening & actions:** OK opens the exact Lampa card or Lampa search; hold OK opens the native Lampa **Action** menu with favorite categories and status marks; the context action **Add to Lampa favorites** is also available from the card menu.
 - **Read-only:** the plugin never modifies Kinopoisk and never removes items from its lists.
 - **Error handling:** if a background refresh fails while cache exists, cached cards stay visible with a compact red notice and the last successful update time; empty states explain whether the profile, lists, loading or an error is the reason.
-- **Settings:** profile, plugin language, CORS proxy, auto-refresh interval, list selection, refresh now and about.
+- **Settings:** profile, plugin language, layout, header background, screen background, CORS proxy, auto-refresh interval, list selection, refresh now and about.
 
 ## Languages
 
@@ -110,11 +130,47 @@ The Worker adds the Kinopoisk service headers, returns `Access-Control-Allow-Ori
 - No Kinopoisk login, password or token is needed.
 - Auto-refresh runs only while Lampa is open. Kinopoisk's unofficial API may change at any time, so plugin updates may be required.
 
+## Appearance and layout settings
+
+Open **Settings → Kinopolka**:
+
+- **Layout** — `Grid` (five posters per row, scroll down) or `Rows` (separate horizontal Movies and TV Series rows: five posters visible, press right to scroll to the end of the list).
+- **Header (banner) background** — `Glass` (default), `Transparent`, `Semi-transparent`, `Black (OLED)`, or one of the pictures: `Cinema hall`, `Neon reel`, `Film strip`.
+- **Background behind posters** — `Cinema scene` (default), `Transparent (Lampa background)`, `Semi-transparent`, `Black (OLED)`, or one of the pictures above.
+
+The two backgrounds are configured independently. `Transparent` shows Lampa's own background, `Semi-transparent` adds only a light darkening layer, and `Black (OLED)` uses pure black without pictures or gradients for OLED TVs. Background pictures are loaded only when selected.
+
+## Resource usage
+
+- **Plugin file:** `plugin.js` is about 140 KB (includes the embedded icon; no external libraries).
+- **Background pictures:** three WebP images, about 215 KB in total, loaded from the same CDN as the plugin only when a picture background is selected.
+- **Cache (localStorage):** about 0.36 KB per record — 293 items ≈ 105 KB, 1000 items ≈ 0.36 MB, three large lists (≈4500 items) ≈ 1.6 MB.
+- **Network:** only on refresh — 1 GraphQL request per 20 records (Kinopoisk's limit; a 293-item list takes 15 requests) — and when you open a card or search in Lampa. No background network activity while Lampa is idle.
+- **CPU and timers:** one lightweight timer once per minute to check auto-refresh, plus a 1-second UI poll only while the Kinopolka screen is open. Card DOM nodes are created in batches (20 at start, +25 while scrolling or pressing right); poster images are lazy-loaded.
+- **Memory:** depends on the number of rendered cards and loaded posters — the first screen loads about 20–40 posters; a fully scrolled 300-item list with posters takes tens of MB in the Lampa WebView, so very long lists render progressively instead of all at once.
+
+## Platforms
+
+Kinopolka is a standard Lampa plugin and uses no native code. How it works on Lampa platforms:
+
+| Platform | How Kinopolka works | Status |
+| --- | --- | --- |
+| **Android TV / Google TV / Android** (Lampa APK) | Direct request through the Lampa native network bridge — no proxy needed | Supported; direct path through the Android bridge |
+| **LG webOS** (including latest OLED models, e.g. LG G5) | Browser-based Lampa → CORS proxy (Cloudflare Worker) | Works via CORS proxy (verified on LG webOS) |
+| **Samsung Tizen** (Tizen 5.5+ / 2019+ TVs and MSX) | Browser-based Lampa, same web-engine path → CORS proxy | Should work via CORS proxy; not device-tested |
+| **Apple TV (tvOS via Luxo), iOS / iPadOS** | WebKit-based Lampa client → CORS proxy | Should work via CORS proxy; not device-tested |
+| **Windows / macOS / Linux** (browser, PWA, NW.js/Electron builds) | Browser path → CORS proxy (unless the desktop build allows direct cross-origin requests) | Should work via CORS proxy |
+| **Android-based TVs: Yandex TV, Salut TV, Philips / Whale TV** | Android APK (direct) or browser (CORS proxy) | Should work; not device-tested |
+| **Samsung Orsay / LG NetCast (old TVs)** | Requires a very old JS engine | Not supported — the plugin needs Chromium 55+ / Safari 11+ (async/await) |
+
+Only Android and LG webOS are target platforms verified in practice; other browser-based platforms use the same standard APIs and the same CORS-proxy path, but were not physically tested.
+
 ## Version history
 
 | Version | Date | Summary |
 | --- | --- | --- |
-| **0.3** | 2026-12-18 | Cinema-themed background, new film-reel icon, compact hero with author, larger rating and Movie/Series badges, genre chips on posters, long-press native Action menu, responsive layout for Android TV and LG webOS, settings icon turns black when highlighted. |
+| **0.4** | 2026-12-18 | New plugin icon from the original artwork (colored in the header, white in Lampa menu and settings), folder chip next to genres on posters, layout setting (Grid / Rows), header and screen background presets (transparent, semi-transparent, Black (OLED), three pictures), resource usage and platform notes. |
+| **0.3** | 2026-12-18 | Cinema-themed background, compact hero with author, larger rating and Movie/Series badges, genre chips on posters, long-press native Action menu, responsive layout for Android TV and LG webOS, settings icon turns black when highlighted. |
 | **0.2** | 2026-12-18 | Redesigned screen, separate Movies and TV Series sections in a five-poster grid, full-list batching, Russian/English UI with language setting, CORS proxy setting and Cloudflare Worker for webOS and browsers, bug fixes. |
 | **0.1** | 2026-12-17 | Initial public release: public Kinopoisk lists in native Lampa horizontal rows, filter, auto-refresh, local cache, card/search opening, favorites action, CUB install. |
 
@@ -126,6 +182,8 @@ Full details: [CHANGELOG.md](CHANGELOG.md).
 - [`proxy/cloudflare-worker.js`](proxy/cloudflare-worker.js) — ready-to-deploy Cloudflare Worker for the CORS proxy.
 - [`assets/cover.svg`](assets/cover.svg) — Russian cover image.
 - [`assets/cover-en.svg`](assets/cover-en.svg) — English cover image.
+- [`assets/icon.webp`](assets/icon.webp) · [`assets/icon-white.webp`](assets/icon-white.webp) — colored and white plugin icons.
+- [`assets/backgrounds/`](assets/backgrounds/) — background pictures (Cinema hall, Neon reel, Film strip).
 - [`docs/screenshots/`](docs/screenshots/) — English and Russian screenshots.
 - [`CHANGELOG.md`](CHANGELOG.md) · [`CHANGELOG.ru.md`](CHANGELOG.ru.md) — version history (English / Russian).
 - [`README.md`](README.md) · [`README.ru.md`](README.ru.md) — documentation (English / Russian).

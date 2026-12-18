@@ -5,7 +5,7 @@
   if (window.kinopolka_plugin_loaded) return;
   window.kinopolka_plugin_loaded = true;
 
-  const PLUGIN_VERSION = '0.3';
+  const PLUGIN_VERSION = '0.4';
   const PLUGIN_ID = 'kinopolka';
   const PLUGIN_AUTHOR = 'Hanatos';
   const API_URL = 'https://graphql.kinopoisk.ru/graphql/';
@@ -18,16 +18,32 @@
   const FILTER_MODE_KEY = 'kinopolka_filter_mode';
   const LANGUAGE_KEY = 'kinopolka_language';
   const PROXY_FIELD = 'kinopolka_proxy';
+  const LAYOUT_KEY = 'kinopolka_layout';
+  const BANNER_BG_KEY = 'kinopolka_banner_bg';
+  const SCREEN_BG_KEY = 'kinopolka_screen_bg';
   const PAGE_SIZE = 20;
   const MAX_ITEMS = 5000;
   const INITIAL_BATCH = 20;
   const BATCH_SIZE = 25;
   const LOAD_AHEAD = 10;
 
-  // Film reel with a play hub and a sparkle — used in the side menu and the hero tile.
-  const ICON = '<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><circle cx="20.5" cy="27.5" r="15.5" stroke="currentColor" stroke-width="3"/><circle cx="20.5" cy="27.5" r="5.4" stroke="currentColor" stroke-width="2.6"/><path d="M18.6 24.9l5.4 2.6-5.4 2.6z" fill="currentColor"/><circle cx="20.5" cy="17.1" r="2.5" fill="currentColor"/><circle cx="30.4" cy="24.3" r="2.5" fill="currentColor"/><circle cx="26.6" cy="35.9" r="2.5" fill="currentColor"/><circle cx="14.4" cy="35.9" r="2.5" fill="currentColor"/><circle cx="10.6" cy="24.3" r="2.5" fill="currentColor"/><path d="M38.5 5.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="currentColor"/></svg>';
-  // The settings sidebar inverts icons of the focused row (glass style), so the icon stays white on its own.
-  const SETTINGS_ICON = ICON.replace('<svg ', '<svg style="color:#ffffff" ');
+  // Plugin icon (embedded WebP data URIs): colored for the hero tile, white silhouette for Lampa menu and settings.
+  const ICON_COLOR = 'data:image/webp;base64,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';
+  const ICON_WHITE = 'data:image/webp;base64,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';
+  const HERO_ICON = '<img class="kinopolka-hero__logo-img" src="' + ICON_COLOR + '" alt="">';
+  const MENU_ICON = '<img class="kinopolka-menu-icon" src="' + ICON_WHITE + '" alt="">';
+  const SETTINGS_ICON = '<img class="kinopolka-settings-icon" src="' + ICON_WHITE + '" alt="">';
+  const FOLDER_MINI_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>';
+  // Where the plugin was loaded from (jsDelivr, mirror or local dev server) — used for background image assets.
+  const PLUGIN_SCRIPT_SRC = (function () { try { return (document.currentScript && document.currentScript.src) || ''; } catch (e) { return ''; } })();
+  const FALLBACK_ASSET_BASE = 'https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/';
+  const BG_IMAGES = {
+    img1: 'assets/backgrounds/cinema-hall.webp',
+    img2: 'assets/backgrounds/neon-reel.webp',
+    img3: 'assets/backgrounds/film-strip.webp'
+  };
+  const SCREEN_BG_MODES = ['cinema', 'transparent', 'semi', 'oled', 'img1', 'img2', 'img3'];
+  const BANNER_BG_MODES = ['glass', 'transparent', 'semi', 'oled', 'img1', 'img2', 'img3'];
   const REFRESH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4.9 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5"/><path d="M19.1 15a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>';
   const FOLDERS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 9h18"/></svg>';
   const FILTER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6.2 7.1v5.5l-3.6 1.9v-7.4z"/></svg>';
@@ -186,6 +202,23 @@
       language_auto: 'Как в Lampa',
       language_ru: 'Русский',
       language_en: 'English',
+      settings_layout_name: 'Вид раскладки',
+      settings_layout_desc: 'Сетка — 5 постеров в ряд с прокруткой вниз. Ряды — отдельные горизонтальные ряды «Фильмы» и «Сериалы»: видно 5 постеров, листайте вправо до конца списка.',
+      layout_grid: 'Сетка 5 в ряд (как сейчас)',
+      layout_rows: 'Ряды: 5 видно, листать вправо',
+      settings_banner_bg_name: 'Фон шапки (баннера)',
+      settings_banner_bg_desc: 'Оформление плашки с названием: стекло, прозрачный, полупрозрачный, чёрный для OLED или картинка.',
+      settings_screen_bg_name: 'Фон под фильмами',
+      settings_screen_bg_desc: 'Фон всего экрана за постерами: киносцена, прозрачный (фон Lampa), полупрозрачный, чёрный для OLED или картинка.',
+      bg_glass: 'Стекло (по умолчанию)',
+      bg_transparent: 'Прозрачный',
+      bg_semi: 'Полупрозрачный',
+      bg_oled: 'Чёрный (OLED)',
+      bg_cinema: 'Киносцена (по умолчанию)',
+      bg_screen_transparent: 'Прозрачный (фон Lampa)',
+      bg_img1: 'Картинка: Кинозал',
+      bg_img2: 'Картинка: Неоновая катушка',
+      bg_img3: 'Картинка: Киноплёнка',
       settings_proxy_name: 'CORS-прокси для webOS и браузера',
       settings_proxy_desc: 'Необязательно. Адрес вашего Cloudflare Worker или другого прокси, который добавляет CORS-заголовки. Нужен для LG webOS и браузерных клиентов: вставьте адрес вида https://kinopolka-proxy.NAME.workers.dev или шаблон с {url}. Инструкция — в README на GitHub.',
       settings_proxy_placeholder: 'https://kinopolka-proxy.NAME.workers.dev',
@@ -296,6 +329,23 @@
       language_auto: 'Same as Lampa',
       language_ru: 'Russian',
       language_en: 'English',
+      settings_layout_name: 'Layout',
+      settings_layout_desc: 'Grid — 5 posters per row, scroll down. Rows — separate horizontal Movies and TV Series rows: 5 posters visible, scroll right to the end of the list.',
+      layout_grid: 'Grid, 5 per row (current)',
+      layout_rows: 'Rows: 5 visible, scroll right',
+      settings_banner_bg_name: 'Header (banner) background',
+      settings_banner_bg_desc: 'Style of the title panel: glass, transparent, semi-transparent, black for OLED or a picture.',
+      settings_screen_bg_name: 'Background behind posters',
+      settings_screen_bg_desc: 'Whole-screen background behind the posters: cinema scene, transparent (Lampa background), semi-transparent, black for OLED or a picture.',
+      bg_glass: 'Glass (default)',
+      bg_transparent: 'Transparent',
+      bg_semi: 'Semi-transparent',
+      bg_oled: 'Black (OLED)',
+      bg_cinema: 'Cinema scene (default)',
+      bg_screen_transparent: 'Transparent (Lampa background)',
+      bg_img1: 'Picture: Cinema hall',
+      bg_img2: 'Picture: Neon reel',
+      bg_img3: 'Picture: Film strip',
       settings_proxy_name: 'CORS proxy for webOS & browser',
       settings_proxy_desc: 'Optional. URL of your Cloudflare Worker or another proxy that adds CORS headers. Required on LG webOS and browser clients: paste an address like https://kinopolka-proxy.NAME.workers.dev or a template containing {url}. Setup guide — in the README on GitHub.',
       settings_proxy_placeholder: 'https://kinopolka-proxy.NAME.workers.dev',
@@ -389,6 +439,31 @@
 
   function getProxyValue() {
     try { return String(Lampa.Storage.field(PROXY_FIELD) || '').trim(); } catch { return ''; }
+  }
+
+  function assetBase() {
+    if (PLUGIN_SCRIPT_SRC) {
+      try {
+        const clean = PLUGIN_SCRIPT_SRC.split(/[?#]/)[0];
+        if (/\/[^/]+\.js$/i.test(clean)) return clean.replace(/[^/]*$/, '');
+      } catch {}
+    }
+    return FALLBACK_ASSET_BASE;
+  }
+
+  function getLayoutMode() {
+    const saved = String(Lampa.Storage.field(LAYOUT_KEY) || '');
+    return saved === 'rows' ? 'rows' : 'grid';
+  }
+
+  function getBannerBg() {
+    const saved = String(Lampa.Storage.field(BANNER_BG_KEY) || '');
+    return BANNER_BG_MODES.indexOf(saved) >= 0 ? saved : 'glass';
+  }
+
+  function getScreenBg() {
+    const saved = String(Lampa.Storage.field(SCREEN_BG_KEY) || '');
+    return SCREEN_BG_MODES.indexOf(saved) >= 0 ? saved : 'cinema';
   }
 
   function readSelected() {
@@ -997,14 +1072,14 @@
     }
     const open = () => Lampa.Activity.push({ url: '', title: t('screen_title'), component: 'kinopolka_screen' });
     if (Lampa.Menu && typeof Lampa.Menu.addButton === 'function') {
-      const button = Lampa.Menu.addButton(ICON, title, open);
+      const button = Lampa.Menu.addButton(MENU_ICON, title, open);
       if (button && button.addClass) {
         button.addClass('kinopolka-menu__item');
         button.find('.menu__text').text(title);
         button.find('.menu__ico').addClass('kinopolka-menu__icon');
       }
     } else {
-      const button = $('<li class="menu__item selector kinopolka-menu__item"><div class="menu__ico kinopolka-menu__icon">' + ICON + '</div><div class="menu__text"></div></li>');
+      const button = $('<li class="menu__item selector kinopolka-menu__item"><div class="menu__ico kinopolka-menu__icon">' + MENU_ICON + '</div><div class="menu__text"></div></li>');
       button.find('.menu__text').text(title);
       button.on('hover:enter', open);
       menu.append(button);
@@ -1111,7 +1186,8 @@
     style.id = 'kinopolka-styles';
     style.textContent = `
       .menu__item.kinopolka-menu__item .kinopolka-menu__icon{display:flex;align-items:center;justify-content:center}
-      .menu__item.kinopolka-menu__item .kinopolka-menu__icon svg{display:block;width:1.55em!important;height:1.55em!important;max-width:none}
+      .menu__item.kinopolka-menu__item .kinopolka-menu__icon img{display:block;width:1.7em!important;height:1.7em!important;max-width:none;object-fit:contain}
+      .kinopolka-settings-icon{display:block;width:2em!important;height:2em!important;object-fit:contain}
       .head__action.kinopolka-head-action svg{width:1.45em;height:1.45em}
       .kinopolka-activity-body{height:100%!important;overflow:hidden!important}
 
@@ -1125,13 +1201,28 @@
       @keyframes kinopolka-glow{from{opacity:.72}to{opacity:1}}
       @keyframes kinopolka-dust{from{opacity:.62}to{opacity:1}}
 
+      /* screen background variants */
+      .kinopolka-screen.kinopolka-bg--transparent{background:transparent!important}
+      .kinopolka-screen.kinopolka-bg--transparent:before,.kinopolka-screen.kinopolka-bg--transparent:after{display:none}
+      .kinopolka-screen.kinopolka-bg--transparent .kinopolka-backdrop{display:none}
+      .kinopolka-screen.kinopolka-bg--semi{background:transparent!important}
+      .kinopolka-screen.kinopolka-bg--semi .kinopolka-backdrop{display:none}
+      .kinopolka-screen.kinopolka-bg--semi:after{display:none}
+      .kinopolka-screen.kinopolka-bg--semi:before{background:linear-gradient(180deg,rgba(6,7,16,.6) 0%,rgba(6,7,16,.42) 42%,rgba(6,7,16,.72) 100%)}
+      .kinopolka-screen.kinopolka-bg--oled{background:#000!important}
+      .kinopolka-screen.kinopolka-bg--oled:before,.kinopolka-screen.kinopolka-bg--oled:after{display:none}
+      .kinopolka-screen.kinopolka-bg--oled .kinopolka-backdrop{display:none}
+      .kinopolka-screen.kinopolka-bg--img1,.kinopolka-screen.kinopolka-bg--img2,.kinopolka-screen.kinopolka-bg--img3{background-color:#070817!important;background-image:linear-gradient(180deg,rgba(6,7,16,.68) 0%,rgba(6,7,16,.46) 42%,rgba(6,7,16,.8) 100%),var(--kp-screen-img);background-position:center;background-size:cover;background-repeat:no-repeat}
+      .kinopolka-screen.kinopolka-bg--img1:before,.kinopolka-screen.kinopolka-bg--img2:before,.kinopolka-screen.kinopolka-bg--img3:before,.kinopolka-screen.kinopolka-bg--img1:after,.kinopolka-screen.kinopolka-bg--img2:after,.kinopolka-screen.kinopolka-bg--img3:after{display:none}
+      .kinopolka-screen.kinopolka-bg--img1 .kinopolka-backdrop,.kinopolka-screen.kinopolka-bg--img2 .kinopolka-backdrop,.kinopolka-screen.kinopolka-bg--img3 .kinopolka-backdrop{display:none}
+
       .kinopolka-hero{position:relative;flex:0 0 auto;margin:0 3.2vw;border-radius:1.2rem;overflow:hidden;background:linear-gradient(116deg,rgba(26,27,50,.93) 0%,rgba(18,19,39,.92) 46%,rgba(33,25,66,.94) 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 1.1rem 2.6rem rgba(3,4,12,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:kinopolka-rise .45s cubic-bezier(.2,.7,.2,1) both}
       .kinopolka-hero__aurora{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:radial-gradient(24rem 12rem at 92% -24%,rgba(139,108,255,.5) 0%,rgba(139,108,255,0) 70%),radial-gradient(18rem 10rem at 72% 132%,rgba(255,152,104,.3) 0%,rgba(255,152,104,0) 70%)}
       .kinopolka-hero__grid{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:2.8rem 2.8rem;background-position:right top}
       .kinopolka-hero__inner{position:relative;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.45rem .62rem}
       .kinopolka-hero__brand{display:flex;align-items:center;flex:1 1 auto;min-width:0}
-      .kinopolka-hero__logo{flex:0 0 auto;width:3.55rem;height:3.55rem;border-radius:1.05rem;display:flex;align-items:center;justify-content:center;color:#1a1330;background:linear-gradient(140deg,#ffe3b0 0%,#ffc16b 34%,#f48c68 68%,#a78bff 128%);box-shadow:0 .55rem 1.4rem rgba(244,140,104,.3),inset 0 1px 0 rgba(255,255,255,.6)}
-      .kinopolka-hero__logo svg{display:block;width:2.15rem;height:2.15rem}
+      .kinopolka-hero__logo{flex:0 0 auto;width:3.9rem;height:3.9rem;display:flex;align-items:center;justify-content:center}
+      .kinopolka-hero__logo-img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .35rem .8rem rgba(0,0,0,.5))}
       .kinopolka-hero__copy{padding-left:.95rem;min-width:0}
       .kinopolka-hero__eyebrow{display:block;font-size:.62rem;line-height:1;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--kp-amber);opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .kinopolka-hero__title{margin:.34rem 0 0;font-size:1.85rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;white-space:nowrap}
@@ -1163,6 +1254,23 @@
       @keyframes kinopolka-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
       @keyframes kinopolka-progress{0%{left:-40%}100%{left:104%}}
 
+      /* header (banner) background variants */
+      .kinopolka-hero.kinopolka-hero--transparent{background:none;border-color:transparent;box-shadow:none}
+      .kinopolka-hero.kinopolka-hero--transparent .kinopolka-hero__aurora,.kinopolka-hero.kinopolka-hero--transparent .kinopolka-hero__grid{display:none}
+      .kinopolka-hero.kinopolka-hero--transparent .kinopolka-hero__inner,.kinopolka-hero.kinopolka-hero--transparent .kinopolka-hero__foot{text-shadow:0 1px 10px rgba(0,0,0,.65)}
+      .kinopolka-hero.kinopolka-hero--transparent .kinopolka-stat{background:rgba(10,11,24,.34);border-color:rgba(255,255,255,.14)}
+      .kinopolka-hero.kinopolka-hero--semi{background:rgba(12,13,30,.36);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+      .kinopolka-hero.kinopolka-hero--semi .kinopolka-hero__aurora{opacity:.4}
+      .kinopolka-hero.kinopolka-hero--semi .kinopolka-hero__grid{display:none}
+      .kinopolka-hero.kinopolka-hero--semi .kinopolka-stat{background:rgba(10,11,24,.3)}
+      .kinopolka-hero.kinopolka-hero--oled{background:#000;border-color:rgba(255,255,255,.1);box-shadow:none}
+      .kinopolka-hero.kinopolka-hero--oled .kinopolka-hero__aurora,.kinopolka-hero.kinopolka-hero--oled .kinopolka-hero__grid{display:none}
+      .kinopolka-hero.kinopolka-hero--oled .kinopolka-stat{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:none}
+      .kinopolka-hero.kinopolka-hero--img1,.kinopolka-hero.kinopolka-hero--img2,.kinopolka-hero.kinopolka-hero--img3{background-color:#0b0c1e;background-image:linear-gradient(90deg,rgba(7,8,18,.94) 0%,rgba(7,8,18,.78) 44%,rgba(7,8,18,.42) 100%),var(--kp-banner-img);background-position:center;background-size:cover;background-repeat:no-repeat}
+      .kinopolka-hero.kinopolka-hero--img1{background-position:center 82%}
+      .kinopolka-hero.kinopolka-hero--img1 .kinopolka-hero__aurora,.kinopolka-hero.kinopolka-hero--img2 .kinopolka-hero__aurora,.kinopolka-hero.kinopolka-hero--img3 .kinopolka-hero__aurora,.kinopolka-hero.kinopolka-hero--img1 .kinopolka-hero__grid,.kinopolka-hero.kinopolka-hero--img2 .kinopolka-hero__grid,.kinopolka-hero.kinopolka-hero--img3 .kinopolka-hero__grid{display:none}
+      .kinopolka-hero.kinopolka-hero--img1 .kinopolka-stat,.kinopolka-hero.kinopolka-hero--img2 .kinopolka-stat,.kinopolka-hero.kinopolka-hero--img3 .kinopolka-stat{background:rgba(10,11,24,.42)}
+
       .kinopolka-notice{flex:0 0 auto;display:none;align-items:flex-start;margin:.7rem 3.2vw 0;padding:.6rem .95rem;border-radius:.9rem;background:rgba(255,155,145,.1);border:1px solid rgba(255,155,145,.26);color:#ffc8c0;font-size:.78rem;line-height:1.4}
       .kinopolka-notice.is-visible{display:flex}
       .kinopolka-notice__icon{flex:0 0 auto;width:1.15rem;height:1.15rem;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:.6rem;margin-top:.04rem;background:rgba(255,155,145,.22);color:#ffb8ad;font-size:.7rem;font-weight:800;line-height:1}
@@ -1184,6 +1292,10 @@
       .kinopolka-section__line{flex:1 1 auto;height:1px;margin-left:1rem;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0))}
 
       .kinopolka-section__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.55rem 1.1rem;align-items:start}
+      .kinopolka-section--rows .kinopolka-row__viewport{position:relative;overflow:hidden;margin:-1rem -3.2vw;padding:1rem 3.2vw}
+      .kinopolka-section--rows .kinopolka-section__grid{display:flex;flex-wrap:nowrap;gap:1.1rem;width:max-content;align-items:flex-start;will-change:transform;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+      .kinopolka-section--rows .kinopolka-card{flex:0 0 auto;width:calc((93.6vw - 4.4rem) / 5)}
+      .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:1.35rem}
       .kinopolka-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:.95rem;outline:none;cursor:pointer;transform-origin:50% 50%;transition:transform .2s cubic-bezier(.2,.7,.2,1);will-change:transform}
       .kinopolka-card__poster{position:relative;height:0;padding-top:150%;border-radius:.85rem;overflow:hidden;background:linear-gradient(155deg,#27263c 0%,#16161f 100%);border:1px solid rgba(255,255,255,.09);box-shadow:0 .55rem 1.35rem rgba(0,0,0,.4);transition:border-color .2s ease,box-shadow .2s ease}
       .kinopolka-card__placeholder{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.16)}
@@ -1202,6 +1314,9 @@
       .kinopolka-card__type--movie{color:#ffe2b6;border-color:rgba(255,209,138,.36)}
       .kinopolka-card__genres{position:absolute;left:.62rem;right:.62rem;bottom:.62rem;z-index:1;display:flex;align-items:center;overflow:hidden;pointer-events:none}
       .kinopolka-card__genre{flex:0 0 auto;max-width:9.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:1.5rem;line-height:1.46rem;padding:0 .64rem;margin-right:.34rem;border-radius:999px;background:rgba(12,12,24,.74);border:1px solid rgba(255,255,255,.18);color:rgba(245,243,255,.95);font-size:.66rem;font-weight:650;letter-spacing:.01em}
+      .kinopolka-card__folder{display:inline-flex;align-items:center;flex:0 1 auto;min-width:0;max-width:9.5rem;padding:0 .58rem;background:rgba(12,12,24,.78);border-color:rgba(255,209,138,.32);color:#ffe6bd}
+      .kinopolka-card__folder svg{flex:0 0 auto;width:.95em;height:.95em;margin-right:.34em;opacity:.92;stroke:#ffd18a}
+      .kinopolka-card__folder-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
       .kinopolka-card__body{padding:.55rem .12rem 0;min-width:0}
       .kinopolka-card__title{font-size:.9rem;font-weight:650;line-height:1.27;color:#f1effb;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.54em;word-break:break-word;transition:color .2s ease}
       .kinopolka-card__meta{margin-top:.26rem;font-size:.7rem;line-height:1.25;color:var(--kp-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1226,8 +1341,7 @@
         .kinopolka-screen{padding-top:.55rem}
         .kinopolka-hero{margin:0 2.2vw;border-radius:.95rem}
         .kinopolka-hero__inner{padding:.55rem .9rem .4rem}
-        .kinopolka-hero__logo{width:2.65rem;height:2.65rem;border-radius:.8rem}
-        .kinopolka-hero__logo svg{width:1.6rem;height:1.6rem}
+        .kinopolka-hero__logo{width:2.9rem;height:2.9rem}
         .kinopolka-hero__copy{padding-left:.7rem}
         .kinopolka-hero__eyebrow{font-size:.5rem;letter-spacing:.14em}
         .kinopolka-hero__title{margin-top:.24rem;font-size:1.32rem}
@@ -1254,6 +1368,10 @@
         .kinopolka-section__count{margin-left:.45rem;padding:.16rem .42rem;font-size:.55rem}
         .kinopolka-section__line{margin-left:.6rem}
         .kinopolka-section__grid{gap:.95rem .55rem}
+        .kinopolka-section--rows .kinopolka-row__viewport{margin:-.75rem -2.2vw;padding:.75rem 2.2vw}
+        .kinopolka-section--rows .kinopolka-section__grid{gap:.55rem}
+        .kinopolka-section--rows .kinopolka-card{width:calc((95.6vw - 2.2rem) / 5)}
+        .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:.9rem}
         .kinopolka-card__poster{border-radius:.62rem}
         .kinopolka-card__placeholder svg{width:1.5rem;height:1.5rem}
         .kinopolka-card__rating,.kinopolka-card__type{top:.4rem;height:1.42rem;padding:0 .44rem;border-radius:.44rem}
@@ -1264,6 +1382,7 @@
         .kinopolka-card__type{font-size:.56rem;letter-spacing:.05em}
         .kinopolka-card__genres{left:.4rem;right:.4rem;bottom:.4rem}
         .kinopolka-card__genre{height:1.12rem;line-height:1.08rem;padding:0 .42rem;margin-right:.22rem;font-size:.5rem;max-width:6.5rem}
+        .kinopolka-card__folder{padding:0 .38rem;max-width:7.8rem}
         .kinopolka-card__body{padding-top:.35rem}
         .kinopolka-card__title{font-size:.7rem;min-height:2.54em}
         .kinopolka-card__meta{margin-top:.16rem;font-size:.54rem}
@@ -1296,7 +1415,7 @@
           '<div class="kinopolka-hero__grid" aria-hidden="true"></div>' +
           '<div class="kinopolka-hero__inner">' +
             '<div class="kinopolka-hero__brand">' +
-              '<span class="kinopolka-hero__logo" aria-hidden="true">' + ICON + '</span>' +
+              '<span class="kinopolka-hero__logo" aria-hidden="true">' + HERO_ICON + '</span>' +
               '<div class="kinopolka-hero__copy">' +
                 '<span class="kinopolka-hero__eyebrow"></span>' +
                 '<h1 class="kinopolka-hero__title"></h1>' +
@@ -1364,6 +1483,27 @@
     let destroyed = false;
     let bodyNode = null;
     let screenLanguage = getLanguage();
+    let builtLayout = '';
+
+    function applyAppearance() {
+      const screenBg = getScreenBg();
+      const bannerBg = getBannerBg();
+      const base = assetBase();
+      const screenClass = 'kinopolka-bg--';
+      const bannerClass = 'kinopolka-hero--';
+      if (html && html[0]) {
+        SCREEN_BG_MODES.forEach((mode) => html[0].classList.remove(screenClass + mode));
+        html[0].classList.add(screenClass + screenBg);
+        if (BG_IMAGES[screenBg]) html[0].style.setProperty('--kp-screen-img', 'url("' + base + BG_IMAGES[screenBg] + '")');
+        else html[0].style.removeProperty('--kp-screen-img');
+      }
+      if (heroNode && heroNode[0]) {
+        BANNER_BG_MODES.forEach((mode) => heroNode[0].classList.remove(bannerClass + mode));
+        heroNode[0].classList.add(bannerClass + bannerBg);
+        if (BG_IMAGES[bannerBg]) heroNode[0].style.setProperty('--kp-banner-img', 'url("' + base + BG_IMAGES[bannerBg] + '")');
+        else heroNode[0].style.removeProperty('--kp-banner-img');
+      }
+    }
 
     function isContentActive() {
       try { return !!(Lampa.Controller && Lampa.Controller.own && Lampa.Controller.own(api)); }
@@ -1418,15 +1558,16 @@
     }
 
     function computeSignature() {
+      const visual = getLayoutMode() + ':' + getBannerBg() + ':' + getScreenBg();
       let alias;
       try { alias = getProfileAlias(); }
-      catch { return 'invalid:' + getFilterMode() + ':' + readSelected().join(',') + ':' + getLanguage(); }
+      catch { return 'invalid:' + getFilterMode() + ':' + readSelected().join(',') + ':' + getLanguage() + ':' + visual; }
       const cache = readCache(alias);
       const folders = readSelected().map((id) => {
         const folder = cache.folders[id];
         return id + ':' + ((folder && folder.updatedAt) || 0) + ':' + ((folder && Array.isArray(folder.items) && folder.items.length) || 0);
       }).join('|');
-      return alias + ':' + getFilterMode() + ':' + getLanguage() + ':' + folders;
+      return alias + ':' + getFilterMode() + ':' + getLanguage() + ':' + visual + ':' + folders;
     }
 
     function updateHeaderMeta() {
@@ -1598,17 +1739,25 @@
       poster.appendChild(typeBadge);
 
       const genres = localizedGenres(item.genres).slice(0, 2);
-      if (genres.length) {
-        const genresNode = document.createElement('div');
-        genresNode.className = 'kinopolka-card__genres';
-        genres.forEach((genre) => {
-          const chip = document.createElement('span');
-          chip.className = 'kinopolka-card__genre';
-          chip.textContent = genre;
-          genresNode.appendChild(chip);
-        });
-        poster.appendChild(genresNode);
-      }
+      const folderName = folderTitle(item.folder || 'planned');
+      const genresNode = document.createElement('div');
+      genresNode.className = 'kinopolka-card__genres';
+      genres.forEach((genre) => {
+        const chip = document.createElement('span');
+        chip.className = 'kinopolka-card__genre';
+        chip.textContent = genre;
+        genresNode.appendChild(chip);
+      });
+      const folderChip = document.createElement('span');
+      folderChip.className = 'kinopolka-card__genre kinopolka-card__folder';
+      folderChip.innerHTML = FOLDER_MINI_ICON;
+      const folderText = document.createElement('span');
+      folderText.className = 'kinopolka-card__folder-text';
+      folderText.textContent = folderName;
+      folderChip.appendChild(folderText);
+      folderChip.title = folderName;
+      genresNode.appendChild(folderChip);
+      poster.appendChild(genresNode);
 
       const body = document.createElement('div');
       body.className = 'kinopolka-card__body';
@@ -1618,9 +1767,7 @@
       titleNode.title = title;
       const metaNode = document.createElement('div');
       metaNode.className = 'kinopolka-card__meta';
-      const metaParts = [];
-      if (item.year) metaParts.push(String(item.year));
-      metaNode.textContent = metaParts.join(' · ') || folderTitle(item.folder || 'planned');
+      metaNode.textContent = item.year ? String(item.year) : '';
       body.appendChild(titleNode);
       body.appendChild(metaNode);
       card.appendChild(poster);
@@ -1633,6 +1780,7 @@
         lastFocusedSection = sectionState.id;
         ensureSectionBatch(sectionState, index);
         ensureCardVisible(card);
+        if (sectionState.isRows) ensureRowVisible(sectionState, card);
       });
       card.addEventListener('hover:enter', () => {
         if (!destroyed) openFullCard(item);
@@ -1679,6 +1827,7 @@
 
     function onViewportScroll() {
       if (building || destroyed || !scroll || !sections.length || scrollTimer) return;
+      if (getLayoutMode() === 'rows') return;
       scrollTimer = setTimeout(() => {
         scrollTimer = 0;
         if (building || destroyed || !scroll || !sections.length) return;
@@ -1738,9 +1887,33 @@
       }
     }
 
+    // Horizontal scrolling for the "rows" layout: keeps the focused card inside the visible row window.
+    function ensureRowVisible(sectionState, card) {
+      if (!sectionState || !sectionState.isRows || !sectionState.viewport || !sectionState.track || !card) return;
+      const viewWidth = sectionState.viewport.clientWidth;
+      if (!viewWidth) return;
+      const pad = 14;
+      const padLeft = parseFloat(getComputedStyle(sectionState.viewport).paddingLeft) || 0;
+      const left = padLeft + card.offsetLeft;
+      const right = left + card.offsetWidth;
+      let offset = sectionState.offset || 0;
+      if (right > -offset + viewWidth - pad) offset = -(right - (viewWidth - pad));
+      else if (left < -offset + pad) offset = -(left - pad);
+      const maxShift = Math.max(0, sectionState.track.scrollWidth - viewWidth);
+      offset = Math.max(-maxShift, Math.min(0, offset));
+      if (Math.abs(offset - (sectionState.offset || 0)) > 0.5) {
+        sectionState.offset = offset;
+        sectionState.track.style.transform = 'translate3d(' + offset.toFixed(1) + 'px,0,0)';
+      }
+    }
+
     function buildContent(force, options) {
       if (!scroll || destroyed) return;
       options = options || {};
+      const layoutMode = getLayoutMode();
+      const isRows = layoutMode === 'rows';
+      const layoutChanged = Boolean(builtLayout) && builtLayout !== layoutMode;
+      applyAppearance();
       const preserveId = options.preserveId !== undefined ? options.preserveId : lastFocusedId;
       const state = computeSections();
       const newSignature = computeSignature();
@@ -1782,9 +1955,9 @@
       lastCard = null;
 
       state.list.forEach((section) => {
-        const sectionState = { id: section.id, title: section.title, items: section.items, rendered: 0 };
+        const sectionState = { id: section.id, title: section.title, items: section.items, rendered: 0, isRows: isRows, offset: 0, viewport: null, track: null };
         const wrapper = document.createElement('section');
-        wrapper.className = 'kinopolka-section';
+        wrapper.className = 'kinopolka-section' + (isRows ? ' kinopolka-section--rows' : '');
         wrapper.setAttribute('data-section', section.id);
         const head = document.createElement('div');
         head.className = 'kinopolka-section__head';
@@ -1805,8 +1978,18 @@
         head.appendChild(lineNode);
         const grid = document.createElement('div');
         grid.className = 'kinopolka-section__grid';
-        wrapper.appendChild(head);
-        wrapper.appendChild(grid);
+        if (isRows) {
+          const viewport = document.createElement('div');
+          viewport.className = 'kinopolka-row__viewport';
+          viewport.appendChild(grid);
+          wrapper.appendChild(head);
+          wrapper.appendChild(viewport);
+          sectionState.viewport = viewport;
+          sectionState.track = grid;
+        } else {
+          wrapper.appendChild(head);
+          wrapper.appendChild(grid);
+        }
         sectionState.wrapper = wrapper;
         sectionState.grid = grid;
         sections.push(sectionState);
@@ -1820,6 +2003,7 @@
 
       if (!sections.length) renderEmpty();
       building = false;
+      builtLayout = layoutMode;
       signature = newSignature;
       updateStatus();
 
@@ -1834,7 +2018,7 @@
         lastFocusedId = targetEl.getAttribute('data-id');
         lastFocusedSection = targetEl.getAttribute('data-section');
         if (document.body && document.body.contains(html[0])) {
-          if (preserveExact) {
+          if (preserveExact && !layoutChanged) {
             try {
               if (previousScroll) scroll.shift(-previousScroll);
             } catch {}
@@ -2162,6 +2346,55 @@
       },
       field: { name: t('settings_language_name'), description: t('settings_language_desc') },
       onChange: () => { handleLanguageChange(); }
+    });
+    settingsApi.addParam({
+      component: PLUGIN_ID,
+      param: {
+        name: LAYOUT_KEY,
+        type: 'select',
+        values: { grid: t('layout_grid'), rows: t('layout_rows') },
+        default: 'grid'
+      },
+      field: { name: t('settings_layout_name'), description: t('settings_layout_desc') },
+      onChange: () => { refreshVisibleScreen(); }
+    });
+    settingsApi.addParam({
+      component: PLUGIN_ID,
+      param: {
+        name: BANNER_BG_KEY,
+        type: 'select',
+        values: {
+          glass: t('bg_glass'),
+          transparent: t('bg_transparent'),
+          semi: t('bg_semi'),
+          oled: t('bg_oled'),
+          img1: t('bg_img1'),
+          img2: t('bg_img2'),
+          img3: t('bg_img3')
+        },
+        default: 'glass'
+      },
+      field: { name: t('settings_banner_bg_name'), description: t('settings_banner_bg_desc') },
+      onChange: () => { refreshVisibleScreen(); }
+    });
+    settingsApi.addParam({
+      component: PLUGIN_ID,
+      param: {
+        name: SCREEN_BG_KEY,
+        type: 'select',
+        values: {
+          cinema: t('bg_cinema'),
+          transparent: t('bg_screen_transparent'),
+          semi: t('bg_semi'),
+          oled: t('bg_oled'),
+          img1: t('bg_img1'),
+          img2: t('bg_img2'),
+          img3: t('bg_img3')
+        },
+        default: 'cinema'
+      },
+      field: { name: t('settings_screen_bg_name'), description: t('settings_screen_bg_desc') },
+      onChange: () => { refreshVisibleScreen(); }
     });
     settingsApi.addParam({
       component: PLUGIN_ID,
