@@ -5,7 +5,7 @@
   if (window.kinopolka_plugin_loaded) return;
   window.kinopolka_plugin_loaded = true;
 
-  const PLUGIN_VERSION = '0.6';
+  const PLUGIN_VERSION = '0.7';
   const PLUGIN_ID = 'kinopolka';
   const PLUGIN_AUTHOR = 'Hanatos';
   const API_URL = 'https://graphql.kinopoisk.ru/graphql/';
@@ -450,7 +450,10 @@
     if (PLUGIN_SCRIPT_SRC) {
       try {
         const clean = PLUGIN_SCRIPT_SRC.split(/[?#]/)[0];
-        if (/\/[^/]+\.js$/i.test(clean)) return clean.replace(/[^/]*$/, '');
+        // Release download links (releases/latest/download/plugin.js) are not a repository root.
+        if (/\/[^/]+\.js$/i.test(clean) && clean.indexOf('/releases/') < 0) {
+          return clean.replace(/[^/]*$/, '');
+        }
       } catch {}
     }
     return FALLBACK_ASSET_BASE;

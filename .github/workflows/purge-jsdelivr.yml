@@ -1,4 +1,4 @@
-name: Purge jsDelivr cache
+name: Refresh CDN caches
 
 on:
   push:
@@ -28,19 +28,17 @@ jobs:
             done
           done
 
-      - name: Verify plugin.js on the CDN
+      - name: Verify the permanent install link
         run: |
           version=$(grep -o "PLUGIN_VERSION = '[^']*'" plugin.js | head -n1 | cut -d"'" -f2)
           echo "Repository version: $version"
-          for i in $(seq 1 12); do
-            for alias in "@latest" "@main"; do
-              body=$(curl -sS --max-time 25 "https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa${alias}/plugin.js")
-              if printf '%s' "$body" | grep -q "PLUGIN_VERSION = '$version'"; then
-                echo "Attempt $i: CDN serves version $version via $alias"
-                exit 0
-              fi
-            done
-            echo "Attempt $i: CDN is still serving an older version"
+          for i in $(seq 1 10); do
+            body=$(curl -sSL --max-time 30 "https://github.com/iHanatos/kinopolka-lampa/releases/latest/download/plugin.js")
+            if printf '%s' "$body" | grep -q "PLUGIN_VERSION = '$version'"; then
+              echo "Attempt $i: the release download link serves version $version"
+              exit 0
+            fi
+            echo "Attempt $i: the release download link still serves an older version"
             sleep 6
           done
-          echo "::warning::jsDelivr still serves an older plugin.js; it will refresh when the branch cache expires."
+          echo "::warning::The release download link still serves an older plugin.js; publish the release asset again."

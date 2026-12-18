@@ -3,6 +3,14 @@
 All notable changes to **Kinopolka for Lampa** are documented in this file.
 Russian version: [CHANGELOG.ru.md](CHANGELOG.ru.md) · Repository: [iHanatos/kinopolka-lampa](https://github.com/iHanatos/kinopolka-lampa)
 
+## [0.7] — 2026-12-18
+
+### Changed
+
+- **The permanent install link is now the GitHub release asset:** `https://github.com/iHanatos/kinopolka-lampa/releases/latest/download/plugin.js`. It always serves the newest release immediately, without the branch-cache delay that jsDelivr applies to `@main` / `@latest` paths (those could keep an older copy for hours). The link address itself never changes between releases.
+- A GitHub Action attaches `plugin.js` to every published release automatically, so the install link always matches the release notes.
+- The plugin resolves its background pictures from the release tag when it is loaded from a release link.
+
 ## [0.6] — 2026-12-18
 
 ### Added

@@ -1,7 +1,7 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/language-English-6D4AFF?style=for-the-badge&labelColor=211F36" alt="English (current)"></a>
   <a href="README.ru.md"><img src="https://img.shields.io/badge/language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-6B7280?style=for-the-badge&labelColor=211F36" alt="Русский"></a>
-  <img src="https://img.shields.io/badge/version-0.6-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.6">
+  <img src="https://img.shields.io/badge/version-0.7-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.7">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <strong>Author: Hanatos</strong> · <strong>Version 0.6</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
+  <strong>Author: Hanatos</strong> · <strong>Version 0.7</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
 </p>
 
 ## Screenshots
@@ -72,12 +72,12 @@ In CUB open **My plugins → Add a new plugin** and fill in:
 | Field | Value |
 | --- | --- |
 | Name | `Kinopolka` |
-| URL | `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@latest/plugin.js` |
+| URL | `https://github.com/iHanatos/kinopolka-lampa/releases/latest/download/plugin.js` |
 | Profile | `Common` (all profiles) or the Lampa profile you use |
 
 Save the plugin. On Android TV, sign in to the same CUB account (**Settings → Sync**), then open **Settings → Extensions → Installed from CUB**, enable **Kinopolka** and restart Lampa.
 
-> This is the one permanent install link — it always resolves to the newest commit of the repository, and a GitHub Action additionally clears the jsDelivr cache right after every push, so a new release reaches your device after you restart Lampa. The classic `@main` link works too, but jsDelivr may keep an older copy of a branch for several hours; if you want a fixed address for a specific release, use `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.5/plugin.js`.
+> This is the one permanent install link, and it never changes: it always serves the **newest release** of the plugin straight from GitHub, so a new version reaches your device after you restart Lampa — no CDN cache delay. If you prefer a fixed address for a specific release, use `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.7/plugin.js`.
 
 **Without a CUB profile:** in Lampa open **Settings → Extensions → Add plugin**, paste the same URL and confirm. Enable the plugin if it is not enabled yet and restart Lampa.
 
@@ -188,6 +188,7 @@ The plugin file is the same for everybody: your personal channel is the link bel
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| **0.7** | 2026-12-18 | The permanent install link now points to the GitHub release asset (`releases/latest/download/plugin.js`), so it always serves the newest release immediately — no CDN branch cache delay; the asset is attached automatically when a release is published. |
 | **0.6** | 2026-12-18 | Fixed the last poster being clipped in the Rows layout, much larger **Movies** / **TV Series** headings that are never covered by a focused poster, header and headings now always stay on top, and a new **Poster overlays** switch in the settings to hide the rating, year, type, genres and folder chip. |
 | **0.5** | 2026-12-18 | Release year moved onto the poster next to the KP rating (only the title stays under the poster, badges stay pinned, long titles no longer shift the layout), neutral demo data in all screenshots, new **Your data and privacy** section. |
 | **0.4** | 2026-12-18 | New plugin icon from the original artwork (colored in the header, white in Lampa menu and settings), folder chip next to genres on posters, layout setting (Grid / Rows), header and screen background presets (transparent, semi-transparent, Black (OLED), three pictures), resource usage and platform notes. |

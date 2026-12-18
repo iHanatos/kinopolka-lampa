@@ -1,15 +1,17 @@
-# Передача работы: КиноПолка для Lampa (версия 0.6)
+# Передача работы: КиноПолка для Lampa (версия 0.7)
 
 ## Проект и публикация
 
 - Репозиторий: https://github.com/iHanatos/kinopolka-lampa
-- Ветка: `main`; текущая версия плагина: `0.6` (`PLUGIN_VERSION` в `plugin.js`), дата релиза 2026-12-18.
-- Автоочистка CDN: `.github/workflows/purge-jsdelivr.yml` после каждого push чистит кэш jsDelivr для `@main/plugin.js`, `README.md`, `README.ru.md` и проверяет, что CDN отдаёт текущую версию (если purge API вернул `throttled`, workflow предупреждает — тогда помогает закреплённая ссылка `@v<tag>/plugin.js`).
-- Основная ссылка установки для CUB и прямой установки (одна постоянная, всегда свежая):
-  https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@latest/plugin.js
-  Закреплённая за релизом (фиксированный адрес): https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.5/plugin.js
-- jsDelivr кэширует ветки до 12 часов, поэтому после push `@main/plugin.js` может какое-то время отдавать предыдущую версию (наблюдалось на 0.4→0.5), а свежее сразу отдают `@latest` и `@<tag>`. Поэтому основной ссылкой в README/CUB сделан `@latest` (адрес не меняется от релиза к релизу), а workflow `.github/workflows/purge-jsdelivr.yml` чистит кэш для `@main`, `@latest` и пути без алиаса и проверяет, что CDN отдаёт текущую версию.
-- История версий: `CHANGELOG.md` (EN) и `CHANGELOG.ru.md` (RU): `0.1` (2026-12-17), `0.2` (2026-12-18), `0.3` (2026-12-18), `0.4` (2026-12-18, текущий). Каждый выпуск сопровождается тегом и GitHub Release (`v0.1` … `v0.4`).
+- Ветка: `main`; текущая версия плагина: `0.7` (`PLUGIN_VERSION` в `plugin.js`), дата релиза 2026-12-18.
+- **Постоянная ссылка установки (не меняется от релиза к релизу, всегда свежая):**
+  https://github.com/iHanatos/kinopolka-lampa/releases/latest/download/plugin.js
+  Файл релиза прикрепляет workflow `.github/workflows/publish-plugin-asset.yml` (событие `release: published`) — вручную тоже можно: `gh release upload v0.7 plugin.js --clobber`.
+  Закреплённая за конкретный релиз: `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.7/plugin.js`.
+- **Почему не jsDelivr `@main`/`@latest`:** jsDelivr кэширует ветки до 12 часов и purge чистит только edge-кэш — ветка могла отдавать предыдущую версию (наблюдалось на 0.4→0.5 и 0.5→0.6). Ссылка на файл релиза GitHub отдаёт нужную версию сразу. Workflow `.github/workflows/purge-jsdelivr.yml` всё равно чистит кэш jsDelivr для README и фоновых файлов.
+- Если плагин загружен по ссылке релиза, `assetBase()` не считает её корнем репозитория и берёт фоновые картинки по тегу релиза (`FALLBACK_ASSET_BASE`).
+- Автоочистка CDN: `.github/workflows/purge-jsdelivr.yml` после каждого push чистит кэш jsDelivr для `@main`, `@latest` и пути без алиаса и проверяет, что постоянная ссылка отдаёт текущую версию.
+- История версий: `CHANGELOG.md` (EN) и `CHANGELOG.ru.md` (RU): `0.1` (2026-12-17), `0.2`, `0.3`, `0.4`, `0.5`, `0.6`, `0.7` (2026-12-18, текущий). Каждый выпуск сопровождается тегом и GitHub Release (`v0.1` … `v0.7`).
 - Документация: `README.md` (EN, по умолчанию) и `README.ru.md` (RU) с кнопками переключения языка сверху; в README есть разделы «Потребление ресурсов» и «Платформы».
 
 ## Что делает плагин
