@@ -1,9 +1,9 @@
-# Передача работы: КиноПолка для Lampa (версия 0.5)
+# Передача работы: КиноПолка для Lampa (версия 0.6)
 
 ## Проект и публикация
 
 - Репозиторий: https://github.com/iHanatos/kinopolka-lampa
-- Ветка: `main`; текущая версия плагина: `0.5` (`PLUGIN_VERSION` в `plugin.js`), дата релиза 2026-12-18.
+- Ветка: `main`; текущая версия плагина: `0.6` (`PLUGIN_VERSION` в `plugin.js`), дата релиза 2026-12-18.
 - Автоочистка CDN: `.github/workflows/purge-jsdelivr.yml` после каждого push чистит кэш jsDelivr для `@main/plugin.js`, `README.md`, `README.ru.md` и проверяет, что CDN отдаёт текущую версию (если purge API вернул `throttled`, workflow предупреждает — тогда помогает закреплённая ссылка `@v<tag>/plugin.js`).
 - Основная ссылка установки для CUB и прямой установки (одна постоянная, всегда свежая):
   https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@latest/plugin.js
@@ -25,8 +25,12 @@
 - Иконка: `ICON_COLOR` и `ICON_WHITE` — встроенные WebP data URI (128/112 px), подготовлены из исходного арта (фон удалён через `connector__matrix__remove_image_background`, белый силуэт — по яркости). `HERO_ICON` — цветная в шапке, `MENU_ICON`/`SETTINGS_ICON` — белый силуэт в меню и настройках (в стеклянной теме Lampa `filter: invert(1)` на выделенном пункте делает её чёрной). Файлы в репо: `assets/icon.webp`, `assets/icon-white.webp`.
 - Настройки оформления: `kinopolka_layout` (`grid`/`rows`), `kinopolka_banner_bg` (`glass`/`transparent`/`semi`/`oled`/`img1..3`), `kinopolka_screen_bg` (`cinema`/`transparent`/`semi`/`oled`/`img1..3`). Классы `kinopolka-bg--*` на экране и `kinopolka-hero--*` на шапке; картинки — `assets/backgrounds/{cinema-hall,neon-reel,film-strip}.webp` (1920×1080, сгенерированы и сжаты), URL через `assetBase()` (от `document.currentScript.src` плагина, fallback — jsDelivr `@main`). Для локальных тестов ассеты копируются в `lampa-source/build/web/assets/backgrounds/`.
 - Раскладка «Ряды» (`rows`): секция получает `.kinopolka-section--rows` и обёртку `.kinopolka-row__viewport` → `.kinopolka-section__grid` (flex-трек, `width:max-content`, карточки `calc((93.6vw - 4.4rem)/5)`, компактно `calc((95.6vw - 2.2rem)/5)`). `ensureRowVisible` двигает `transform: translate3d(offset,0,0)` по `card.offsetLeft + paddingLeft` вьюпорта (offsetParent карточки — трек из-за `will-change:transform`), подгрузка порций — по `hover:focus` как в сетке.
+- **Предел горизонтальной прокрутки в рядах считается по ширине контента** (`clientWidth − paddingLeft − paddingRight`), а не по всей ширине вьюпорта — иначе ряд прокручивался дальше конца и последний постер обрезался; у трека добавлен `padding-right`, чтобы увеличенная выбранная карточка не упиралась в правый край.
+- **Порядок отрисовки:** `.kinopolka-hero` — `z-index:6`, `.kinopolka__content` — `z-index:1`, заголовок раздела — `z-index:3` с мягкой тёмной подложкой (`.kinopolka-section__head:before`), поэтому выбранный постер не может закрыть шапку или заголовок; у ряда отрицательный отступ только по горизонтали (для полноэкранной прокрутки), сверху — зазор под масштаб карточки.
+- **Наклейки на обложке:** настройка-переключатель `kinopolka_overlays` (`type: 'trigger'`, default `true`) сразу под полем ID профиля. Выключается классом `.kinopolka-hide-overlays` на `.kinopolka-screen` — скрываются `.kinopolka-card__topleft` (рейтинг + год), `.kinopolka-card__type` (Фильм/Сериал) и `.kinopolka-card__genres` (жанры + папка). Учитывается в `computeSignature()`, поэтому переключение применяется мгновенно.
+- **Заголовки разделов** крупные: `1.95rem` (компактно `1.25rem`), акцент-полоса `1.9rem`, счётчик отдельной пилюлей.
 
-## Экран и раскладка (0.5)
+## Экран и раскладка (0.6)
 
 - `Screen()` рисует киношный фон (inline SVG `buildBackdrop()`: лучи проектора, катушка, киноплёнка, надпись `KINOPOLKA`, без внешних файлов), компактную «шапку-hero» (бренд с автором в надзаголовке, статистика, статус, прогресс-бар, баннер ошибки) и контент на `Lampa.Scroll` (вертикальный скролл).
 - Разделы «Фильмы» и «Сериалы» — CSS-сетка `repeat(5, minmax(0, 1fr))` (5 постеров в ряд), вертикальная прокрутка по всему списку.

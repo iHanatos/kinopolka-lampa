@@ -3,6 +3,21 @@
 All notable changes to **Kinopolka for Lampa** are documented in this file.
 Russian version: [CHANGELOG.ru.md](CHANGELOG.ru.md) · Repository: [iHanatos/kinopolka-lampa](https://github.com/iHanatos/kinopolka-lampa)
 
+## [0.6] — 2026-12-18
+
+### Added
+
+- **Poster overlays switch** in `Settings → Kinopolka`, right under the Kinopoisk profile field: keep the KP rating, the year, the Movie/Series badge, the genre chips and the Kinopoisk folder chip on the poster, or switch them off for clean covers.
+
+### Fixed
+
+- **The last poster of a row was clipped in the Rows layout** — the horizontal scroll limit was calculated from the padded width, so the row could be scrolled past the end and the final card was cut off.
+- **A focused poster could cover the section heading or the header panel**: the header is now always painted above the content, the row no longer uses a negative top margin, and there is more clearance between the heading and the first row.
+
+### Changed
+
+- **Section headings are much bigger now**: *Movies* and *TV Series* are set in a large weight with a soft dark strip behind them, so the section is readable at a glance and never disappears under a poster.
+
 ## [0.5] — 2026-12-18
 
 ### Changed

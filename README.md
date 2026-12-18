@@ -1,7 +1,7 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/language-English-6D4AFF?style=for-the-badge&labelColor=211F36" alt="English (current)"></a>
   <a href="README.ru.md"><img src="https://img.shields.io/badge/language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-6B7280?style=for-the-badge&labelColor=211F36" alt="Русский"></a>
-  <img src="https://img.shields.io/badge/version-0.5-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.5">
+  <img src="https://img.shields.io/badge/version-0.6-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.6">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <strong>Author: Hanatos</strong> · <strong>Version 0.5</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
+  <strong>Author: Hanatos</strong> · <strong>Version 0.6</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
 </p>
 
 ## Screenshots
@@ -61,6 +61,10 @@ In **All** mode, Movies and TV Series are shown in separate sections. Each secti
   </tr>
 </table>
 
+<img src="docs/screenshots/kinopolka-plain-en.jpg" alt="Kinopolka with poster overlays switched off">
+
+*Poster overlays switched off in **Settings → Kinopolka → Poster overlays** — clean covers, only the title under the poster.*
+
 ## Installation via CUB
 
 In CUB open **My plugins → Add a new plugin** and fill in:
@@ -99,11 +103,12 @@ Save the plugin. On Android TV, sign in to the same CUB account (**Settings → 
 - **Capacity:** up to 5000 items per profile and selected list set.
 - **Auto-refresh:** every 1, 3, 6, 12 or 24 hours while Lampa is running.
 - **Local cache:** stored on the device; items removed on Kinopoisk disappear after the next successful refresh; cached lists stay available offline.
-- **Cards:** everything is printed on the poster — KP rating badge with the release year next to it, Movie or Series badge in the same style, up to two iOS-style genre chips and a folder chip with the Kinopoisk list name; only the two-line title sits under the poster, and the badges stay pinned to the poster corners, so nothing shifts when a title is long; focus/hover scale with an amber/violet ring.
+- **Cards:** everything is printed on the poster — KP rating badge with the release year next to it, Movie or Series badge in the same style, up to two iOS-style genre chips and a folder chip with the Kinopoisk list name; only the two-line title sits under the poster, and the badges stay pinned to the poster corners, so nothing shifts when a title is long; focus/hover scale with an amber/violet ring. All poster overlays can be switched off in the settings.
+- **Section headings:** big **Movies** / **TV Series** titles with a soft dark strip behind them, always readable and never covered by a focused poster.
 - **Opening & actions:** OK opens the exact Lampa card or Lampa search; hold OK opens the native Lampa **Action** menu with favorite categories and status marks; the context action **Add to Lampa favorites** is also available from the card menu.
 - **Read-only:** the plugin never modifies Kinopoisk and never removes items from its lists.
 - **Error handling:** if a background refresh fails while cache exists, cached cards stay visible with a compact red notice and the last successful update time; empty states explain whether the profile, lists, loading or an error is the reason.
-- **Settings:** profile, plugin language, layout, header background, screen background, CORS proxy, auto-refresh interval, list selection, refresh now and about.
+- **Settings:** profile, poster overlays on/off, plugin language, layout, header background, screen background, CORS proxy, auto-refresh interval, list selection, refresh now and about.
 
 ## Languages
 
@@ -139,6 +144,7 @@ Open **Settings → Kinopolka**:
 - **Layout** — `Grid` (five posters per row, scroll down) or `Rows` (separate horizontal Movies and TV Series rows: five posters visible, press right to scroll to the end of the list).
 - **Header (banner) background** — `Glass` (default), `Transparent`, `Semi-transparent`, `Black (OLED)`, or one of the pictures: `Cinema hall`, `Neon reel`, `Film strip`.
 - **Background behind posters** — `Cinema scene` (default), `Transparent (Lampa background)`, `Semi-transparent`, `Black (OLED)`, or one of the pictures above.
+- **Poster overlays** — a switch right under the Kinopoisk profile field: keep the KP rating, year, Movie/Series badge, genre chips and folder chip on the poster, or turn them off for clean covers.
 
 The two backgrounds are configured independently. `Transparent` shows Lampa's own background, `Semi-transparent` adds only a light darkening layer, and `Black (OLED)` uses pure black without pictures or gradients for OLED TVs. Background pictures are loaded only when selected.
 
@@ -182,6 +188,7 @@ The plugin file is the same for everybody: your personal channel is the link bel
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| **0.6** | 2026-12-18 | Fixed the last poster being clipped in the Rows layout, much larger **Movies** / **TV Series** headings that are never covered by a focused poster, header and headings now always stay on top, and a new **Poster overlays** switch in the settings to hide the rating, year, type, genres and folder chip. |
 | **0.5** | 2026-12-18 | Release year moved onto the poster next to the KP rating (only the title stays under the poster, badges stay pinned, long titles no longer shift the layout), neutral demo data in all screenshots, new **Your data and privacy** section. |
 | **0.4** | 2026-12-18 | New plugin icon from the original artwork (colored in the header, white in Lampa menu and settings), folder chip next to genres on posters, layout setting (Grid / Rows), header and screen background presets (transparent, semi-transparent, Black (OLED), three pictures), resource usage and platform notes. |
 | **0.3** | 2026-12-18 | Cinema-themed background, compact hero with author, larger rating and Movie/Series badges, genre chips on posters, long-press native Action menu, responsive layout for Android TV and LG webOS, settings icon turns black when highlighted. |

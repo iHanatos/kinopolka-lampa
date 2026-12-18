@@ -5,7 +5,7 @@
   if (window.kinopolka_plugin_loaded) return;
   window.kinopolka_plugin_loaded = true;
 
-  const PLUGIN_VERSION = '0.5';
+  const PLUGIN_VERSION = '0.6';
   const PLUGIN_ID = 'kinopolka';
   const PLUGIN_AUTHOR = 'Hanatos';
   const API_URL = 'https://graphql.kinopoisk.ru/graphql/';
@@ -21,6 +21,7 @@
   const LAYOUT_KEY = 'kinopolka_layout';
   const BANNER_BG_KEY = 'kinopolka_banner_bg';
   const SCREEN_BG_KEY = 'kinopolka_screen_bg';
+  const OVERLAYS_KEY = 'kinopolka_overlays';
   const PAGE_SIZE = 20;
   const MAX_ITEMS = 5000;
   const INITIAL_BATCH = 20;
@@ -219,6 +220,8 @@
       bg_img1: 'Картинка: Кинозал',
       bg_img2: 'Картинка: Неоновая катушка',
       bg_img3: 'Картинка: Киноплёнка',
+      settings_overlays_name: 'Наклейки на обложке',
+      settings_overlays_desc: 'Показывать на постере рейтинг КП, год, тип (Фильм/Сериал), жанры и папку Kinopoisk. Выключите, чтобы обложки были чистыми.',
       settings_proxy_name: 'CORS-прокси для webOS и браузера',
       settings_proxy_desc: 'Необязательно. Адрес вашего Cloudflare Worker или другого прокси, который добавляет CORS-заголовки. Нужен для LG webOS и браузерных клиентов: вставьте адрес вида https://kinopolka-proxy.NAME.workers.dev или шаблон с {url}. Инструкция — в README на GitHub.',
       settings_proxy_placeholder: 'https://kinopolka-proxy.NAME.workers.dev',
@@ -346,6 +349,8 @@
       bg_img1: 'Picture: Cinema hall',
       bg_img2: 'Picture: Neon reel',
       bg_img3: 'Picture: Film strip',
+      settings_overlays_name: 'Poster overlays',
+      settings_overlays_desc: 'Show the KP rating, the year, the Movie/Series type, the genres and the Kinopoisk folder chip on the poster. Turn it off for clean covers.',
       settings_proxy_name: 'CORS proxy for webOS & browser',
       settings_proxy_desc: 'Optional. URL of your Cloudflare Worker or another proxy that adds CORS headers. Required on LG webOS and browser clients: paste an address like https://kinopolka-proxy.NAME.workers.dev or a template containing {url}. Setup guide — in the README on GitHub.',
       settings_proxy_placeholder: 'https://kinopolka-proxy.NAME.workers.dev',
@@ -464,6 +469,12 @@
   function getScreenBg() {
     const saved = String(Lampa.Storage.field(SCREEN_BG_KEY) || '');
     return SCREEN_BG_MODES.indexOf(saved) >= 0 ? saved : 'cinema';
+  }
+
+  function getOverlays() {
+    const value = Lampa.Storage.field(OVERLAYS_KEY);
+    if (value === undefined || value === null || value === '') return true;
+    return !(value === false || value === 'false' || value === '0' || value === 0);
   }
 
   function readSelected() {
@@ -1216,7 +1227,7 @@
       .kinopolka-screen.kinopolka-bg--img1:before,.kinopolka-screen.kinopolka-bg--img2:before,.kinopolka-screen.kinopolka-bg--img3:before,.kinopolka-screen.kinopolka-bg--img1:after,.kinopolka-screen.kinopolka-bg--img2:after,.kinopolka-screen.kinopolka-bg--img3:after{display:none}
       .kinopolka-screen.kinopolka-bg--img1 .kinopolka-backdrop,.kinopolka-screen.kinopolka-bg--img2 .kinopolka-backdrop,.kinopolka-screen.kinopolka-bg--img3 .kinopolka-backdrop{display:none}
 
-      .kinopolka-hero{position:relative;flex:0 0 auto;margin:0 3.2vw;border-radius:1.2rem;overflow:hidden;background:linear-gradient(116deg,rgba(26,27,50,.93) 0%,rgba(18,19,39,.92) 46%,rgba(33,25,66,.94) 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 1.1rem 2.6rem rgba(3,4,12,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:kinopolka-rise .45s cubic-bezier(.2,.7,.2,1) both}
+      .kinopolka-hero{position:relative;z-index:6;flex:0 0 auto;margin:0 3.2vw;border-radius:1.2rem;overflow:hidden;background:linear-gradient(116deg,rgba(26,27,50,.95) 0%,rgba(18,19,39,.94) 46%,rgba(33,25,66,.95) 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 1.1rem 2.6rem rgba(3,4,12,.5),inset 0 1px 0 rgba(255,255,255,.08);animation:kinopolka-rise .45s cubic-bezier(.2,.7,.2,1) both}
       .kinopolka-hero__aurora{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:radial-gradient(24rem 12rem at 92% -24%,rgba(139,108,255,.5) 0%,rgba(139,108,255,0) 70%),radial-gradient(18rem 10rem at 72% 132%,rgba(255,152,104,.3) 0%,rgba(255,152,104,0) 70%)}
       .kinopolka-hero__grid{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:2.8rem 2.8rem;background-position:right top}
       .kinopolka-hero__inner{position:relative;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.45rem .62rem}
@@ -1276,24 +1287,25 @@
       .kinopolka-notice__icon{flex:0 0 auto;width:1.15rem;height:1.15rem;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:.6rem;margin-top:.04rem;background:rgba(255,155,145,.22);color:#ffb8ad;font-size:.7rem;font-weight:800;line-height:1}
       .kinopolka-notice__text{min-width:0}
 
-      .kinopolka__content{flex:1 1 auto;min-height:0;position:relative;margin-top:.7rem}
-      .kinopolka__content:before{content:"";position:absolute;left:0;right:0;top:0;height:1rem;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(9,10,24,.9) 0%,rgba(9,10,24,0) 100%)}
+      .kinopolka__content{flex:1 1 auto;min-height:0;position:relative;z-index:1;margin-top:.7rem}
+      .kinopolka__content:before{content:"";position:absolute;left:0;right:0;top:0;height:.75rem;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(9,10,24,.75) 0%,rgba(9,10,24,0) 100%)}
       .kinopolka__content>.scroll{position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;overflow:hidden}
       .kinopolka__content>.scroll .scroll__content{width:100%}
       .kinopolka__content .scroll__body{width:100%;box-sizing:border-box;padding:.2rem 3.2vw 2.6rem}
       body.touch-device .kinopolka__content>.scroll{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
 
-      .kinopolka-section{position:relative}
-      .kinopolka-section+.kinopolka-section{margin-top:1.9rem}
-      .kinopolka-section__head{display:flex;align-items:center;margin:0 0 .85rem;padding:0 .1rem}
-      .kinopolka-section__mark{flex:0 0 auto;width:.28rem;height:1.35rem;border-radius:99px;background:linear-gradient(180deg,#ffd18a 0%,#f48c68 52%,#a78bff 100%);box-shadow:0 0 .8rem rgba(244,140,104,.35)}
-      .kinopolka-section__title{flex:0 0 auto;margin:0 0 0 .7rem;font-size:1.35rem;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff}
-      .kinopolka-section__count{flex:0 0 auto;margin-left:.65rem;padding:.24rem .58rem;border-radius:999px;font-size:.68rem;line-height:1.15;font-weight:700;letter-spacing:.02em;color:var(--kp-amber);background:rgba(255,209,138,.12);border:1px solid rgba(255,209,138,.24);font-variant-numeric:tabular-nums}
-      .kinopolka-section__line{flex:1 1 auto;height:1px;margin-left:1rem;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0))}
+      .kinopolka-section{position:relative;z-index:2}
+      .kinopolka-section+.kinopolka-section{margin-top:2.2rem}
+      .kinopolka-section__head{position:relative;z-index:3;display:flex;align-items:center;margin:0 0 1.35rem;padding:0 .1rem}
+      .kinopolka-section__head:before{content:"";position:absolute;left:-.8rem;right:-.8rem;top:-.6rem;bottom:-.6rem;z-index:-1;border-radius:1.1rem;background:linear-gradient(90deg,rgba(8,9,18,.88) 0%,rgba(8,9,18,.6) 40%,rgba(8,9,18,0) 100%)}
+      .kinopolka-section__mark{flex:0 0 auto;width:.36rem;height:1.9rem;border-radius:99px;background:linear-gradient(180deg,#ffd18a 0%,#f48c68 52%,#a78bff 100%);box-shadow:0 0 .9rem rgba(244,140,104,.45)}
+      .kinopolka-section__title{flex:0 0 auto;margin:0 0 0 .85rem;font-size:1.95rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;text-shadow:0 .2rem 1.4rem rgba(0,0,0,.7)}
+      .kinopolka-section__count{flex:0 0 auto;margin-left:.9rem;padding:.34rem .8rem;border-radius:999px;font-size:.84rem;line-height:1.05;font-weight:800;letter-spacing:.02em;color:var(--kp-amber);background:rgba(255,209,138,.14);border:1px solid rgba(255,209,138,.3);box-shadow:0 .3rem .9rem rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+      .kinopolka-section__line{flex:1 1 auto;height:1px;margin-left:1.15rem;background:linear-gradient(90deg,rgba(255,255,255,.24),rgba(255,255,255,0))}
 
       .kinopolka-section__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.55rem 1.1rem;align-items:start}
-      .kinopolka-section--rows .kinopolka-row__viewport{position:relative;overflow:hidden;margin:-1rem -3.2vw;padding:1rem 3.2vw}
-      .kinopolka-section--rows .kinopolka-section__grid{display:flex;flex-wrap:nowrap;gap:1.1rem;width:max-content;align-items:flex-start;will-change:transform;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+      .kinopolka-section--rows .kinopolka-row__viewport{position:relative;overflow:hidden;margin:0 -3.2vw;padding:1.1rem 3.2vw .9rem}
+      .kinopolka-section--rows .kinopolka-section__grid{display:flex;flex-wrap:nowrap;gap:1.1rem;width:max-content;align-items:flex-start;padding-right:1.4rem;will-change:transform;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
       .kinopolka-section--rows .kinopolka-card{flex:0 0 auto;width:calc((93.6vw - 4.4rem) / 5)}
       .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:1.35rem}
       .kinopolka-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:.95rem;outline:none;cursor:pointer;transform-origin:50% 50%;transition:transform .2s cubic-bezier(.2,.7,.2,1);will-change:transform}
@@ -1320,6 +1332,7 @@
       .kinopolka-card__folder svg{flex:0 0 auto;width:.95em;height:.95em;margin-right:.34em;opacity:.92;stroke:#ffd18a}
       .kinopolka-card__folder-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
       .kinopolka-card__body{padding:.5rem .12rem 0;min-width:0}
+      .kinopolka-screen.kinopolka-hide-overlays .kinopolka-card__topleft,.kinopolka-screen.kinopolka-hide-overlays .kinopolka-card__type,.kinopolka-screen.kinopolka-hide-overlays .kinopolka-card__genres{display:none}
       .kinopolka-card__title{font-size:.9rem;font-weight:650;line-height:1.27;color:#f1effb;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.54em;word-break:break-word;transition:color .2s ease}
       .kinopolka-card.focus{transform:scale(1.05);z-index:3}
       .kinopolka-card.focus .kinopolka-card__poster{border-color:rgba(255,209,138,.9);box-shadow:0 0 0 .12rem rgba(255,209,138,.55),0 0 0 .34rem rgba(167,139,255,.28),0 1.3rem 2.6rem rgba(0,0,0,.62)}
@@ -1362,17 +1375,18 @@
         .kinopolka__content{margin-top:.4rem}
         .kinopolka__content:before{height:.6rem}
         .kinopolka__content .scroll__body{padding:.1rem 2.2vw 1.6rem}
-        .kinopolka-section+.kinopolka-section{margin-top:1.1rem}
-        .kinopolka-section__head{margin-bottom:.5rem}
-        .kinopolka-section__mark{width:.22rem;height:1.05rem}
-        .kinopolka-section__title{margin-left:.5rem;font-size:1.05rem}
-        .kinopolka-section__count{margin-left:.45rem;padding:.16rem .42rem;font-size:.55rem}
-        .kinopolka-section__line{margin-left:.6rem}
+        .kinopolka-section+.kinopolka-section{margin-top:1.35rem}
+        .kinopolka-section__head{margin-bottom:.6rem}
+        .kinopolka-section__head:before{left:-.5rem;right:-.5rem;top:-.4rem;bottom:-.4rem}
+        .kinopolka-section__mark{width:.26rem;height:1.3rem}
+        .kinopolka-section__title{margin-left:.6rem;font-size:1.25rem}
+        .kinopolka-section__count{margin-left:.5rem;padding:.2rem .5rem;font-size:.62rem}
+        .kinopolka-section__line{margin-left:.7rem}
         .kinopolka-section__grid{gap:.95rem .55rem}
-        .kinopolka-section--rows .kinopolka-row__viewport{margin:-.75rem -2.2vw;padding:.75rem 2.2vw}
-        .kinopolka-section--rows .kinopolka-section__grid{gap:.55rem}
+        .kinopolka-section--rows .kinopolka-row__viewport{margin:0 -2.2vw;padding:.9rem 2.2vw .7rem}
+        .kinopolka-section--rows .kinopolka-section__grid{gap:.55rem;padding-right:.9rem}
         .kinopolka-section--rows .kinopolka-card{width:calc((95.6vw - 2.2rem) / 5)}
-        .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:.9rem}
+        .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:1.05rem}
         .kinopolka-card__poster{border-radius:.62rem}
         .kinopolka-card__placeholder svg{width:1.5rem;height:1.5rem}
         .kinopolka-card__topleft{top:.4rem;left:.4rem}
@@ -1497,6 +1511,7 @@
         html[0].classList.add(screenClass + screenBg);
         if (BG_IMAGES[screenBg]) html[0].style.setProperty('--kp-screen-img', 'url("' + base + BG_IMAGES[screenBg] + '")');
         else html[0].style.removeProperty('--kp-screen-img');
+        html[0].classList.toggle('kinopolka-hide-overlays', !getOverlays());
       }
       if (heroNode && heroNode[0]) {
         BANNER_BG_MODES.forEach((mode) => heroNode[0].classList.remove(bannerClass + mode));
@@ -1559,7 +1574,7 @@
     }
 
     function computeSignature() {
-      const visual = getLayoutMode() + ':' + getBannerBg() + ':' + getScreenBg();
+      const visual = getLayoutMode() + ':' + getBannerBg() + ':' + getScreenBg() + ':' + (getOverlays() ? 'ov1' : 'ov0');
       let alias;
       try { alias = getProfileAlias(); }
       catch { return 'invalid:' + getFilterMode() + ':' + readSelected().join(',') + ':' + getLanguage() + ':' + visual; }
@@ -1896,16 +1911,23 @@
     // Horizontal scrolling for the "rows" layout: keeps the focused card inside the visible row window.
     function ensureRowVisible(sectionState, card) {
       if (!sectionState || !sectionState.isRows || !sectionState.viewport || !sectionState.track || !card) return;
+      const styles = getComputedStyle(sectionState.viewport);
+      const padLeft = parseFloat(styles.paddingLeft) || 0;
+      const padRight = parseFloat(styles.paddingRight) || 0;
       const viewWidth = sectionState.viewport.clientWidth;
-      if (!viewWidth) return;
-      const pad = 14;
-      const padLeft = parseFloat(getComputedStyle(sectionState.viewport).paddingLeft) || 0;
+      // The visible card area is the viewport content box (without its paddings).
+      const contentWidth = viewWidth - padLeft - padRight;
+      if (contentWidth <= 0) return;
+      const pad = 18;
+      const contentLeft = padLeft;
+      const contentRight = padLeft + contentWidth;
       const left = padLeft + card.offsetLeft;
       const right = left + card.offsetWidth;
       let offset = sectionState.offset || 0;
-      if (right > -offset + viewWidth - pad) offset = -(right - (viewWidth - pad));
-      else if (left < -offset + pad) offset = -(left - pad);
-      const maxShift = Math.max(0, sectionState.track.scrollWidth - viewWidth);
+      if (right > contentRight - pad - offset) offset = -(right - (contentRight - pad));
+      else if (left < contentLeft + pad - offset) offset = -(left - (contentLeft + pad));
+      // Never scroll further than the last card: the old limit used the padded width and clipped the last poster.
+      const maxShift = Math.max(0, sectionState.track.scrollWidth - contentWidth);
       offset = Math.max(-maxShift, Math.min(0, offset));
       if (Math.abs(offset - (sectionState.offset || 0)) > 0.5) {
         sectionState.offset = offset;
@@ -2341,6 +2363,12 @@
         refreshVisibleScreen();
         refreshIfStale(true);
       }
+    });
+    settingsApi.addParam({
+      component: PLUGIN_ID,
+      param: { name: OVERLAYS_KEY, type: 'trigger', default: true },
+      field: { name: t('settings_overlays_name'), description: t('settings_overlays_desc') },
+      onChange: () => { refreshVisibleScreen(); }
     });
     settingsApi.addParam({
       component: PLUGIN_ID,
