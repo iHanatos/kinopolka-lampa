@@ -3,6 +3,16 @@
 All notable changes to **Kinopolka for Lampa** are documented in this file.
 Russian version: [CHANGELOG.ru.md](CHANGELOG.ru.md) · Repository: [iHanatos/kinopolka-lampa](https://github.com/iHanatos/kinopolka-lampa)
 
+## [0.8] — 2026-12-18
+
+### Fixed
+
+- **The section heading disappeared in the Rows layout**: scrolling down to *TV Series* and back up to *Movies* left the "Movies" title scrolled out of sight (the grid layout was not affected). The rows layout now keeps the heading of the section you are in on screen and brings it back when you return.
+
+### Changed
+
+- **Section headings are slightly larger and sit further from the posters** (2.15rem, 1.4rem on compact screens, with more space before the first row), so a focused poster never reaches the "Movies" / "TV Series" title.
+
 ## [0.7] — 2026-12-18
 
 ### Changed

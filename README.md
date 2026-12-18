@@ -1,7 +1,7 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/language-English-6D4AFF?style=for-the-badge&labelColor=211F36" alt="English (current)"></a>
   <a href="README.ru.md"><img src="https://img.shields.io/badge/language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-6B7280?style=for-the-badge&labelColor=211F36" alt="Русский"></a>
-  <img src="https://img.shields.io/badge/version-0.7-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.7">
+  <img src="https://img.shields.io/badge/version-0.8-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.8">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <strong>Author: Hanatos</strong> · <strong>Version 0.7</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
+  <strong>Author: Hanatos</strong> · <strong>Version 0.8</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
 </p>
 
 ## Screenshots
@@ -77,7 +77,7 @@ In CUB open **My plugins → Add a new plugin** and fill in:
 
 Save the plugin. On Android TV, sign in to the same CUB account (**Settings → Sync**), then open **Settings → Extensions → Installed from CUB**, enable **Kinopolka** and restart Lampa.
 
-> This is the one permanent install link, and it never changes: it always serves the **newest release** of the plugin straight from GitHub, so a new version reaches your device after you restart Lampa — no CDN cache delay. If you prefer a fixed address for a specific release, use `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.7/plugin.js`.
+> This is the one permanent install link, and it never changes: it always serves the **newest release** of the plugin straight from GitHub, so a new version reaches your device after you restart Lampa — no CDN cache delay. If you prefer a fixed address for a specific release, use `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.8/plugin.js`.
 
 **Without a CUB profile:** in Lampa open **Settings → Extensions → Add plugin**, paste the same URL and confirm. Enable the plugin if it is not enabled yet and restart Lampa.
 
@@ -104,7 +104,7 @@ Save the plugin. On Android TV, sign in to the same CUB account (**Settings → 
 - **Auto-refresh:** every 1, 3, 6, 12 or 24 hours while Lampa is running.
 - **Local cache:** stored on the device; items removed on Kinopoisk disappear after the next successful refresh; cached lists stay available offline.
 - **Cards:** everything is printed on the poster — KP rating badge with the release year next to it, Movie or Series badge in the same style, up to two iOS-style genre chips and a folder chip with the Kinopoisk list name; only the two-line title sits under the poster, and the badges stay pinned to the poster corners, so nothing shifts when a title is long; focus/hover scale with an amber/violet ring. All poster overlays can be switched off in the settings.
-- **Section headings:** big **Movies** / **TV Series** titles with a soft dark strip behind them, always readable and never covered by a focused poster.
+- **Section headings:** big **Movies** / **TV Series** titles with a soft dark strip behind them; in the Rows layout the heading of the section you are in stays on screen and never gets covered by a focused poster.
 - **Opening & actions:** OK opens the exact Lampa card or Lampa search; hold OK opens the native Lampa **Action** menu with favorite categories and status marks; the context action **Add to Lampa favorites** is also available from the card menu.
 - **Read-only:** the plugin never modifies Kinopoisk and never removes items from its lists.
 - **Error handling:** if a background refresh fails while cache exists, cached cards stay visible with a compact red notice and the last successful update time; empty states explain whether the profile, lists, loading or an error is the reason.
@@ -188,6 +188,7 @@ The plugin file is the same for everybody: your personal channel is the link bel
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| **0.8** | 2026-12-18 | Fixed the section heading vanishing in the Rows layout when you navigate back up; headings are slightly larger and sit further from the posters so a focused poster never touches them. |
 | **0.7** | 2026-12-18 | The permanent install link now points to the GitHub release asset (`releases/latest/download/plugin.js`), so it always serves the newest release immediately — no CDN branch cache delay; the asset is attached automatically when a release is published. |
 | **0.6** | 2026-12-18 | Fixed the last poster being clipped in the Rows layout, much larger **Movies** / **TV Series** headings that are never covered by a focused poster, header and headings now always stay on top, and a new **Poster overlays** switch in the settings to hide the rating, year, type, genres and folder chip. |
 | **0.5** | 2026-12-18 | Release year moved onto the poster next to the KP rating (only the title stays under the poster, badges stay pinned, long titles no longer shift the layout), neutral demo data in all screenshots, new **Your data and privacy** section. |

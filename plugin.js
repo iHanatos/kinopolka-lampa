@@ -5,7 +5,7 @@
   if (window.kinopolka_plugin_loaded) return;
   window.kinopolka_plugin_loaded = true;
 
-  const PLUGIN_VERSION = '0.7';
+  const PLUGIN_VERSION = '0.8';
   const PLUGIN_ID = 'kinopolka';
   const PLUGIN_AUTHOR = 'Hanatos';
   const API_URL = 'https://graphql.kinopoisk.ru/graphql/';
@@ -1299,15 +1299,15 @@
 
       .kinopolka-section{position:relative;z-index:2}
       .kinopolka-section+.kinopolka-section{margin-top:2.2rem}
-      .kinopolka-section__head{position:relative;z-index:3;display:flex;align-items:center;margin:0 0 1.35rem;padding:0 .1rem}
+      .kinopolka-section__head{position:relative;z-index:3;display:flex;align-items:center;margin:0 0 2rem;padding:0 .1rem}
       .kinopolka-section__head:before{content:"";position:absolute;left:-.8rem;right:-.8rem;top:-.6rem;bottom:-.6rem;z-index:-1;border-radius:1.1rem;background:linear-gradient(90deg,rgba(8,9,18,.88) 0%,rgba(8,9,18,.6) 40%,rgba(8,9,18,0) 100%)}
-      .kinopolka-section__mark{flex:0 0 auto;width:.36rem;height:1.9rem;border-radius:99px;background:linear-gradient(180deg,#ffd18a 0%,#f48c68 52%,#a78bff 100%);box-shadow:0 0 .9rem rgba(244,140,104,.45)}
-      .kinopolka-section__title{flex:0 0 auto;margin:0 0 0 .85rem;font-size:1.95rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;text-shadow:0 .2rem 1.4rem rgba(0,0,0,.7)}
-      .kinopolka-section__count{flex:0 0 auto;margin-left:.9rem;padding:.34rem .8rem;border-radius:999px;font-size:.84rem;line-height:1.05;font-weight:800;letter-spacing:.02em;color:var(--kp-amber);background:rgba(255,209,138,.14);border:1px solid rgba(255,209,138,.3);box-shadow:0 .3rem .9rem rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+      .kinopolka-section__mark{flex:0 0 auto;width:.38rem;height:2.1rem;border-radius:99px;background:linear-gradient(180deg,#ffd18a 0%,#f48c68 52%,#a78bff 100%);box-shadow:0 0 .9rem rgba(244,140,104,.45)}
+      .kinopolka-section__title{flex:0 0 auto;margin:0 0 0 .9rem;font-size:2.15rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;text-shadow:0 .2rem 1.4rem rgba(0,0,0,.7)}
+      .kinopolka-section__count{flex:0 0 auto;margin-left:.95rem;padding:.36rem .85rem;border-radius:999px;font-size:.9rem;line-height:1.05;font-weight:800;letter-spacing:.02em;color:var(--kp-amber);background:rgba(255,209,138,.14);border:1px solid rgba(255,209,138,.3);box-shadow:0 .3rem .9rem rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
       .kinopolka-section__line{flex:1 1 auto;height:1px;margin-left:1.15rem;background:linear-gradient(90deg,rgba(255,255,255,.24),rgba(255,255,255,0))}
 
       .kinopolka-section__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.55rem 1.1rem;align-items:start}
-      .kinopolka-section--rows .kinopolka-row__viewport{position:relative;overflow:hidden;margin:0 -3.2vw;padding:1.1rem 3.2vw .9rem}
+      .kinopolka-section--rows .kinopolka-row__viewport{position:relative;overflow:hidden;margin:0 -3.2vw;padding:1.9rem 3.2vw 1.1rem}
       .kinopolka-section--rows .kinopolka-section__grid{display:flex;flex-wrap:nowrap;gap:1.1rem;width:max-content;align-items:flex-start;padding-right:1.4rem;will-change:transform;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
       .kinopolka-section--rows .kinopolka-card{flex:0 0 auto;width:calc((93.6vw - 4.4rem) / 5)}
       .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:1.35rem}
@@ -1379,14 +1379,14 @@
         .kinopolka__content:before{height:.6rem}
         .kinopolka__content .scroll__body{padding:.1rem 2.2vw 1.6rem}
         .kinopolka-section+.kinopolka-section{margin-top:1.35rem}
-        .kinopolka-section__head{margin-bottom:.6rem}
+        .kinopolka-section__head{margin-bottom:.85rem}
         .kinopolka-section__head:before{left:-.5rem;right:-.5rem;top:-.4rem;bottom:-.4rem}
-        .kinopolka-section__mark{width:.26rem;height:1.3rem}
-        .kinopolka-section__title{margin-left:.6rem;font-size:1.25rem}
-        .kinopolka-section__count{margin-left:.5rem;padding:.2rem .5rem;font-size:.62rem}
+        .kinopolka-section__mark{width:.28rem;height:1.45rem}
+        .kinopolka-section__title{margin-left:.65rem;font-size:1.4rem}
+        .kinopolka-section__count{margin-left:.55rem;padding:.22rem .55rem;font-size:.68rem}
         .kinopolka-section__line{margin-left:.7rem}
         .kinopolka-section__grid{gap:.95rem .55rem}
-        .kinopolka-section--rows .kinopolka-row__viewport{margin:0 -2.2vw;padding:.9rem 2.2vw .7rem}
+        .kinopolka-section--rows .kinopolka-row__viewport{margin:0 -2.2vw;padding:1.3rem 2.2vw .8rem}
         .kinopolka-section--rows .kinopolka-section__grid{gap:.55rem;padding-right:.9rem}
         .kinopolka-section--rows .kinopolka-card{width:calc((95.6vw - 2.2rem) / 5)}
         .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:1.05rem}
@@ -1889,7 +1889,21 @@
       if (!view.height) return;
       const pad = 8;
       let delta = 0;
-      if (rect.bottom > view.bottom - pad) {
+      const section = card.closest ? card.closest('.kinopolka-section') : null;
+      const isRows = !!(section && section.classList.contains('kinopolka-section--rows'));
+      const sectionHead = section && section.querySelector ? section.querySelector('.kinopolka-section__head') : null;
+
+      if (isRows && sectionHead) {
+        // In the rows layout a section is a single row, so keep its heading on screen: align the heading, not the card.
+        const headRect = sectionHead.getBoundingClientRect();
+        const headVisible = headRect.bottom > view.top + 2 && headRect.top < view.bottom - 2;
+        const cardVisible = rect.bottom > view.top + 4 && rect.top < view.bottom - 4;
+        if (!headVisible || !cardVisible) {
+          delta = headRect.top - (view.top + pad);
+          const need = rect.bottom - (view.bottom - pad);
+          if (need > delta) delta = need;
+        }
+      } else if (rect.bottom > view.bottom - pad) {
         delta = rect.bottom - (view.bottom - pad);
       } else if (rect.top < view.top + pad) {
         delta = rect.top - (view.top + pad);
@@ -1900,7 +1914,6 @@
             if (parent.children[i] === card) { position = i; break; }
           }
           if (position >= 0 && position < 5) {
-            const section = parent.parentNode;
             const head = section && section.querySelector ? section.querySelector('.kinopolka-section__head') : null;
             if (head) delta = head.getBoundingClientRect().top - (view.top + pad);
           }
