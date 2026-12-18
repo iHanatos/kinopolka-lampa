@@ -5,7 +5,7 @@
   if (window.kinopolka_plugin_loaded) return;
   window.kinopolka_plugin_loaded = true;
 
-  const PLUGIN_VERSION = '0.8';
+  const PLUGIN_VERSION = '0.9';
   const PLUGIN_ID = 'kinopolka';
   const PLUGIN_AUTHOR = 'Hanatos';
   const API_URL = 'https://graphql.kinopoisk.ru/graphql/';
@@ -113,8 +113,8 @@
     ru: {
       menu_title: 'КиноПолка',
       screen_title: 'КиноПолка',
-      eyebrow: 'KINOPOISK × LAMPA · АВТОР HANATOS',
-      subtitle: 'Фильмы и сериалы из публичных списков Kinopoisk — по дате добавления',
+      eyebrow: 'АВТОР HANATOS',
+      subtitle: 'Фильмы и сериалы из публичных списков — по дате добавления',
       untitled: 'Без названия',
       section_movies: 'Фильмы',
       section_series: 'Сериалы',
@@ -237,13 +237,15 @@
       settings_refresh_action_name: 'Обновить сейчас',
       settings_refresh_action_desc: 'Загрузить выбранные списки прямо из Kinopoisk.',
       settings_about_name: 'О плагине',
-      settings_about_desc: 'КиноПолка показывает публичные списки Kinopoisk в Lampa. Создатель: {author}. Сервер и вход не нужны. На Android список загружается напрямую; на LG webOS и в браузере укажите CORS-прокси в настройках. Версия {version}.'
+      settings_about_desc: 'КиноПолка показывает публичные списки Kinopoisk в Lampa. Создатель: {author}. Сервер и вход не нужны. На Android список загружается напрямую; на LG webOS и в браузере укажите CORS-прокси в настройках. Версия {version}.',
+      settings_license_name: 'Лицензия и дисклеймер',
+      settings_license_desc: 'Плагин бесплатный, его можно свободно использовать. Копировать код, изменять его и выпускать собственные сборки без письменного разрешения автора запрещено — авторские права принадлежат автору плагина. Плагин не связан с Кинопоиском: автор не имеет отношения к этому сервису, не представляет его и не получает от него дохода. Данные берутся из публичных списков Кинопоиска, поэтому авторизация и оплата не нужны.'
     },
     en: {
       menu_title: 'Kinopolka',
       screen_title: 'Kinopolka',
-      eyebrow: 'KINOPOISK × LAMPA · BY HANATOS',
-      subtitle: 'Movies and TV series from public Kinopoisk lists — ordered by date added',
+      eyebrow: 'BY HANATOS',
+      subtitle: 'Movies and TV series from public lists — ordered by date added',
       untitled: 'Untitled',
       section_movies: 'Movies',
       section_series: 'TV Series',
@@ -366,7 +368,9 @@
       settings_refresh_action_name: 'Refresh now',
       settings_refresh_action_desc: 'Load the selected lists directly from Kinopoisk.',
       settings_about_name: 'About',
-      settings_about_desc: 'Kinopolka shows public Kinopoisk lists in Lampa. Author: {author}. No server or sign-in required. On Android the list loads directly; on LG webOS and in browsers set a CORS proxy in the settings. Version {version}.'
+      settings_about_desc: 'Kinopolka shows public Kinopoisk lists in Lampa. Author: {author}. No server or sign-in required. On Android the list loads directly; on LG webOS and in browsers set a CORS proxy in the settings. Version {version}.',
+      settings_license_name: 'License and disclaimer',
+      settings_license_desc: 'The plugin is free and may be used freely. You may not copy the code, modify it, or publish your own builds of it without the author’s written permission — the copyright belongs to the plugin author. The plugin is not affiliated with Kinopoisk: the author has no connection to that service, does not represent it and receives no income from it. The data comes from public Kinopoisk lists, so no authorization or payment is required.'
     }
   };
 
@@ -1205,7 +1209,7 @@
       .head__action.kinopolka-head-action svg{width:1.45em;height:1.45em}
       .kinopolka-activity-body{height:100%!important;overflow:hidden!important}
 
-      .kinopolka-screen{--kp-ink:#f5f3ff;--kp-muted:rgba(230,227,248,.68);--kp-dim:rgba(226,223,246,.5);--kp-amber:#ffd18a;--kp-coral:#f48c68;--kp-violet:#a78bff;--kp-mint:#9be6c0;--kp-rose:#ff9b91;position:relative;box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;padding:.85rem 0 0;color:var(--kp-ink);overflow:hidden;font-family:"Inter","Segoe UI","Roboto","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;isolation:isolate;background:#0a0b1c}
+      .kinopolka-screen{--kp-ink:#f5f3ff;--kp-muted:rgba(230,227,248,.68);--kp-dim:rgba(226,223,246,.5);--kp-amber:#ffd18a;--kp-coral:#f48c68;--kp-violet:#a78bff;--kp-mint:#9be6c0;--kp-rose:#ff9b91;position:relative;box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;padding:.85rem 0 1.2rem;color:var(--kp-ink);overflow:hidden;font-family:"Inter","Segoe UI","Roboto","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;isolation:isolate;background:#0a0b1c}
       .kinopolka-screen *,.kinopolka-screen *:before,.kinopolka-screen *:after{box-sizing:border-box}
       .kinopolka-backdrop{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:-3;pointer-events:none;display:block}
       .kinopolka-screen:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-2;pointer-events:none;background:radial-gradient(120% 95% at 50% 0%,rgba(6,7,16,0) 0%,rgba(6,7,16,.2) 55%,rgba(6,7,16,.6) 100%),linear-gradient(180deg,rgba(6,7,16,.34) 0%,rgba(6,7,16,.18) 38%,rgba(6,7,16,.56) 100%)}
@@ -1294,12 +1298,12 @@
       .kinopolka__content:before{content:"";position:absolute;left:0;right:0;top:0;height:.75rem;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(9,10,24,.75) 0%,rgba(9,10,24,0) 100%)}
       .kinopolka__content>.scroll{position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;overflow:hidden}
       .kinopolka__content>.scroll .scroll__content{width:100%}
-      .kinopolka__content .scroll__body{width:100%;box-sizing:border-box;padding:.2rem 3.2vw 2.6rem}
+      .kinopolka__content .scroll__body{width:100%;box-sizing:border-box;padding:.3rem 3.2vw 3.4rem}
       body.touch-device .kinopolka__content>.scroll{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
 
       .kinopolka-section{position:relative;z-index:2}
       .kinopolka-section+.kinopolka-section{margin-top:2.2rem}
-      .kinopolka-section__head{position:relative;z-index:3;display:flex;align-items:center;margin:0 0 2rem;padding:0 .1rem}
+      .kinopolka-section__head{position:relative;z-index:3;display:flex;align-items:center;margin:0 0 1rem;padding:0 .1rem}
       .kinopolka-section__head:before{content:"";position:absolute;left:-.8rem;right:-.8rem;top:-.6rem;bottom:-.6rem;z-index:-1;border-radius:1.1rem;background:linear-gradient(90deg,rgba(8,9,18,.88) 0%,rgba(8,9,18,.6) 40%,rgba(8,9,18,0) 100%)}
       .kinopolka-section__mark{flex:0 0 auto;width:.38rem;height:2.1rem;border-radius:99px;background:linear-gradient(180deg,#ffd18a 0%,#f48c68 52%,#a78bff 100%);box-shadow:0 0 .9rem rgba(244,140,104,.45)}
       .kinopolka-section__title{flex:0 0 auto;margin:0 0 0 .9rem;font-size:2.15rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;text-shadow:0 .2rem 1.4rem rgba(0,0,0,.7)}
@@ -1307,9 +1311,10 @@
       .kinopolka-section__line{flex:1 1 auto;height:1px;margin-left:1.15rem;background:linear-gradient(90deg,rgba(255,255,255,.24),rgba(255,255,255,0))}
 
       .kinopolka-section__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.55rem 1.1rem;align-items:start}
-      .kinopolka-section--rows .kinopolka-row__viewport{position:relative;overflow:hidden;margin:0 -3.2vw;padding:1.9rem 3.2vw 1.1rem}
+      .kinopolka-section--rows .kinopolka-section__head{margin-bottom:0}
+      .kinopolka-section--rows .kinopolka-row__viewport{position:relative;overflow:hidden;margin:0 -3.2vw;padding:1rem 3.2vw 1rem}
       .kinopolka-section--rows .kinopolka-section__grid{display:flex;flex-wrap:nowrap;gap:1.1rem;width:max-content;align-items:flex-start;padding-right:1.4rem;will-change:transform;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
-      .kinopolka-section--rows .kinopolka-card{flex:0 0 auto;width:calc((93.6vw - 4.4rem) / 5)}
+      .kinopolka-section--rows .kinopolka-card{flex:0 0 auto;width:min(calc((93.6vw - 4.4rem) / 5),calc((100vh - 19rem) / 1.5))}
       .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:1.35rem}
       .kinopolka-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:.95rem;outline:none;cursor:pointer;transform-origin:50% 50%;transition:transform .2s cubic-bezier(.2,.7,.2,1);will-change:transform}
       .kinopolka-card__poster{position:relative;height:0;padding-top:150%;border-radius:.85rem;overflow:hidden;background:linear-gradient(155deg,#27263c 0%,#16161f 100%);border:1px solid rgba(255,255,255,.09);box-shadow:0 .55rem 1.35rem rgba(0,0,0,.4);transition:border-color .2s ease,box-shadow .2s ease}
@@ -1355,7 +1360,7 @@
       .kinopolka-empty__text{font-size:.88rem;line-height:1.55;color:var(--kp-muted);max-width:28rem}
 
       @media(max-width:1180px),(max-height:700px){
-        .kinopolka-screen{padding-top:.55rem}
+        .kinopolka-screen{padding-top:.55rem;padding-bottom:.8rem}
         .kinopolka-hero{margin:0 2.2vw;border-radius:.95rem}
         .kinopolka-hero__inner{padding:.55rem .9rem .4rem}
         .kinopolka-hero__logo{width:2.9rem;height:2.9rem}
@@ -1379,16 +1384,16 @@
         .kinopolka__content:before{height:.6rem}
         .kinopolka__content .scroll__body{padding:.1rem 2.2vw 1.6rem}
         .kinopolka-section+.kinopolka-section{margin-top:1.35rem}
-        .kinopolka-section__head{margin-bottom:.85rem}
+        .kinopolka-section__head{margin-bottom:.5rem}
         .kinopolka-section__head:before{left:-.5rem;right:-.5rem;top:-.4rem;bottom:-.4rem}
         .kinopolka-section__mark{width:.28rem;height:1.45rem}
         .kinopolka-section__title{margin-left:.65rem;font-size:1.4rem}
         .kinopolka-section__count{margin-left:.55rem;padding:.22rem .55rem;font-size:.68rem}
         .kinopolka-section__line{margin-left:.7rem}
         .kinopolka-section__grid{gap:.95rem .55rem}
-        .kinopolka-section--rows .kinopolka-row__viewport{margin:0 -2.2vw;padding:1.3rem 2.2vw .8rem}
+        .kinopolka-section--rows .kinopolka-row__viewport{margin:0 -2.2vw;padding:.5rem 2.2vw .5rem}
         .kinopolka-section--rows .kinopolka-section__grid{gap:.55rem;padding-right:.9rem}
-        .kinopolka-section--rows .kinopolka-card{width:calc((95.6vw - 2.2rem) / 5)}
+        .kinopolka-section--rows .kinopolka-card{width:min(calc((95.6vw - 2.2rem) / 5),calc((100vh - 12rem) / 1.5))}
         .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:1.05rem}
         .kinopolka-card__poster{border-radius:.62rem}
         .kinopolka-card__placeholder svg{width:1.5rem;height:1.5rem}
@@ -1610,7 +1615,7 @@
     }
 
     function updateStaticTexts() {
-      eyebrowNode.text(t('eyebrow'));
+      eyebrowNode.text(t('eyebrow') + ' — ' + PLUGIN_VERSION);
       titleNode.text(t('screen_title'));
       subtitleNode.text(t('subtitle'));
       filterKicker.text(t('stat_filter'));
@@ -1894,14 +1899,22 @@
       const sectionHead = section && section.querySelector ? section.querySelector('.kinopolka-section__head') : null;
 
       if (isRows && sectionHead) {
-        // In the rows layout a section is a single row, so keep its heading on screen: align the heading, not the card.
+        // In the rows layout a section is one heading plus one poster row, so the whole section is scrolled into view.
+        // A card whose top edge is on screen still looks cut off, because the row is taller than the space left under
+        // the heading - that is what left the series row stuck below the fold on LG webOS.
         const headRect = sectionHead.getBoundingClientRect();
-        const headVisible = headRect.bottom > view.top + 2 && headRect.top < view.bottom - 2;
-        const cardVisible = rect.bottom > view.top + 4 && rect.top < view.bottom - 4;
-        if (!headVisible || !cardVisible) {
-          delta = headRect.top - (view.top + pad);
-          const need = rect.bottom - (view.bottom - pad);
-          if (need > delta) delta = need;
+        const rowBox = section && section.querySelector ? section.querySelector('.kinopolka-row__viewport') : null;
+        const rowRect = rowBox ? rowBox.getBoundingClientRect() : rect;
+        const top = Math.min(headRect.top, rowRect.top);
+        const bottom = Math.max(headRect.bottom, rowRect.bottom);
+        if (top < view.top + pad) {
+          // The section is above the window: bring its heading back to the top.
+          delta = top - (view.top + pad);
+        } else if (bottom > view.bottom - pad) {
+          // The section is below the window: scroll as little as possible, and align the heading to the top of the
+          // window when the section does not fit into it at all.
+          const fits = (bottom - top) <= (view.height - pad * 2);
+          delta = fits ? (bottom - (view.bottom - pad)) : (top - (view.top + pad));
         }
       } else if (rect.bottom > view.bottom - pad) {
         delta = rect.bottom - (view.bottom - pad);
@@ -2318,7 +2331,10 @@
     this.stop = this.pause;
 
     this.resize = function () {
-      if (scroll && lastCard && document.body.contains(lastCard)) scroll.update(lastCard, true);
+      if (!scroll || !lastCard || !document.body.contains(lastCard)) return;
+      // In the rows layout the heading of the section has to stay on screen, so the section is aligned, not the card.
+      if (getLayoutMode() === 'rows') ensureCardVisible(lastCard);
+      else scroll.update(lastCard, true);
     };
 
     this.destroy = function () {
@@ -2489,6 +2505,11 @@
       component: PLUGIN_ID,
       param: { name: 'kinopolka_about', type: 'static' },
       field: { name: t('settings_about_name'), description: t('settings_about_desc', { author: PLUGIN_AUTHOR, version: PLUGIN_VERSION }) }
+    });
+    settingsApi.addParam({
+      component: PLUGIN_ID,
+      param: { name: 'kinopolka_license', type: 'static' },
+      field: { name: t('settings_license_name'), description: t('settings_license_desc') }
     });
   }
 

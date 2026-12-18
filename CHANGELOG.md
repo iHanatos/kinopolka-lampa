@@ -3,6 +3,25 @@
 All notable changes to **Kinopolka for Lampa** are documented in this file.
 Russian version: [CHANGELOG.ru.md](CHANGELOG.ru.md) · Repository: [iHanatos/kinopolka-lampa](https://github.com/iHanatos/kinopolka-lampa)
 
+## [0.9] — 2026-12-18
+
+### Fixed
+
+- **Nothing scrolled down to the "TV Series" section in the Rows layout**: a row counted as visible as soon as only its top edge was on screen, so the posters stayed clipped below the bottom edge of the screen and the scroll never triggered. Switching to the next section now scrolls the whole section into view — the "TV Series" heading and the entire row of posters are visible at once. (The bug was most noticeable on LG webOS.)
+- **The focused (enlarged) poster is no longer cut off by the bottom edge of the row window** — the row now has some extra height.
+
+### Changed
+
+- **The vertical rhythm is aligned**: the gap from the Kinopolka header to the section heading now equals the gap from the heading to the posters (16 px on 1080p, 8 px in compact mode) — in the Grid layout and in the Rows layout alike.
+- **The header no longer mentions Kinopoisk and Lampa**: it now reads "BY HANATOS — 0.9" (Russian: "АВТОР HANATOS — 0.9"). The version in the header is updated together with the plugin.
+- **The subtitle under the title no longer names Kinopoisk**: "Movies and TV series from public lists — ordered by date added".
+- **A small margin is left at the bottom of the screen**, so the content does not butt right against the very edge of the TV.
+
+### Added
+
+- **A "License and disclaimer" item in "Settings → Kinopolka"** with the full text: the plugin is free, copying the code, modifying it and releasing your own builds without the author's written permission is not allowed, and copyright belongs to the author; the plugin is not affiliated with Kinopoisk, the author has no relation to that service and receives no income from it; the data comes from public Kinopoisk lists and requires no authorization.
+- **A LICENSE file in the repository** — a license agreement in Russian and English.
+
 ## [0.8] — 2026-12-18
 
 ### Fixed

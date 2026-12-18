@@ -1,7 +1,7 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/language-English-6D4AFF?style=for-the-badge&labelColor=211F36" alt="English (current)"></a>
   <a href="README.ru.md"><img src="https://img.shields.io/badge/language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-6B7280?style=for-the-badge&labelColor=211F36" alt="Русский"></a>
-  <img src="https://img.shields.io/badge/version-0.8-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.8">
+  <img src="https://img.shields.io/badge/version-0.9-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.9">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <strong>Author: Hanatos</strong> · <strong>Version 0.8</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
+  <strong>Author: Hanatos</strong> · <strong>Version 0.9</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
 </p>
 
 ## Screenshots
@@ -77,7 +77,7 @@ In CUB open **My plugins → Add a new plugin** and fill in:
 
 Save the plugin. On Android TV, sign in to the same CUB account (**Settings → Sync**), then open **Settings → Extensions → Installed from CUB**, enable **Kinopolka** and restart Lampa.
 
-> This is the one permanent install link, and it never changes: it always serves the **newest release** of the plugin straight from GitHub, so a new version reaches your device after you restart Lampa — no CDN cache delay. If you prefer a fixed address for a specific release, use `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.8/plugin.js`.
+> This is the one permanent install link, and it never changes: it always serves the **newest release** of the plugin straight from GitHub, so a new version reaches your device after you restart Lampa — no CDN cache delay. If you prefer a fixed address for a specific release, use `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.9/plugin.js`.
 
 **Without a CUB profile:** in Lampa open **Settings → Extensions → Add plugin**, paste the same URL and confirm. Enable the plugin if it is not enabled yet and restart Lampa.
 
@@ -184,10 +184,19 @@ Kinopolka ships **no personal data at all**:
 
 The plugin file is the same for everybody: your personal channel is the link below plus your own settings in Lampa, so a release reaches your device after you restart Lampa — while other users get exactly the same clean file and enter their own profile ID.
 
+## License and disclaimer
+
+Kinopolka is free: install it, run it and use it as you like — personal use and sharing the ready-made file without changes are both allowed. Copyright in the plugin code belongs to the author, Hanatos.
+
+You may not copy the source code, modify it, or make forks, modifications and new versions (including ones based on the plugin code) and distribute them without the author's written permission. If you want to improve the plugin or use its code in your own project, ask the author first — write to the [issues](https://github.com/iHanatos/kinopolka-lampa/issues).
+
+Kinopolka is not affiliated with Kinopoisk: the author has no relation to that service, does not represent it and receives no income from it. The plugin only reads public lists by the open profile ID, does not sign in to an account and does not store logins, passwords or tokens, so no payment or rights confirmation is required. The full agreement is in the [LICENSE](LICENSE) file.
+
 ## Version history
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| **0.9** | 2026-12-18 | Fixed the Rows layout not scrolling down to the "TV Series" section and clipping the focused poster; the vertical rhythm is aligned, the header now reads "BY HANATOS — 0.9" without Kinopoisk and Lampa mentions, and a "License and disclaimer" item plus the LICENSE file were added. |
 | **0.8** | 2026-12-18 | Fixed the section heading vanishing in the Rows layout when you navigate back up; headings are slightly larger and sit further from the posters so a focused poster never touches them. |
 | **0.7** | 2026-12-18 | The permanent install link now points to the GitHub release asset (`releases/latest/download/plugin.js`), so it always serves the newest release immediately — no CDN branch cache delay; the asset is attached automatically when a release is published. |
 | **0.6** | 2026-12-18 | Fixed the last poster being clipped in the Rows layout, much larger **Movies** / **TV Series** headings that are never covered by a focused poster, header and headings now always stay on top, and a new **Poster overlays** switch in the settings to hide the rating, year, type, genres and folder chip. |
@@ -202,6 +211,7 @@ Full details: [CHANGELOG.md](CHANGELOG.md).
 ## Files
 
 - [`plugin.js`](plugin.js) — the plugin (installable via CUB or directly in Lampa).
+- [`LICENSE`](LICENSE) — license agreement and disclaimer (Russian and English).
 - [`proxy/cloudflare-worker.js`](proxy/cloudflare-worker.js) — ready-to-deploy Cloudflare Worker for the CORS proxy.
 - [`assets/cover.svg`](assets/cover.svg) — Russian cover image.
 - [`assets/cover-en.svg`](assets/cover-en.svg) — English cover image.
@@ -215,5 +225,5 @@ Full details: [CHANGELOG.md](CHANGELOG.md).
 
 <p align="center">
   Created by <a href="https://github.com/iHanatos">Hanatos</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">github.com/iHanatos/kinopolka-lampa</a><br>
-  <sub>Kinopoisk is a trademark of its respective owner. Kinopolka is not affiliated with Kinopoisk or Lampa.</sub>
+  <sub>Kinopolka is free to use, but the plugin code is copyrighted by its author — modifying it or releasing your own builds requires the author's permission (<a href="LICENSE">LICENSE</a>). The code is provided as is, without warranty: the plugin may contain inaccuracies and bugs, and Kinopoisk's unofficial API may change at any time. Kinopoisk is a trademark of its respective owner. Kinopolka is not affiliated with Kinopoisk or Lampa.</sub>
 </p>
