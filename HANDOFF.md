@@ -5,10 +5,10 @@
 - Репозиторий: https://github.com/iHanatos/kinopolka-lampa
 - Ветка: `main`; текущая версия плагина: `0.5` (`PLUGIN_VERSION` в `plugin.js`), дата релиза 2026-12-18.
 - Автоочистка CDN: `.github/workflows/purge-jsdelivr.yml` после каждого push чистит кэш jsDelivr для `@main/plugin.js`, `README.md`, `README.ru.md` и проверяет, что CDN отдаёт текущую версию (если purge API вернул `throttled`, workflow предупреждает — тогда помогает закреплённая ссылка `@v<tag>/plugin.js`).
-- Основная ссылка установки для CUB и прямой установки (одна постоянная, автообновляемая):
-  https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/plugin.js
+- Основная ссылка установки для CUB и прямой установки (одна постоянная, всегда свежая):
+  https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@latest/plugin.js
   Закреплённая за релизом (фиксированный адрес): https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.5/plugin.js
-- jsDelivr кэширует ветки до 12 часов, поэтому после push `@main/plugin.js` может какое-то время отдавать предыдущую версию (наблюдалось на 0.4→0.5), а свежее сразу отдают `@<tag>` и `@latest`. Поэтому в README/CUB оставлена одна привычная ссылка `@main`, а workflow `.github/workflows/purge-jsdelivr.yml` чистит кэш для `@main`, `@latest` и пути без алиаса и проверяет, что CDN отдаёт текущую версию.
+- jsDelivr кэширует ветки до 12 часов, поэтому после push `@main/plugin.js` может какое-то время отдавать предыдущую версию (наблюдалось на 0.4→0.5), а свежее сразу отдают `@latest` и `@<tag>`. Поэтому основной ссылкой в README/CUB сделан `@latest` (адрес не меняется от релиза к релизу), а workflow `.github/workflows/purge-jsdelivr.yml` чистит кэш для `@main`, `@latest` и пути без алиаса и проверяет, что CDN отдаёт текущую версию.
 - История версий: `CHANGELOG.md` (EN) и `CHANGELOG.ru.md` (RU): `0.1` (2026-12-17), `0.2` (2026-12-18), `0.3` (2026-12-18), `0.4` (2026-12-18, текущий). Каждый выпуск сопровождается тегом и GitHub Release (`v0.1` … `v0.4`).
 - Документация: `README.md` (EN, по умолчанию) и `README.ru.md` (RU) с кнопками переключения языка сверху; в README есть разделы «Потребление ресурсов» и «Платформы».
 
