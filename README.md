@@ -1,7 +1,7 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/language-English-6D4AFF?style=for-the-badge&labelColor=211F36" alt="English (current)"></a>
   <a href="README.ru.md"><img src="https://img.shields.io/badge/language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-6B7280?style=for-the-badge&labelColor=211F36" alt="Русский"></a>
-  <img src="https://img.shields.io/badge/version-0.4-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.4">
+  <img src="https://img.shields.io/badge/version-0.5-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.5">
 </p>
 
 <p align="center">
@@ -16,12 +16,12 @@
 </p>
 
 <p align="center">
-  <strong>Author: Hanatos</strong> · <strong>Version 0.4</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
+  <strong>Author: Hanatos</strong> · <strong>Version 0.5</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
 </p>
 
 ## Screenshots
 
-In **All** mode, Movies and TV Series are shown in separate sections. Each section is a grid of five posters per row that scrolls down through the entire list; every poster carries a KP rating badge, a Movie/Series badge and iOS-style genre chips with a folder chip (the Kinopoisk list the item belongs to). The filter in the top bar narrows the screen to movies, TV series, or both.
+In **All** mode, Movies and TV Series are shown in separate sections. Each section is a grid of five posters per row that scrolls down through the entire list; every poster carries a KP rating badge with the year, a Movie/Series badge and iOS-style genre chips with a folder chip (the Kinopoisk list the item belongs to). The filter in the top bar narrows the screen to movies, TV series, or both. The screenshots use the demo profile `kino_demo` with a neutral selection of popular titles.
 
 ![Kinopolka in All mode — Movies and TV Series sections, five-card grid](docs/screenshots/kinopolka-all-en.jpg)
 
@@ -73,7 +73,7 @@ In CUB open **My plugins → Add a new plugin** and fill in:
 
 Save the plugin. On Android TV, sign in to the same CUB account (**Settings → Sync**), then open **Settings → Extensions → Installed from CUB**, enable **Kinopolka** and restart Lampa.
 
-> The link above follows the `main` branch and updates automatically. Right after a release jsDelivr may keep the previous version for a few hours until its branch cache refreshes; if you need release 0.4 immediately, use the pinned link `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.4/plugin.js`.
+> The link above follows the `main` branch and updates automatically (a GitHub Action clears the jsDelivr cache right after every push). If you ever need a specific release immediately, use the pinned link `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.5/plugin.js`.
 
 **Without a CUB profile:** in Lampa open **Settings → Extensions → Add plugin**, paste the same URL and confirm. Enable the plugin if it is not enabled yet and restart Lampa.
 
@@ -99,7 +99,7 @@ Save the plugin. On Android TV, sign in to the same CUB account (**Settings → 
 - **Capacity:** up to 5000 items per profile and selected list set.
 - **Auto-refresh:** every 1, 3, 6, 12 or 24 hours while Lampa is running.
 - **Local cache:** stored on the device; items removed on Kinopoisk disappear after the next successful refresh; cached lists stay available offline.
-- **Cards:** larger KP rating badge, Movie or Series badge in the same style, up to two iOS-style genre chips and a folder chip with the Kinopoisk list name on the poster, two-line title and year below; focus/hover scale with an amber/violet ring.
+- **Cards:** everything is printed on the poster — KP rating badge with the release year next to it, Movie or Series badge in the same style, up to two iOS-style genre chips and a folder chip with the Kinopoisk list name; only the two-line title sits under the poster, and the badges stay pinned to the poster corners, so nothing shifts when a title is long; focus/hover scale with an amber/violet ring.
 - **Opening & actions:** OK opens the exact Lampa card or Lampa search; hold OK opens the native Lampa **Action** menu with favorite categories and status marks; the context action **Add to Lampa favorites** is also available from the card menu.
 - **Read-only:** the plugin never modifies Kinopoisk and never removes items from its lists.
 - **Error handling:** if a background refresh fails while cache exists, cached cards stay visible with a compact red notice and the last successful update time; empty states explain whether the profile, lists, loading or an error is the reason.
@@ -167,10 +167,22 @@ Kinopolka is a standard Lampa plugin and uses no native code. How it works on La
 
 Only Android and LG webOS are target platforms verified in practice; other browser-based platforms use the same standard APIs and the same CORS-proxy path, but were not physically tested.
 
+## Your data and privacy
+
+Kinopolka ships **no personal data at all**:
+
+- **No profile is hardcoded.** The Kinopoisk profile field starts empty, so a fresh install asks for the profile ID and only then requests that public profile from the Kinopoisk API. Other users never see your lists, and you never see theirs.
+- **Your data stays on your device.** The profile ID, the selected lists, the interface language and the cached cards live in Lampa's local storage on your TV or phone. Updating the plugin does not touch them, and nothing is uploaded anywhere — no account, no token, no statistics.
+- **No shared proxy.** The CORS proxy field is empty by default, and [`proxy/cloudflare-worker.js`](proxy/cloudflare-worker.js) is only the *source code* of a Cloudflare Worker — not a running proxy. Every user deploys their own free Worker and pastes their own address, so nobody's traffic goes through your Worker.
+- **Public demo data only.** The screenshots and the demo profile `kino_demo` use a neutral selection of popular titles; no real user lists are published in this repository.
+
+The plugin file is the same for everybody: your personal channel is the link below plus your own settings in Lampa, so a release reaches your device after you restart Lampa — while other users get exactly the same clean file and enter their own profile ID.
+
 ## Version history
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| **0.5** | 2026-12-18 | Release year moved onto the poster next to the KP rating (only the title stays under the poster, badges stay pinned, long titles no longer shift the layout), neutral demo data in all screenshots, new **Your data and privacy** section. |
 | **0.4** | 2026-12-18 | New plugin icon from the original artwork (colored in the header, white in Lampa menu and settings), folder chip next to genres on posters, layout setting (Grid / Rows), header and screen background presets (transparent, semi-transparent, Black (OLED), three pictures), resource usage and platform notes. |
 | **0.3** | 2026-12-18 | Cinema-themed background, compact hero with author, larger rating and Movie/Series badges, genre chips on posters, long-press native Action menu, responsive layout for Android TV and LG webOS, settings icon turns black when highlighted. |
 | **0.2** | 2026-12-18 | Redesigned screen, separate Movies and TV Series sections in a five-poster grid, full-list batching, Russian/English UI with language setting, CORS proxy setting and Cloudflare Worker for webOS and browsers, bug fixes. |

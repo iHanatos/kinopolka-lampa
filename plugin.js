@@ -5,7 +5,7 @@
   if (window.kinopolka_plugin_loaded) return;
   window.kinopolka_plugin_loaded = true;
 
-  const PLUGIN_VERSION = '0.4';
+  const PLUGIN_VERSION = '0.5';
   const PLUGIN_ID = 'kinopolka';
   const PLUGIN_AUTHOR = 'Hanatos';
   const API_URL = 'https://graphql.kinopoisk.ru/graphql/';
@@ -1303,13 +1303,15 @@
       .kinopolka-card__img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .32s ease}
       .kinopolka-card__img.is-loaded{opacity:1}
       .kinopolka-card__shade{position:absolute;left:0;right:0;bottom:0;height:30%;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,16,0) 0%,rgba(8,8,16,.42) 100%)}
-      .kinopolka-card__rating,.kinopolka-card__type{position:absolute;top:.62rem;z-index:1;display:flex;align-items:center;height:1.8rem;padding:0 .64rem;border-radius:.6rem;background:rgba(9,9,18,.82);border:1px solid rgba(255,255,255,.15);box-shadow:0 .25rem .7rem rgba(0,0,0,.35);line-height:1;white-space:nowrap}
-      .kinopolka-card__rating{left:.62rem;color:var(--kp-amber)}
+      .kinopolka-card__topleft{position:absolute;top:.62rem;left:.62rem;z-index:1;display:flex;align-items:center}
+      .kinopolka-card__rating,.kinopolka-card__type,.kinopolka-card__year{display:flex;align-items:center;height:1.8rem;padding:0 .64rem;border-radius:.6rem;background:rgba(9,9,18,.82);border:1px solid rgba(255,255,255,.15);box-shadow:0 .25rem .7rem rgba(0,0,0,.35);line-height:1;white-space:nowrap}
+      .kinopolka-card__rating{color:var(--kp-amber)}
       .kinopolka-card__rating.is-high{color:var(--kp-mint);border-color:rgba(155,230,192,.32)}
       .kinopolka-card__rating.is-low{color:var(--kp-rose);border-color:rgba(255,155,145,.32)}
       .kinopolka-card__rating-label{font-size:.66rem;font-weight:800;letter-spacing:.06em;opacity:.92;margin-right:.32rem;text-transform:uppercase}
       .kinopolka-card__rating-value{font-size:.98rem;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-      .kinopolka-card__type{right:.62rem;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f3f0ff}
+      .kinopolka-card__year{margin-left:.34rem;padding:0 .56rem;font-size:.74rem;font-weight:800;letter-spacing:.01em;color:rgba(245,243,255,.9);font-variant-numeric:tabular-nums}
+      .kinopolka-card__type{position:absolute;top:.62rem;right:.62rem;z-index:1;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f3f0ff}
       .kinopolka-card__type--tv{color:#e6dcff;border-color:rgba(167,139,255,.4)}
       .kinopolka-card__type--movie{color:#ffe2b6;border-color:rgba(255,209,138,.36)}
       .kinopolka-card__genres{position:absolute;left:.62rem;right:.62rem;bottom:.62rem;z-index:1;display:flex;align-items:center;overflow:hidden;pointer-events:none}
@@ -1317,9 +1319,8 @@
       .kinopolka-card__folder{display:inline-flex;align-items:center;flex:0 1 auto;min-width:0;max-width:9.5rem;padding:0 .58rem;background:rgba(12,12,24,.78);border-color:rgba(255,209,138,.32);color:#ffe6bd}
       .kinopolka-card__folder svg{flex:0 0 auto;width:.95em;height:.95em;margin-right:.34em;opacity:.92;stroke:#ffd18a}
       .kinopolka-card__folder-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .kinopolka-card__body{padding:.55rem .12rem 0;min-width:0}
+      .kinopolka-card__body{padding:.5rem .12rem 0;min-width:0}
       .kinopolka-card__title{font-size:.9rem;font-weight:650;line-height:1.27;color:#f1effb;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.54em;word-break:break-word;transition:color .2s ease}
-      .kinopolka-card__meta{margin-top:.26rem;font-size:.7rem;line-height:1.25;color:var(--kp-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .kinopolka-card.focus{transform:scale(1.05);z-index:3}
       .kinopolka-card.focus .kinopolka-card__poster{border-color:rgba(255,209,138,.9);box-shadow:0 0 0 .12rem rgba(255,209,138,.55),0 0 0 .34rem rgba(167,139,255,.28),0 1.3rem 2.6rem rgba(0,0,0,.62)}
       .kinopolka-card.focus .kinopolka-card__title{color:#fff}
@@ -1374,12 +1375,12 @@
         .kinopolka-section+.kinopolka-section--rows,.kinopolka-section--rows+.kinopolka-section{margin-top:.9rem}
         .kinopolka-card__poster{border-radius:.62rem}
         .kinopolka-card__placeholder svg{width:1.5rem;height:1.5rem}
-        .kinopolka-card__rating,.kinopolka-card__type{top:.4rem;height:1.42rem;padding:0 .44rem;border-radius:.44rem}
-        .kinopolka-card__rating{left:.4rem}
-        .kinopolka-card__type{right:.4rem}
+        .kinopolka-card__topleft{top:.4rem;left:.4rem}
+        .kinopolka-card__rating,.kinopolka-card__type,.kinopolka-card__year{height:1.42rem;padding:0 .44rem;border-radius:.44rem}
+        .kinopolka-card__year{margin-left:.22rem;padding:0 .36rem;font-size:.55rem}
+        .kinopolka-card__type{position:absolute;top:.4rem;right:.4rem;font-size:.56rem;letter-spacing:.05em}
         .kinopolka-card__rating-label{font-size:.5rem;margin-right:.2rem}
         .kinopolka-card__rating-value{font-size:.76rem}
-        .kinopolka-card__type{font-size:.56rem;letter-spacing:.05em}
         .kinopolka-card__genres{left:.4rem;right:.4rem;bottom:.4rem}
         .kinopolka-card__genre{height:1.12rem;line-height:1.08rem;padding:0 .42rem;margin-right:.22rem;font-size:.5rem;max-width:6.5rem}
         .kinopolka-card__folder{padding:0 .38rem;max-width:7.8rem}
@@ -1717,6 +1718,8 @@
       shade.className = 'kinopolka-card__shade';
       poster.appendChild(shade);
 
+      const topLeft = document.createElement('div');
+      topLeft.className = 'kinopolka-card__topleft';
       const rating = Number(item.rating) || 0;
       if (rating > 0) {
         const badge = document.createElement('span');
@@ -1729,8 +1732,15 @@
         ratingValue.textContent = rating.toFixed(1);
         badge.appendChild(ratingLabel);
         badge.appendChild(ratingValue);
-        poster.appendChild(badge);
+        topLeft.appendChild(badge);
       }
+      if (item.year) {
+        const yearBadge = document.createElement('span');
+        yearBadge.className = 'kinopolka-card__year';
+        yearBadge.textContent = String(item.year);
+        topLeft.appendChild(yearBadge);
+      }
+      if (topLeft.childNodes.length) poster.appendChild(topLeft);
 
       const isTv = item.mediaType === 'tv';
       const typeBadge = document.createElement('span');
@@ -1765,11 +1775,7 @@
       titleNode.className = 'kinopolka-card__title';
       titleNode.textContent = title;
       titleNode.title = title;
-      const metaNode = document.createElement('div');
-      metaNode.className = 'kinopolka-card__meta';
-      metaNode.textContent = item.year ? String(item.year) : '';
       body.appendChild(titleNode);
-      body.appendChild(metaNode);
       card.appendChild(poster);
       card.appendChild(body);
 
