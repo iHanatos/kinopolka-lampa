@@ -1,0 +1,44 @@
+# Changelog
+
+All notable changes to **Kinopolka for Lampa** are documented in this file.
+Russian version: [CHANGELOG.ru.md](CHANGELOG.ru.md) · Repository: [iHanatos/kinopolka-lampa](https://github.com/iHanatos/kinopolka-lampa)
+
+## [0.2] — 2026-12-18
+
+This is the first release tracked in this changelog; version 0.1 was the initial public release.
+
+### Added
+
+- **Bilingual UI (Russian / English)** with the **Plugin language** setting (`Same as Lampa`, `Russian`, `English`). Switching applies instantly to the screen, the side-menu item, top-bar actions, settings and the card context action; genres are localized to English.
+- **Separate Movies and TV Series sections**, each a grid of five posters per row with vertical scrolling through the whole list — no horizontal rows and no tiny 13+ column grid.
+- **Full-list batching:** cards are rendered in batches (initial 20, then +25 while scrolling). Verified with a 293-item list: all 200 movies and 93 series are reachable by scrolling.
+- **Card details:** KP rating badge, Series badge, poster, two-line title, year and up to two genres; focus/hover scale with an amber/violet ring.
+- **CORS proxy setting** for LG webOS and browser clients — an endpoint URL or a generic proxy template containing `{url}` — plus a ready-to-deploy Cloudflare Worker in `proxy/cloudflare-worker.js` (no dependencies, free Cloudflare Workers plan is enough; adds Kinopoisk service headers, returns `Access-Control-Allow-Origin: *`, answers `OPTIONS` preflight, and forwards only to `graphql.kinopoisk.ru` or a compatible `?url=` target).
+- **Error and empty states:** a compact red notice keeps cached cards visible with the stale "updated" time when a background refresh fails; empty states explain a missing profile, no selected lists, an empty filter result, loading or an error.
+- **Documentation and screenshots:** English `README.md`, Russian `README.ru.md`, this changelog, `CHANGELOG.ru.md`, the English cover `assets/cover-en.svg`, and updated English and Russian screenshots.
+
+### Changed
+
+- **Complete screen redesign:** dark glass hero header with a gradient brand tile, title and subtitle, stat cards (visible card count with movie/series breakdown, current filter, profile handle), an "updated" status line with a dot, an animated refresh progress bar and a red error notice banner. Amber → violet accent palette; system font stack.
+- **List order:** by date added on Kinopoisk (public profile GraphQL, `UPDATED_AT_DESC`); when several lists are selected they are merged in list order and then by Kinopoisk position.
+- **Russian plural forms and date formatting** polished: "today, 01:48" / «сегодня, 01:48».
+
+### Fixed
+
+- Long list cut-off: the old horizontal row only exposed the first cards of a long list; the whole list is now reachable by scrolling.
+- Compatibility with Lampa's `Element.prototype.append` override (children are now appended one by one).
+- jQuery form-encoding of the GraphQL JSON body: non-Android clients now send the body as a JSON string, while the Android native bridge keeps the object.
+
+## [0.1] — 2026-12-17
+
+### Added
+
+- Initial public release of Kinopolka for Lampa.
+- Public Kinopoisk lists — **Plan to watch**, **Watched**, **Rated** — shown inside Lampa.
+- Native Lampa horizontal rows for movies and series.
+- Filter: All / Movies / TV Series.
+- Auto-refresh every 1, 3, 6, 12 or 24 hours while Lampa is running.
+- Local cache on the device.
+- Public profile ID setting (the part after `/user/`).
+- Opening the matching Lampa card or Lampa search, and the **Add to Lampa favorites** context action.
+- Installation via CUB using the jsDelivr URL `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/plugin.js`.

@@ -1,77 +1,134 @@
 <p align="center">
-  <img src="assets/cover.svg" alt="КиноПолка — списки Kinopoisk внутри Lampa" width="100%">
+  <a href="README.md"><img src="https://img.shields.io/badge/language-English-6D4AFF?style=for-the-badge&labelColor=211F36" alt="English (current)"></a>
+  <a href="README.ru.md"><img src="https://img.shields.io/badge/language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-6B7280?style=for-the-badge&labelColor=211F36" alt="Русский"></a>
+  <img src="https://img.shields.io/badge/version-0.2-F48C68?style=for-the-badge&labelColor=211F36" alt="Version 0.2">
 </p>
-
-<h1 align="center">КиноПолка для Lampa</h1>
 
 <p align="center">
-  Публичные списки Kinopoisk в привычных карточках и горизонтальных рядах Lampa.
-  Плагин загружает данные на устройстве и не требует отдельного сервера или входа в аккаунт.
+  <img src="assets/cover-en.svg" alt="Kinopolka — public Kinopoisk lists inside Lampa" width="100%">
 </p>
 
-<p align="center"><strong>Создатель: Hanatos</strong></p>
+<h1 align="center">Kinopolka for Lampa</h1>
 
-## Скриншоты
+<p align="center">
+  Public Kinopoisk lists in a clean five-poster grid inside Lampa.<br>
+  Russian and English UI, local cache, no Kinopoisk sign-in required.
+</p>
 
-В режиме **Все** фильмы и сериалы находятся в отдельных горизонтальных рядах. Переключатель сверху показывает только фильмы, только сериалы или обе группы.
+<p align="center">
+  <strong>Author: Hanatos</strong> · <strong>Version 0.2</strong> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">GitHub</a>
+</p>
 
-### Фильмы
+## Screenshots
 
-![Ряд фильмов КиноПолки в Lampa](docs/screenshots/kinopolka-movies.png)
+In **All** mode, Movies and TV Series are shown in separate sections. Each section is a grid of five posters per row that scrolls down through the entire list. The filter in the top bar narrows the screen to movies, TV series, or both.
 
-### Сериалы
+![Kinopolka in All mode — Movies and TV Series sections, five-card grid](docs/screenshots/kinopolka-all-en.jpg)
 
-![Ряд сериалов КиноПолки в Lampa](docs/screenshots/kinopolka-series.png)
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/kinopolka-movies-en.jpg" alt="Kinopolka with the Movies filter enabled"><br>
+      <sub>Movies filter</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/kinopolka-series-en.jpg" alt="Kinopolka with the TV Series filter enabled"><br>
+      <sub>TV Series filter</sub>
+    </td>
+  </tr>
+</table>
 
-### Настройки
+![Kinopolka settings: profile, language, CORS proxy, auto-refresh](docs/screenshots/kinopolka-settings-en.jpg)
 
-![Настройки КиноПолки в Lampa](docs/screenshots/kinopolka-settings.png)
+*Settings: profile, plugin language, CORS proxy, auto-refresh, lists, refresh now and about.*
 
-## Установка через CUB
+## Installation via CUB
 
-В CUB откройте **«Мои плагины» → «Добавить новый плагин»** и укажите:
+In CUB open **My plugins → Add a new plugin** and fill in:
 
-| Поле | Значение |
+| Field | Value |
 | --- | --- |
-| Название | `КиноПолка` |
-| Адрес | [`plugin.js` — прямая HTTPS-ссылка](https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/plugin.js) |
-| Профиль | `Общий` или нужный профиль Lampa |
+| Name | `Kinopolka` |
+| URL | `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/plugin.js` |
+| Profile | `Common` (all profiles) or the Lampa profile you use |
 
-Сохраните плагин. На Android TV войдите в тот же аккаунт CUB: **Настройки → Синхронизация**. Затем откройте **Настройки → Расширения → Установленные из CUB**, включите «КиноПолку» и перезапустите Lampa.
+Save the plugin. On Android TV, sign in to the same CUB account (**Settings → Sync**), then open **Settings → Extensions → Installed from CUB**, enable **Kinopolka** and restart Lampa.
 
-Можно установить и без веб-профиля CUB: в Lampa откройте **Настройки → Расширения → Добавить плагин** и вставьте тот же адрес.
+**Without a CUB profile:** in Lampa open **Settings → Extensions → Add plugin**, paste the same URL and confirm. Enable the plugin if it is not enabled yet and restart Lampa.
 
-## Использование
+## Usage
 
-1. В Lampa откройте **Настройки → КиноПолка**.
-2. Укажите ID/имя публичного профиля Kinopoisk — только часть адреса после `/user/`, например `kino_demo`.
-3. Выберите списки Kinopoisk и интервал автообновления. Списки можно открыть и с помощью кнопки папки сверху в КиноПолке.
-4. Откройте **КиноПолку** в боковом меню. В верхней панели выберите фильтр **Все / Фильмы / Сериалы** или обновите список.
-5. В режиме **Все** сначала показан горизонтальный ряд фильмов, ниже — отдельный ряд сериалов. Управляйте карточками штатным пультом Lampa; длинные ряды продолжают подгружаться при прокрутке вправо.
-6. Нажмите OK на постере, чтобы открыть карточку. Если точного совпадения в каталоге Lampa нет, откроется поиск по названию. В меню действий карточки выберите добавление в избранное Lampa и нужную категорию.
+1. In Lampa open **Settings → Kinopolka**.
+2. Set the Kinopoisk profile ID — only the part after `/user/` in the profile URL, for example `kino_demo`. The profile must be public.
+3. Choose the Kinopoisk lists to show and the auto-refresh interval. Lists can also be changed from the Kinopolka top bar with the choose-lists button.
+4. Open **Kinopolka** in the side menu. The top bar has three actions: **Refresh** (leftmost), **Filter** (All / Movies / TV Series) and **Choose lists** (checkbox picker with cached item counts).
+5. In **All** mode, Movies and TV Series are separate sections, each a grid of five posters per row. Scroll down to reach the whole list: cards are rendered in batches (first 20, then +25 while scrolling), so even long lists stay smooth.
+6. Press OK on a poster to open the matching card in the Lampa catalog. If there is no exact match, Lampa search opens for the title. In the card context menu choose **Add to Lampa favorites** and the category you need.
 
-## Возможности
+## Features
 
-- Списки Kinopoisk: **Буду смотреть**, **Просмотрено**, **Оценено**.
-- Фильтр сверху: **Все / Фильмы / Сериалы**.
-- В режиме **Все** фильмы и сериалы показаны отдельными рядами с крупными заголовками.
-- Карточки используют штатный горизонтальный компонент Lampa; полный список не обрезается первыми 20–30 элементами и доступен при прокрутке вправо.
-- Сохраняется порядок Kinopoisk по дате добавления; внутри выбранных списков порядок записей не меняется.
-- До 5000 записей на профиль и выбранный набор списков.
-- Автообновление раз в 1, 3, 6, 12 или 24 часа, пока запущена Lampa.
-- Локальный кэш на устройстве; удалённые на Kinopoisk записи исчезают после следующего успешного обновления.
-- Открытие карточки или поиск в Lampa и добавление в штатную категорию избранного.
-- Только чтение: плагин не изменяет Kinopoisk и не удаляет записи из его списков.
-- В настройках доступны профиль, автообновление, выбор списков, ручное обновление и сведения о плагине.
+- **Lists:** Plan to watch, Watched, Rated — public Kinopoisk lists of one public profile.
+- **Filter:** All / Movies / TV Series in the top bar.
+- **Layout:** separate Movies and TV Series sections, each a five-poster grid with vertical scrolling through the full list; cards are rendered in batches (20 at first, +25 while scrolling) for smooth navigation.
+- **Order:** by date added on Kinopoisk (public profile GraphQL, `UPDATED_AT_DESC`); several selected lists are merged in list order, then by Kinopoisk position.
+- **Capacity:** up to 5000 items per profile and selected list set.
+- **Auto-refresh:** every 1, 3, 6, 12 or 24 hours while Lampa is running.
+- **Local cache:** stored on the device; items removed on Kinopoisk disappear after the next successful refresh; cached lists stay available offline.
+- **Cards:** KP rating badge, Series badge, poster, two-line title, year and up to two genres; focus/hover scale with an amber/violet ring.
+- **Opening:** OK opens the exact Lampa card or Lampa search; the context action **Add to Lampa favorites** saves the card to a Lampa favorites category.
+- **Read-only:** the plugin never modifies Kinopoisk and never removes items from its lists.
+- **Error handling:** if a background refresh fails while cache exists, cached cards stay visible with a compact red notice and the last successful update time; empty states explain whether the profile, lists, loading or an error is the reason.
+- **Settings:** profile, plugin language, CORS proxy, auto-refresh interval, list selection, refresh now and about.
 
-## Совместимость и данные
+## Languages
 
-Экран и управление используют штатные компоненты Lampa. Android-клиенты могут загружать публичный список напрямую. На браузерных клиентах, включая LG webOS, Kinopoisk может блокировать прямую загрузку из-за ограничений CORS. Без сервера или разрешения со стороны Kinopoisk это ограничение нельзя обойти внутри клиентского плагина. Пароль, аккаунт и токен Kinopoisk не нужны.
+The Kinopolka UI is bilingual: **Russian** and **English**. The **Plugin language** setting (**Same as Lampa**, **Russian**, **English**) switches the screen, the side-menu item, top-bar actions, settings and the card context action instantly; genres are localized to English as well. The screenshots in this README are English; Russian screenshots are in [README.ru.md](README.ru.md).
 
-Пока Lampa закрыта, автообновление не выполняется; при следующем запуске плагин проверит кэш и обновит устаревшие списки. Kinopoisk может менять свой неофициальный API, поэтому после таких изменений может потребоваться обновление плагина.
+## LG webOS and browsers (CORS)
 
-## Файлы
+Kinopoisk's GraphQL endpoint sends CORS headers only for `https://www.kinopoisk.ru`, so browser-based Lampa clients — including **LG webOS** TVs such as the latest LG OLED models (for example, LG G5 with the latest webOS) — cannot read public lists directly: the browser blocks the response. A client-side plugin cannot bypass this restriction, so a small proxy that forwards the request and adds CORS headers is required.
 
-- [`plugin.js`](plugin.js) — устанавливаемый плагин.
-- [`assets/cover.svg`](assets/cover.svg) — баннер репозитория.
-- [`docs/screenshots/`](docs/screenshots/) — скриншоты экрана и настроек Lampa.
+### Deploy a Cloudflare Worker
+
+The free Cloudflare Workers plan is enough, and the Worker in this repository has no dependencies.
+
+1. Create a free account at [dash.cloudflare.com](https://dash.cloudflare.com/), open **Workers & Pages → Create → Create Worker**, give it a name such as `kinopolka-proxy`, and deploy.
+2. Open **Edit code**, replace the code with the contents of [`proxy/cloudflare-worker.js`](proxy/cloudflare-worker.js), and deploy again.
+3. Copy the Worker URL: `https://kinopolka-proxy.<your-subdomain>.workers.dev`.
+4. In Lampa open **Settings → Kinopolka → CORS proxy for webOS & browser**, paste the URL, save, then press **Refresh** in the Kinopolka top bar — the lists load through the Worker.
+
+The Worker adds the Kinopoisk service headers, returns `Access-Control-Allow-Origin: *`, answers `OPTIONS` preflight requests, and forwards requests only to `graphql.kinopoisk.ru` (the default endpoint or a compatible target passed in `?url=`).
+
+### Notes
+
+- Any proxy that forwards a JSON `POST` and adds CORS headers works. Enter either an endpoint URL (like the Worker above) or a generic proxy template containing `{url}` — the encoded Kinopoisk URL is substituted there.
+- On Android TV and in the Lampa APK, lists load directly without a proxy.
+- Cached lists work offline on any platform.
+- No Kinopoisk login, password or token is needed.
+- Auto-refresh runs only while Lampa is open. Kinopoisk's unofficial API may change at any time, so plugin updates may be required.
+
+## Version history
+
+| Version | Date | Summary |
+| --- | --- | --- |
+| **0.2** | 2026-12-18 | Redesigned screen, separate Movies and TV Series sections in a five-poster grid, full-list batching, Russian/English UI with language setting, CORS proxy setting and Cloudflare Worker for webOS and browsers, bug fixes. |
+| **0.1** | 2026-12-17 | Initial public release: public Kinopoisk lists in native Lampa horizontal rows, filter, auto-refresh, local cache, card/search opening, favorites action, CUB install. |
+
+Full details: [CHANGELOG.md](CHANGELOG.md).
+
+## Files
+
+- [`plugin.js`](plugin.js) — the plugin (installable via CUB or directly in Lampa).
+- [`proxy/cloudflare-worker.js`](proxy/cloudflare-worker.js) — ready-to-deploy Cloudflare Worker for the CORS proxy.
+- [`assets/cover.svg`](assets/cover.svg) — Russian cover image.
+- [`assets/cover-en.svg`](assets/cover-en.svg) — English cover image.
+- [`docs/screenshots/`](docs/screenshots/) — English and Russian screenshots.
+- [`CHANGELOG.md`](CHANGELOG.md) · [`CHANGELOG.ru.md`](CHANGELOG.ru.md) — version history (English / Russian).
+- [`README.md`](README.md) · [`README.ru.md`](README.ru.md) — documentation (English / Russian).
+
+---
+
+<p align="center">
+  Created by <a href="https://github.com/iHanatos">Hanatos</a> · <a href="https://github.com/iHanatos/kinopolka-lampa">github.com/iHanatos/kinopolka-lampa</a><br>
+  <sub>Kinopoisk is a trademark of its respective owner. Kinopolka is not affiliated with Kinopoisk or Lampa.</sub>
+</p>
