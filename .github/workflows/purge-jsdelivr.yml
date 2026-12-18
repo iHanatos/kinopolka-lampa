@@ -15,26 +15,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Purge jsDelivr branch cache
+      - name: Purge jsDelivr caches
         run: |
           sleep 3
-          for file in plugin.js README.md README.ru.md; do
-            echo "Purging $file"
-            curl -sS --max-time 30 "https://purge.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/$file" || true
-            echo
-            sleep 2
+          for alias in "@main" "@latest" ""; do
+            for file in plugin.js README.md README.ru.md; do
+              path="/gh/iHanatos/kinopolka-lampa${alias}/${file}"
+              echo "Purging $path"
+              curl -sS --max-time 30 "https://purge.jsdelivr.net${path}" || true
+              echo
+              sleep 2
+            done
           done
 
       - name: Verify plugin.js on the CDN
         run: |
           version=$(grep -o "PLUGIN_VERSION = '[^']*'" plugin.js | head -n1 | cut -d"'" -f2)
           echo "Repository version: $version"
-          for i in $(seq 1 10); do
-            body=$(curl -sS --max-time 25 "https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/plugin.js")
-            if printf '%s' "$body" | grep -q "PLUGIN_VERSION = '$version'"; then
-              echo "Attempt $i: CDN serves version $version"
-              exit 0
-            fi
+          for i in $(seq 1 12); do
+            for alias in "@latest" "@main"; do
+              body=$(curl -sS --max-time 25 "https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa${alias}/plugin.js")
+              if printf '%s' "$body" | grep -q "PLUGIN_VERSION = '$version'"; then
+                echo "Attempt $i: CDN serves version $version via $alias"
+                exit 0
+              fi
+            done
             echo "Attempt $i: CDN is still serving an older version"
             sleep 6
           done
