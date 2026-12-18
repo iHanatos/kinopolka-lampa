@@ -3,6 +3,29 @@
 All notable changes to **Kinopolka for Lampa** are documented in this file.
 Russian version: [CHANGELOG.ru.md](CHANGELOG.ru.md) · Repository: [iHanatos/kinopolka-lampa](https://github.com/iHanatos/kinopolka-lampa)
 
+## [0.3] — 2026-12-18
+
+### Added
+
+- **Cinema-themed background** behind the screen: projector beams, a film reel, a film strip with play frames and a faint `KINOPOLKA` wordmark — a self-contained inline SVG with a soft glow animation and no external assets.
+- **New plugin icon** — a film reel with a play hub and a sparkle — used in the side menu, settings and the hero tile.
+- **Author at the top of the plugin:** the hero eyebrow now reads `KINOPOISK × LAMPA · BY HANATOS` (RU: `АВТОР HANATOS`).
+- **Hold OK on a poster** now opens the native Lampa **Action** menu straight away — Bookmarks, Liked, Watch later, Watch history, the **Status** section (Watching, Watched, Planned, Continuing, Dropped) and the checkmark on the current status; identical look and behaviour to native Lampa cards.
+- **Larger card badges:** KP rating with a small `KP` label and a bold score, plus a type badge on every poster — **Movie** for films and **Series** for TV series — in the same style.
+- **Genres on the poster:** up to two iOS-style rounded genre chips at the bottom of the poster; the year stays below the poster.
+
+### Changed
+
+- **Compact hero header:** about 116 px tall at 1080p and 76 px at 960×540 (previously ~150 px / ~230 px on Android TV) — smaller logo, title, stats and paddings, so posters and their titles fit above the fold.
+- **Responsive layout for different screens:** the full layout is kept for LG webOS and 1080p/4K screens, while a compact layout kicks in for narrow CSS viewports (Android TV Lampa, ~960×540): the subtitle is hidden and typography, badges and spacing scale down.
+- **Focus scrolling** now moves the grid only when the focused card is out of view: section headings stay visible and the initial view starts at the section heading instead of a centered first row; returning to the first row brings its heading back.
+
+### Fixed
+
+- Section headings and card titles hidden behind the header on Android TV and small viewports.
+- Settings sidebar icon stayed white on the highlighted row in the Lampa glass theme — the icon is now black when highlighted and white otherwise, like native icons.
+- TV series now show their release year under the poster: Kinopoisk returns `releaseYears` as a list of ranges, which the plugin previously read as a single object.
+
 ## [0.2] — 2026-12-18
 
 This is the first release tracked in this changelog; version 0.1 was the initial public release.

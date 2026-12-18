@@ -5,7 +5,7 @@
   if (window.kinopolka_plugin_loaded) return;
   window.kinopolka_plugin_loaded = true;
 
-  const PLUGIN_VERSION = '0.2';
+  const PLUGIN_VERSION = '0.3';
   const PLUGIN_ID = 'kinopolka';
   const PLUGIN_AUTHOR = 'Hanatos';
   const API_URL = 'https://graphql.kinopoisk.ru/graphql/';
@@ -24,7 +24,10 @@
   const BATCH_SIZE = 25;
   const LOAD_AHEAD = 10;
 
-  const ICON = '<svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="31" height="27" rx="5"/><path d="M11 6v27M28 6v27M4 13h7M4 19.5h7M4 26h7M28 13h7M28 19.5h7M28 26h7"/><path d="m16.5 14.5 8 5-8 5z" fill="currentColor" stroke="none"/></svg>';
+  // Film reel with a play hub and a sparkle — used in the side menu and the hero tile.
+  const ICON = '<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><circle cx="20.5" cy="27.5" r="15.5" stroke="currentColor" stroke-width="3"/><circle cx="20.5" cy="27.5" r="5.4" stroke="currentColor" stroke-width="2.6"/><path d="M18.6 24.9l5.4 2.6-5.4 2.6z" fill="currentColor"/><circle cx="20.5" cy="17.1" r="2.5" fill="currentColor"/><circle cx="30.4" cy="24.3" r="2.5" fill="currentColor"/><circle cx="26.6" cy="35.9" r="2.5" fill="currentColor"/><circle cx="14.4" cy="35.9" r="2.5" fill="currentColor"/><circle cx="10.6" cy="24.3" r="2.5" fill="currentColor"/><path d="M38.5 5.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="currentColor"/></svg>';
+  // The settings sidebar inverts icons of the focused row (glass style), so the icon stays white on its own.
+  const SETTINGS_ICON = ICON.replace('<svg ', '<svg style="color:#ffffff" ');
   const REFRESH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4.9 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5"/><path d="M19.1 15a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>';
   const FOLDERS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 9h18"/></svg>';
   const FILTER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6.2 7.1v5.5l-3.6 1.9v-7.4z"/></svg>';
@@ -93,7 +96,7 @@
     ru: {
       menu_title: 'КиноПолка',
       screen_title: 'КиноПолка',
-      eyebrow: 'KINOPOISK × LAMPA',
+      eyebrow: 'KINOPOISK × LAMPA · АВТОР HANATOS',
       subtitle: 'Фильмы и сериалы из публичных списков Kinopoisk — по дате добавления',
       untitled: 'Без названия',
       section_movies: 'Фильмы',
@@ -116,6 +119,7 @@
       status_no_items: 'Списки ещё не загружены — нажмите «Обновить» в верхней панели.',
       status_no_type: 'В выбранных списках нет записей этого типа.',
       badge_series: 'Сериал',
+      badge_movie: 'Фильм',
       rating_prefix: 'КП',
       profile_not_set: 'не задан',
       head_folders: 'Выбрать списки Kinopoisk',
@@ -157,7 +161,9 @@
       error_too_many: 'Список больше 5000 записей; остановил загрузку, чтобы не перегружать Lampa.',
       error_incomplete: 'Kinopoisk вернул неполный список. Попробуйте ещё раз.',
       favorites_title: 'Избранное',
+      action_title: 'Действие',
       favorite_plugin_name: 'Добавить в избранное Lampa',
+      fav_status: 'Статус',
       fav_book: 'Закладки',
       fav_like: 'Нравится',
       fav_wath: 'Позже',
@@ -200,7 +206,7 @@
     en: {
       menu_title: 'Kinopolka',
       screen_title: 'Kinopolka',
-      eyebrow: 'KINOPOISK × LAMPA',
+      eyebrow: 'KINOPOISK × LAMPA · BY HANATOS',
       subtitle: 'Movies and TV series from public Kinopoisk lists — ordered by date added',
       untitled: 'Untitled',
       section_movies: 'Movies',
@@ -223,6 +229,7 @@
       status_no_items: 'Lists are not loaded yet — press Refresh in the top bar.',
       status_no_type: 'No items of this type in the selected lists.',
       badge_series: 'Series',
+      badge_movie: 'Movie',
       rating_prefix: 'KP',
       profile_not_set: 'not set',
       head_folders: 'Choose Kinopoisk lists',
@@ -264,7 +271,9 @@
       error_too_many: 'The list is larger than 5000 items; loading stopped to avoid overloading Lampa.',
       error_incomplete: 'Kinopoisk returned an incomplete list. Please try again.',
       favorites_title: 'Favorites',
+      action_title: 'Action',
       favorite_plugin_name: 'Add to Lampa favorites',
+      fav_status: 'Status',
       fav_book: 'Bookmarks',
       fav_like: 'Liked',
       fav_wath: 'Watch later',
@@ -516,7 +525,12 @@
     const movie = item && item.movie;
     if (!movie || !movie.id) return null;
     const series = /Series|Show/i.test(movie.__typename || '');
-    const year = movie.productionYear || (movie.releaseYears && movie.releaseYears.start) || '';
+    // Series return releaseYears as a list of ranges: [{ start, end }]; films and videos use productionYear.
+    const releaseYears = movie.releaseYears;
+    const seriesYear = Array.isArray(releaseYears)
+      ? (releaseYears[0] && releaseYears[0].start) || ''
+      : (releaseYears && releaseYears.start) || '';
+    const year = movie.productionYear || seriesYear || '';
     const ratingValue = movie.rating && movie.rating.kinopoisk && movie.rating.kinopoisk.value;
     const rating = Number(ratingValue);
     const genres = Array.isArray(movie.genres)
@@ -857,9 +871,6 @@
   }
 
   function showFavoritePicker(item, currentCard) {
-    const categories = ['book', 'like', 'wath', 'history', 'look', 'viewed', 'scheduled', 'continued', 'thrown'];
-    const checkboxes = ['book', 'like', 'wath', 'history'];
-    const marks = ['look', 'viewed', 'scheduled', 'continued', 'thrown'];
     const controller = getCurrentControllerName();
     let restored = false;
     const restore = () => {
@@ -867,6 +878,7 @@
       restored = true;
       try { Lampa.Controller.toggle(controller); } catch {}
     };
+
     const open = (card) => {
       if (!card || !Lampa.Favorite || typeof Lampa.Favorite.toggle !== 'function') {
         Lampa.Noty.show(t('fav_unsupported'));
@@ -875,30 +887,55 @@
       const savedCard = Object.assign({}, card, { source: card.source || 'tmdb' });
       let status = {};
       try { status = typeof Lampa.Favorite.check === 'function' ? (Lampa.Favorite.check(savedCard) || {}) : {}; } catch {}
-      const entries = categories.map((where) => {
-        const title = t('fav_' + where);
-        const entry = { title, where };
-        if (checkboxes.includes(where)) {
-          entry.checkbox = true;
-          entry.checked = Boolean(status[where]);
-          entry.onCheck = () => {
-            const added = Boolean(Lampa.Favorite.toggle(where, savedCard));
-            entry.checked = added;
-            Lampa.Noty.show(added ? t('fav_added', { title }) : t('fav_removed', { title }));
-          };
-        }
-        return entry;
+
+      // Same list as the native Lampa card action menu: checkboxes, "Status" separator and status marks.
+      const items = [];
+      [
+        ['book', ['title_book'], t('fav_book')],
+        ['like', ['title_like'], t('fav_like')],
+        ['wath', ['title_wath'], t('fav_wath')],
+        ['history', ['title_history', 'menu_history'], t('fav_history')]
+      ].forEach(([where, keys, fallback]) => {
+        items.push({
+          title: lampaFirst(keys, fallback),
+          where,
+          checkbox: true,
+          checked: Boolean(status[where])
+        });
       });
+
+      items.push({
+        title: lampaFirst(['settings_cub_status'], t('fav_status')),
+        separator: true
+      });
+
+      [
+        ['look', ['title_look'], t('fav_look')],
+        ['viewed', ['title_viewed'], t('fav_viewed')],
+        ['scheduled', ['title_scheduled'], t('fav_scheduled')],
+        ['continued', ['title_continued'], t('fav_continued')],
+        ['thrown', ['title_thrown'], t('fav_thrown')]
+      ].forEach(([where, keys, fallback]) => {
+        items.push({
+          title: lampaFirst(keys, fallback),
+          where,
+          picked: Boolean(status[where]),
+          collect: true
+        });
+      });
+
       Lampa.Select.show({
-        title: t('favorites_title'),
-        items: entries,
-        nohide: true,
+        title: lampaFirst(['title_action'], t('action_title')),
+        items,
+        onCheck: (choice) => {
+          if (!choice || !choice.where) return;
+          try { Lampa.Favorite.toggle(choice.where, savedCard); } catch {}
+        },
         onSelect: (choice) => {
-          if (!choice || !marks.includes(choice.where)) return;
-          const added = Boolean(Lampa.Favorite.toggle(choice.where, savedCard));
-          if (Lampa.Select && typeof Lampa.Select.close === 'function') Lampa.Select.close();
-          else restore();
-          Lampa.Noty.show(added ? t('fav_added', { title: choice.title }) : t('fav_removed', { title: choice.title }));
+          if (choice && choice.collect && choice.where) {
+            try { Lampa.Favorite.toggle(choice.where, savedCard); } catch {}
+          }
+          try { Lampa.Controller.toggle(controller); } catch {}
         },
         onBack: restore
       });
@@ -974,6 +1011,82 @@
     }
   }
 
+  function lampaFirst(keys, fallback) {
+    try {
+      if (Lampa.Lang && typeof Lampa.Lang.translate === 'function') {
+        for (let i = 0; i < keys.length; i++) {
+          const value = Lampa.Lang.translate(keys[i]);
+          if (value && value !== keys[i]) return value;
+        }
+      }
+    } catch {}
+    return fallback;
+  }
+
+  // Cinema-themed SVG scene behind the screen: projector beams, film reel, film strip and a faint wordmark.
+  function buildBackdrop() {
+    let grid = '';
+    for (let x = 120; x < 1920; x += 120) grid += '<path d="M' + x + ' 0V1080"/>';
+    for (let y = 120; y < 1080; y += 120) grid += '<path d="M0 ' + y + 'H1920"/>';
+    let holes = '';
+    [-90, -30, 30, 90, 150, 210].forEach((deg) => {
+      const rad = deg * Math.PI / 180;
+      const cx = (1745 + Math.cos(rad) * 112).toFixed(1);
+      const cy = (190 + Math.sin(rad) * 112).toFixed(1);
+      holes += '<circle cx="' + cx + '" cy="' + cy + '" r="34" fill="#090a1b" fill-opacity=".55" stroke="#c9b8ff" stroke-opacity=".22" stroke-width="2"/>';
+    });
+    let dust = '';
+    [[240, 180, 7, .34], [420, 120, 4, .3], [640, 210, 5, .28], [860, 140, 3, .3], [1080, 230, 6, .22], [1320, 150, 4, .32], [520, 430, 5, .22], [260, 520, 3, .3], [1500, 640, 6, .28], [1680, 780, 4, .3], [1250, 860, 5, .22], [760, 760, 4, .2], [100, 820, 5, .26], [1860, 430, 6, .24], [380, 940, 3, .3], [980, 420, 3, .24]].forEach(([x, y, r, o]) => {
+      dust += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#ffd9a0" opacity="' + o + '"/>';
+    });
+    let sparkles = '';
+    [[300, 90, 10], [1120, 90, 8], [1640, 560, 12], [150, 640, 8], [880, 980, 9]].forEach(([x, y, s]) => {
+      const q = (s * 0.28).toFixed(1);
+      sparkles += '<path d="M' + x + ' ' + (y - s) + 'L' + (x + q) + ' ' + (y - q) + 'L' + (x + s) + ' ' + y + 'L' + (x + q) + ' ' + (y + q) + 'L' + x + ' ' + (y + s) + 'L' + (x - q) + ' ' + (y + q) + 'L' + (x - s) + ' ' + y + 'L' + (x - q) + ' ' + (y - q) + 'Z" fill="#ffe1ad" opacity=".5"/>';
+    });
+    return '<svg class="kinopolka-backdrop" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+        '<linearGradient id="kpbBase" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse"><stop stop-color="#070817"/><stop offset=".48" stop-color="#0f0f2c"/><stop offset="1" stop-color="#1c1342"/></linearGradient>' +
+        '<radialGradient id="kpbViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1560 30) rotate(128) scale(980 720)"><stop stop-color="#7a57ff" stop-opacity=".55"/><stop offset=".55" stop-color="#7a57ff" stop-opacity=".16"/><stop offset="1" stop-color="#7a57ff" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="kpbAmber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 1020) rotate(-52) scale(820 520)"><stop stop-color="#ff9d5c" stop-opacity=".42"/><stop offset=".6" stop-color="#ff9d5c" stop-opacity=".1"/><stop offset="1" stop-color="#ff9d5c" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="kpbCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(760 260) rotate(20) scale(640 400)"><stop stop-color="#46b7ff" stop-opacity=".2"/><stop offset="1" stop-color="#46b7ff" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="kpbBeam" x1="1880" y1="-20" x2="960" y2="1080" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd9a0" stop-opacity=".4"/><stop offset=".5" stop-color="#ffb36b" stop-opacity=".11"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="kpbBeam2" x1="1900" y1="0" x2="1470" y2="1080" gradientUnits="userSpaceOnUse"><stop stop-color="#b79cff" stop-opacity=".34"/><stop offset=".6" stop-color="#8a6bff" stop-opacity=".08"/><stop offset="1" stop-color="#8a6bff" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="kpbStrip" x1="0" y1="0" x2="2300" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#201842"/><stop offset=".5" stop-color="#3a2970"/><stop offset="1" stop-color="#1f173f"/></linearGradient>' +
+        '<linearGradient id="kpbFrame" x1="0" y1="0" x2="146" y2="74" gradientUnits="userSpaceOnUse"><stop stop-color="#ffc37a" stop-opacity=".6"/><stop offset=".55" stop-color="#f47e8c" stop-opacity=".38"/><stop offset="1" stop-color="#8a6bff" stop-opacity=".5"/></linearGradient>' +
+        '<pattern id="kpbHoles" width="58" height="118" patternUnits="userSpaceOnUse"><rect x="17" y="12" width="24" height="17" rx="5" fill="#070817" fill-opacity=".85"/><rect x="17" y="89" width="24" height="17" rx="5" fill="#070817" fill-opacity=".85"/></pattern>' +
+        '<pattern id="kpbFrames" width="236" height="118" patternUnits="userSpaceOnUse"><rect x="52" y="22" width="146" height="74" rx="9" fill="url(#kpbFrame)" stroke="#ffffff" stroke-opacity=".16"/><path d="M118 44l26 15-26 15z" fill="#ffffff" fill-opacity=".55"/></pattern>' +
+      '</defs>' +
+      '<rect width="1920" height="1080" fill="url(#kpbBase)"/>' +
+      '<rect width="1920" height="1080" fill="url(#kpbViolet)"/>' +
+      '<rect width="1920" height="1080" fill="url(#kpbCyan)"/>' +
+      '<rect width="1920" height="1080" fill="url(#kpbAmber)"/>' +
+      '<g stroke="#bcb8ff" stroke-opacity=".055" stroke-width="1" fill="none">' + grid + '</g>' +
+      '<g class="kinopolka-backdrop__beam">' +
+        '<path d="M1920 -40 L1920 20 L930 1080 L1240 1080 Z" fill="url(#kpbBeam)"/>' +
+        '<path d="M1920 -10 L1920 40 L1460 1080 L1650 1080 Z" fill="url(#kpbBeam2)"/>' +
+      '</g>' +
+      '<g transform="translate(1745 190) rotate(-18)" opacity=".85">' +
+        '<circle r="228" fill="none" stroke="#8f76ff" stroke-opacity=".2" stroke-width="30"/>' +
+        '<circle r="166" fill="none" stroke="#ffd18a" stroke-opacity=".14" stroke-width="3"/>' +
+        holes +
+        '<circle r="44" fill="#090a1b" fill-opacity=".55" stroke="#ffd18a" stroke-opacity=".3" stroke-width="3"/>' +
+        '<path d="M-44 0H-166M22 -38L83 -143M22 38L83 143" stroke="#c9b8ff" stroke-opacity=".14" stroke-width="10" stroke-linecap="round"/>' +
+      '</g>' +
+      '<text x="64" y="1040" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="800" font-size="150" letter-spacing="16" fill="none" stroke="#ffffff" stroke-opacity=".055" stroke-width="2">KINOPOLKA</text>' +
+      '<g transform="translate(-140 912) rotate(-5 1200 60)">' +
+        '<rect x="0" y="0" width="2300" height="118" rx="16" fill="url(#kpbStrip)" stroke="#ffffff" stroke-opacity=".08"/>' +
+        '<rect x="0" y="0" width="2300" height="118" rx="16" fill="url(#kpbHoles)"/>' +
+        '<rect x="0" y="0" width="2300" height="118" rx="16" fill="url(#kpbFrames)"/>' +
+      '</g>' +
+      '<g transform="translate(1985 -140) rotate(68)">' +
+        '<rect x="0" y="0" width="1300" height="118" rx="16" fill="url(#kpbStrip)" opacity=".55"/>' +
+        '<rect x="0" y="0" width="1300" height="118" rx="16" fill="url(#kpbHoles)" opacity=".85"/>' +
+      '</g>' +
+      '<g class="kinopolka-backdrop__dust">' + dust + sparkles + '</g>' +
+    '</svg>';
+  }
+
   function formatUpdated(timestamp) {
     const lang = getLanguage();
     const locale = lang === 'en' ? 'en-US' : 'ru-RU';
@@ -998,90 +1111,100 @@
     style.id = 'kinopolka-styles';
     style.textContent = `
       .menu__item.kinopolka-menu__item .kinopolka-menu__icon{display:flex;align-items:center;justify-content:center}
-      .menu__item.kinopolka-menu__item .kinopolka-menu__icon svg{display:block;width:1.55em!important;height:1.55em!important;max-width:none;color:#fff!important;stroke:#fff!important;transition:color .15s,stroke .15s}
-      .menu__item.kinopolka-menu__item .kinopolka-menu__icon svg path:last-child{fill:currentColor!important;stroke:none!important}
-      .menu__item.kinopolka-menu__item.focus .kinopolka-menu__icon svg,.menu__item.kinopolka-menu__item:hover .kinopolka-menu__icon svg,.menu__item.kinopolka-menu__item:focus .kinopolka-menu__icon svg{color:#17151e!important;stroke:#17151e!important}
-      .menu__item.kinopolka-menu__item.focus .kinopolka-menu__icon svg path:last-child,.menu__item.kinopolka-menu__item:hover .kinopolka-menu__icon svg path:last-child,.menu__item.kinopolka-menu__item:focus .kinopolka-menu__icon svg path:last-child{fill:#17151e!important}
+      .menu__item.kinopolka-menu__item .kinopolka-menu__icon svg{display:block;width:1.55em!important;height:1.55em!important;max-width:none}
       .head__action.kinopolka-head-action svg{width:1.45em;height:1.45em}
       .kinopolka-activity-body{height:100%!important;overflow:hidden!important}
 
-      .kinopolka-screen{--kp-ink:#f5f3ff;--kp-muted:rgba(228,225,246,.62);--kp-dim:rgba(228,225,246,.42);--kp-amber:#ffd18a;--kp-coral:#f48c68;--kp-violet:#a78bff;--kp-mint:#9be6c0;--kp-rose:#ff9b91;position:relative;box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;padding:1.15rem 0 0;color:var(--kp-ink);overflow:hidden;font-family:"Inter","Segoe UI","Roboto","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;isolation:isolate}
+      .kinopolka-screen{--kp-ink:#f5f3ff;--kp-muted:rgba(230,227,248,.68);--kp-dim:rgba(226,223,246,.5);--kp-amber:#ffd18a;--kp-coral:#f48c68;--kp-violet:#a78bff;--kp-mint:#9be6c0;--kp-rose:#ff9b91;position:relative;box-sizing:border-box;height:100%;min-height:0;display:flex;flex-direction:column;padding:.85rem 0 0;color:var(--kp-ink);overflow:hidden;font-family:"Inter","Segoe UI","Roboto","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;isolation:isolate;background:#0a0b1c}
       .kinopolka-screen *,.kinopolka-screen *:before,.kinopolka-screen *:after{box-sizing:border-box}
-      .kinopolka-screen:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;background:radial-gradient(80rem 36rem at 82% -12%,rgba(112,82,232,.18) 0%,rgba(112,82,232,0) 62%),linear-gradient(180deg,rgba(10,11,20,.82) 0%,rgba(10,11,20,.68) 42%,rgba(10,11,20,.84) 100%)}
+      .kinopolka-backdrop{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:-3;pointer-events:none;display:block}
+      .kinopolka-screen:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-2;pointer-events:none;background:radial-gradient(120% 95% at 50% 0%,rgba(6,7,16,0) 0%,rgba(6,7,16,.2) 55%,rgba(6,7,16,.6) 100%),linear-gradient(180deg,rgba(6,7,16,.34) 0%,rgba(6,7,16,.18) 38%,rgba(6,7,16,.56) 100%)}
+      .kinopolka-screen:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;background:radial-gradient(62rem 20rem at 50% 0%,rgba(9,10,24,.5) 0%,rgba(9,10,24,0) 100%)}
+      .kinopolka-backdrop__beam{animation:kinopolka-glow 7s ease-in-out infinite alternate}
+      .kinopolka-backdrop__dust{animation:kinopolka-dust 9s ease-in-out infinite alternate}
+      @keyframes kinopolka-glow{from{opacity:.72}to{opacity:1}}
+      @keyframes kinopolka-dust{from{opacity:.62}to{opacity:1}}
 
-      .kinopolka-hero{position:relative;flex:0 0 auto;margin:0 3.2vw;border-radius:1.4rem;overflow:hidden;background:linear-gradient(116deg,#191a30 0%,#141527 46%,#201940 100%);border:1px solid rgba(255,255,255,.085);box-shadow:0 1.4rem 3rem rgba(3,4,12,.45),inset 0 1px 0 rgba(255,255,255,.075);animation:kinopolka-rise .45s cubic-bezier(.2,.7,.2,1) both}
-      .kinopolka-hero__aurora{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:radial-gradient(24rem 15rem at 92% -18%,rgba(139,108,255,.5) 0%,rgba(139,108,255,0) 70%),radial-gradient(20rem 12rem at 68% 128%,rgba(255,152,104,.32) 0%,rgba(255,152,104,0) 70%)}
-      .kinopolka-hero__grid{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.55;background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);background-size:3.2rem 3.2rem;background-position:right top}
-      .kinopolka-hero__inner{position:relative;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.65rem .95rem}
+      .kinopolka-hero{position:relative;flex:0 0 auto;margin:0 3.2vw;border-radius:1.2rem;overflow:hidden;background:linear-gradient(116deg,rgba(26,27,50,.93) 0%,rgba(18,19,39,.92) 46%,rgba(33,25,66,.94) 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 1.1rem 2.6rem rgba(3,4,12,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:kinopolka-rise .45s cubic-bezier(.2,.7,.2,1) both}
+      .kinopolka-hero__aurora{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:radial-gradient(24rem 12rem at 92% -24%,rgba(139,108,255,.5) 0%,rgba(139,108,255,0) 70%),radial-gradient(18rem 10rem at 72% 132%,rgba(255,152,104,.3) 0%,rgba(255,152,104,0) 70%)}
+      .kinopolka-hero__grid{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:2.8rem 2.8rem;background-position:right top}
+      .kinopolka-hero__inner{position:relative;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.45rem .62rem}
       .kinopolka-hero__brand{display:flex;align-items:center;flex:1 1 auto;min-width:0}
-      .kinopolka-hero__logo{flex:0 0 auto;width:4.15rem;height:4.15rem;border-radius:1.2rem;display:flex;align-items:center;justify-content:center;color:#1a1330;background:linear-gradient(140deg,#ffe3b0 0%,#ffc16b 34%,#f48c68 68%,#a78bff 128%);box-shadow:0 .7rem 1.7rem rgba(244,140,104,.28),inset 0 1px 0 rgba(255,255,255,.6)}
-      .kinopolka-hero__logo svg{display:block;width:2.4rem;height:2.4rem}
-      .kinopolka-hero__copy{padding-left:1.15rem;min-width:0}
-      .kinopolka-hero__eyebrow{display:block;font-size:.67rem;line-height:1;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--kp-amber);opacity:.94;white-space:nowrap}
-      .kinopolka-hero__title{margin:.42rem 0 0;font-size:2.2rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;white-space:nowrap}
-      .kinopolka-hero__subtitle{margin:.45rem 0 0;font-size:.86rem;line-height:1.35;color:var(--kp-muted);max-width:35rem;font-weight:450}
+      .kinopolka-hero__logo{flex:0 0 auto;width:3.55rem;height:3.55rem;border-radius:1.05rem;display:flex;align-items:center;justify-content:center;color:#1a1330;background:linear-gradient(140deg,#ffe3b0 0%,#ffc16b 34%,#f48c68 68%,#a78bff 128%);box-shadow:0 .55rem 1.4rem rgba(244,140,104,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+      .kinopolka-hero__logo svg{display:block;width:2.15rem;height:2.15rem}
+      .kinopolka-hero__copy{padding-left:.95rem;min-width:0}
+      .kinopolka-hero__eyebrow{display:block;font-size:.62rem;line-height:1;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--kp-amber);opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .kinopolka-hero__title{margin:.34rem 0 0;font-size:1.85rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;white-space:nowrap}
+      .kinopolka-hero__subtitle{margin:.34rem 0 0;font-size:.78rem;line-height:1.3;color:var(--kp-muted);max-width:33rem;font-weight:450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-      .kinopolka-hero__stats{display:flex;align-items:stretch;flex:0 0 auto;margin-left:1.5rem}
-      .kinopolka-stat{display:flex;flex-direction:column;justify-content:center;min-height:4.15rem;padding:.55rem 1.1rem;margin-left:.6rem;border-radius:1.05rem;background:rgba(255,255,255,.052);border:1px solid rgba(255,255,255,.085);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-      .kinopolka-stat--count{flex-direction:row;align-items:center;padding:.5rem 1.25rem .5rem 1.15rem}
-      .kinopolka-stat__value{font-size:2.05rem;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--kp-amber);font-variant-numeric:tabular-nums;margin-right:.75rem;background:linear-gradient(120deg,#ffe2ab 0%,#ffb27c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+      .kinopolka-hero__stats{display:flex;align-items:stretch;flex:0 0 auto;margin-left:1.25rem}
+      .kinopolka-stat{display:flex;flex-direction:column;justify-content:center;min-height:3.3rem;padding:.4rem .9rem;margin-left:.5rem;border-radius:.9rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+      .kinopolka-stat--count{flex-direction:row;align-items:center;padding:.35rem .95rem .35rem .9rem}
+      .kinopolka-stat__value{font-size:1.65rem;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--kp-amber);font-variant-numeric:tabular-nums;margin-right:.6rem;background:linear-gradient(120deg,#ffe2ab 0%,#ffb27c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
       .kinopolka-stat__stack{display:flex;flex-direction:column;justify-content:center;min-width:0}
-      .kinopolka-stat__label{font-size:.8rem;line-height:1.15;font-weight:700;color:#fff;white-space:nowrap}
-      .kinopolka-stat__sub{margin-top:.24rem;font-size:.66rem;line-height:1.15;color:var(--kp-dim);white-space:nowrap}
-      .kinopolka-stat__kicker{font-size:.6rem;line-height:1;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--kp-dim);margin-bottom:.42rem;white-space:nowrap}
-      .kinopolka-stat__text{font-size:.84rem;line-height:1.15;font-weight:700;color:#fff;white-space:nowrap;max-width:11.5rem;overflow:hidden;text-overflow:ellipsis}
+      .kinopolka-stat__label{font-size:.74rem;line-height:1.15;font-weight:700;color:#fff;white-space:nowrap}
+      .kinopolka-stat__sub{margin-top:.2rem;font-size:.62rem;line-height:1.15;color:var(--kp-dim);white-space:nowrap}
+      .kinopolka-stat__kicker{font-size:.56rem;line-height:1;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--kp-dim);margin-bottom:.34rem;white-space:nowrap}
+      .kinopolka-stat__text{font-size:.78rem;line-height:1.15;font-weight:700;color:#fff;white-space:nowrap;max-width:10.5rem;overflow:hidden;text-overflow:ellipsis}
       .kinopolka-stat--filter .kinopolka-stat__text{color:var(--kp-amber)}
       .kinopolka-stat--profile .kinopolka-stat__text{color:#e9e4ff}
 
-      .kinopolka-hero__foot{position:relative;display:flex;align-items:center;min-height:1.9rem;padding:.34rem 1.65rem .6rem;font-size:.75rem;line-height:1.2;color:var(--kp-muted)}
-      .kinopolka-hero__dot{flex:0 0 auto;width:.44rem;height:.44rem;border-radius:50%;margin-right:.55rem;background:var(--kp-mint);box-shadow:0 0 .55rem rgba(155,230,192,.7)}
+      .kinopolka-hero__foot{position:relative;display:flex;align-items:center;min-height:1.5rem;padding:.18rem 1.45rem .48rem;font-size:.7rem;line-height:1.2;color:var(--kp-muted)}
+      .kinopolka-hero__dot{flex:0 0 auto;width:.4rem;height:.4rem;border-radius:50%;margin-right:.5rem;background:var(--kp-mint);box-shadow:0 0 .55rem rgba(155,230,192,.7)}
       .kinopolka-hero__status{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
       .kinopolka-hero.is-refreshing .kinopolka-hero__dot{background:var(--kp-amber);box-shadow:0 0 .6rem rgba(255,209,138,.85);animation:kinopolka-pulse 1.1s ease-in-out infinite}
       .kinopolka-hero.is-idle .kinopolka-hero__dot{background:rgba(255,255,255,.3);box-shadow:none}
       .kinopolka-hero.is-error .kinopolka-hero__dot{background:var(--kp-rose);box-shadow:0 0 .6rem rgba(255,155,145,.75)}
       .kinopolka-hero.is-error .kinopolka-hero__status{color:#ffc0b8}
-      .kinopolka-hero__progress{position:absolute;left:0;right:0;bottom:0;height:.18rem;overflow:hidden;opacity:0;transition:opacity .25s ease;pointer-events:none}
+      .kinopolka-hero__progress{position:absolute;left:0;right:0;bottom:0;height:.17rem;overflow:hidden;opacity:0;transition:opacity .25s ease;pointer-events:none}
       .kinopolka-hero.is-refreshing .kinopolka-hero__progress{opacity:1}
       .kinopolka-hero__progress:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:38%;background:linear-gradient(90deg,rgba(255,209,138,0),#ffd18a 35%,#a78bff 100%);animation:kinopolka-progress 1.35s cubic-bezier(.45,.05,.35,1) infinite}
-      @keyframes kinopolka-rise{from{opacity:0;transform:translateY(.55rem)}to{opacity:1;transform:none}}
+      @keyframes kinopolka-rise{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
       @keyframes kinopolka-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
       @keyframes kinopolka-progress{0%{left:-40%}100%{left:104%}}
 
-      .kinopolka-notice{flex:0 0 auto;display:none;align-items:flex-start;margin:.8rem 3.2vw 0;padding:.65rem 1rem;border-radius:.95rem;background:rgba(255,155,145,.09);border:1px solid rgba(255,155,145,.24);color:#ffc8c0;font-size:.78rem;line-height:1.4}
+      .kinopolka-notice{flex:0 0 auto;display:none;align-items:flex-start;margin:.7rem 3.2vw 0;padding:.6rem .95rem;border-radius:.9rem;background:rgba(255,155,145,.1);border:1px solid rgba(255,155,145,.26);color:#ffc8c0;font-size:.78rem;line-height:1.4}
       .kinopolka-notice.is-visible{display:flex}
       .kinopolka-notice__icon{flex:0 0 auto;width:1.15rem;height:1.15rem;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:.6rem;margin-top:.04rem;background:rgba(255,155,145,.22);color:#ffb8ad;font-size:.7rem;font-weight:800;line-height:1}
       .kinopolka-notice__text{min-width:0}
 
-      .kinopolka__content{flex:1 1 auto;min-height:0;position:relative;margin-top:.95rem}
-      .kinopolka__content:before{content:"";position:absolute;left:0;right:0;top:0;height:1.15rem;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,11,20,.95) 0%,rgba(10,11,20,0) 100%)}
+      .kinopolka__content{flex:1 1 auto;min-height:0;position:relative;margin-top:.7rem}
+      .kinopolka__content:before{content:"";position:absolute;left:0;right:0;top:0;height:1rem;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(9,10,24,.9) 0%,rgba(9,10,24,0) 100%)}
       .kinopolka__content>.scroll{position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;overflow:hidden}
       .kinopolka__content>.scroll .scroll__content{width:100%}
-      .kinopolka__content .scroll__body{width:100%;box-sizing:border-box;padding:.35rem 3.2vw 3rem}
+      .kinopolka__content .scroll__body{width:100%;box-sizing:border-box;padding:.2rem 3.2vw 2.6rem}
       body.touch-device .kinopolka__content>.scroll{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
 
       .kinopolka-section{position:relative}
-      .kinopolka-section+.kinopolka-section{margin-top:2.15rem}
-      .kinopolka-section__head{display:flex;align-items:center;margin:0 0 1.05rem;padding:0 .1rem}
-      .kinopolka-section__mark{flex:0 0 auto;width:.3rem;height:1.5rem;border-radius:99px;background:linear-gradient(180deg,#ffd18a 0%,#f48c68 52%,#a78bff 100%);box-shadow:0 0 .8rem rgba(244,140,104,.35)}
-      .kinopolka-section__title{flex:0 0 auto;margin:0 0 0 .75rem;font-size:1.45rem;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff}
-      .kinopolka-section__count{flex:0 0 auto;margin-left:.7rem;padding:.26rem .62rem;border-radius:999px;font-size:.7rem;line-height:1.15;font-weight:700;letter-spacing:.02em;color:var(--kp-amber);background:rgba(255,209,138,.1);border:1px solid rgba(255,209,138,.2);font-variant-numeric:tabular-nums}
-      .kinopolka-section__line{flex:1 1 auto;height:1px;margin-left:1rem;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,0))}
+      .kinopolka-section+.kinopolka-section{margin-top:1.9rem}
+      .kinopolka-section__head{display:flex;align-items:center;margin:0 0 .85rem;padding:0 .1rem}
+      .kinopolka-section__mark{flex:0 0 auto;width:.28rem;height:1.35rem;border-radius:99px;background:linear-gradient(180deg,#ffd18a 0%,#f48c68 52%,#a78bff 100%);box-shadow:0 0 .8rem rgba(244,140,104,.35)}
+      .kinopolka-section__title{flex:0 0 auto;margin:0 0 0 .7rem;font-size:1.35rem;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff}
+      .kinopolka-section__count{flex:0 0 auto;margin-left:.65rem;padding:.24rem .58rem;border-radius:999px;font-size:.68rem;line-height:1.15;font-weight:700;letter-spacing:.02em;color:var(--kp-amber);background:rgba(255,209,138,.12);border:1px solid rgba(255,209,138,.24);font-variant-numeric:tabular-nums}
+      .kinopolka-section__line{flex:1 1 auto;height:1px;margin-left:1rem;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0))}
 
-      .kinopolka-section__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.85rem 1.15rem;align-items:start}
+      .kinopolka-section__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.55rem 1.1rem;align-items:start}
       .kinopolka-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:.95rem;outline:none;cursor:pointer;transform-origin:50% 50%;transition:transform .2s cubic-bezier(.2,.7,.2,1);will-change:transform}
-      .kinopolka-card__poster{position:relative;height:0;padding-top:150%;border-radius:.85rem;overflow:hidden;background:linear-gradient(155deg,#27263c 0%,#16161f 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 .5rem 1.25rem rgba(0,0,0,.32);transition:border-color .2s ease,box-shadow .2s ease}
+      .kinopolka-card__poster{position:relative;height:0;padding-top:150%;border-radius:.85rem;overflow:hidden;background:linear-gradient(155deg,#27263c 0%,#16161f 100%);border:1px solid rgba(255,255,255,.09);box-shadow:0 .55rem 1.35rem rgba(0,0,0,.4);transition:border-color .2s ease,box-shadow .2s ease}
       .kinopolka-card__placeholder{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.16)}
       .kinopolka-card__placeholder svg{width:2.4rem;height:2.4rem}
       .kinopolka-card__img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .32s ease}
       .kinopolka-card__img.is-loaded{opacity:1}
-      .kinopolka-card__shade{position:absolute;left:0;right:0;bottom:0;height:32%;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,16,0) 0%,rgba(8,8,16,.46) 100%)}
-      .kinopolka-card__rating{position:absolute;top:.55rem;left:.55rem;z-index:1;font-size:.68rem;line-height:1;font-weight:800;padding:.34rem .48rem;border-radius:.5rem;background:rgba(10,10,18,.8);border:1px solid rgba(255,255,255,.13);color:var(--kp-amber);letter-spacing:.01em}
-      .kinopolka-card__rating.is-high{color:var(--kp-mint);border-color:rgba(155,230,192,.28)}
-      .kinopolka-card__rating.is-low{color:var(--kp-rose);border-color:rgba(255,155,145,.28)}
-      .kinopolka-card__type{position:absolute;top:.55rem;right:.55rem;z-index:1;font-size:.55rem;line-height:1;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:.32rem .44rem;border-radius:.45rem;background:rgba(10,10,18,.74);border:1px solid rgba(255,255,255,.12);color:rgba(240,238,255,.86)}
-      .kinopolka-card__body{padding:.62rem .12rem 0;min-width:0}
-      .kinopolka-card__title{font-size:.92rem;font-weight:650;line-height:1.28;color:#f1effb;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.56em;word-break:break-word;transition:color .2s ease}
-      .kinopolka-card__meta{margin-top:.3rem;font-size:.71rem;line-height:1.25;color:var(--kp-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .kinopolka-card__shade{position:absolute;left:0;right:0;bottom:0;height:30%;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,16,0) 0%,rgba(8,8,16,.42) 100%)}
+      .kinopolka-card__rating,.kinopolka-card__type{position:absolute;top:.62rem;z-index:1;display:flex;align-items:center;height:1.8rem;padding:0 .64rem;border-radius:.6rem;background:rgba(9,9,18,.82);border:1px solid rgba(255,255,255,.15);box-shadow:0 .25rem .7rem rgba(0,0,0,.35);line-height:1;white-space:nowrap}
+      .kinopolka-card__rating{left:.62rem;color:var(--kp-amber)}
+      .kinopolka-card__rating.is-high{color:var(--kp-mint);border-color:rgba(155,230,192,.32)}
+      .kinopolka-card__rating.is-low{color:var(--kp-rose);border-color:rgba(255,155,145,.32)}
+      .kinopolka-card__rating-label{font-size:.66rem;font-weight:800;letter-spacing:.06em;opacity:.92;margin-right:.32rem;text-transform:uppercase}
+      .kinopolka-card__rating-value{font-size:.98rem;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+      .kinopolka-card__type{right:.62rem;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f3f0ff}
+      .kinopolka-card__type--tv{color:#e6dcff;border-color:rgba(167,139,255,.4)}
+      .kinopolka-card__type--movie{color:#ffe2b6;border-color:rgba(255,209,138,.36)}
+      .kinopolka-card__genres{position:absolute;left:.62rem;right:.62rem;bottom:.62rem;z-index:1;display:flex;align-items:center;overflow:hidden;pointer-events:none}
+      .kinopolka-card__genre{flex:0 0 auto;max-width:9.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:1.5rem;line-height:1.46rem;padding:0 .64rem;margin-right:.34rem;border-radius:999px;background:rgba(12,12,24,.74);border:1px solid rgba(255,255,255,.18);color:rgba(245,243,255,.95);font-size:.66rem;font-weight:650;letter-spacing:.01em}
+      .kinopolka-card__body{padding:.55rem .12rem 0;min-width:0}
+      .kinopolka-card__title{font-size:.9rem;font-weight:650;line-height:1.27;color:#f1effb;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.54em;word-break:break-word;transition:color .2s ease}
+      .kinopolka-card__meta{margin-top:.26rem;font-size:.7rem;line-height:1.25;color:var(--kp-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .kinopolka-card.focus{transform:scale(1.05);z-index:3}
       .kinopolka-card.focus .kinopolka-card__poster{border-color:rgba(255,209,138,.9);box-shadow:0 0 0 .12rem rgba(255,209,138,.55),0 0 0 .34rem rgba(167,139,255,.28),0 1.3rem 2.6rem rgba(0,0,0,.62)}
       .kinopolka-card.focus .kinopolka-card__title{color:#fff}
@@ -1093,44 +1216,69 @@
         .kinopolka-card:hover .kinopolka-card__img{filter:brightness(1.06)}
       }
 
-      .kinopolka-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3.2rem 2rem;max-width:36rem;margin:2rem auto 0;border-radius:1.6rem;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-      .kinopolka-empty__icon{width:4.2rem;height:4.2rem;border-radius:1.3rem;display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;background:linear-gradient(140deg,rgba(255,209,138,.16) 0%,rgba(167,139,255,.2) 100%);border:1px solid rgba(255,255,255,.1);color:var(--kp-amber)}
+      .kinopolka-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;max-width:36rem;margin:2rem auto 0;border-radius:1.5rem;background:rgba(16,17,36,.62);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+      .kinopolka-empty__icon{width:4rem;height:4rem;border-radius:1.25rem;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;background:linear-gradient(140deg,rgba(255,209,138,.16) 0%,rgba(167,139,255,.22) 100%);border:1px solid rgba(255,255,255,.1);color:var(--kp-amber)}
       .kinopolka-empty__icon svg{width:2rem;height:2rem}
-      .kinopolka-empty__title{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:#fff;margin-bottom:.5rem}
-      .kinopolka-empty__text{font-size:.9rem;line-height:1.55;color:var(--kp-muted);max-width:28rem}
+      .kinopolka-empty__title{font-size:1.28rem;font-weight:800;letter-spacing:-.02em;color:#fff;margin-bottom:.45rem}
+      .kinopolka-empty__text{font-size:.88rem;line-height:1.55;color:var(--kp-muted);max-width:28rem}
 
-      @media(max-width:1180px){
-        .kinopolka-hero__inner{flex-wrap:wrap}
-        .kinopolka-hero__subtitle{max-width:30rem}
-        .kinopolka-hero__stats{width:100%;margin-left:0;margin-top:1rem}
-        .kinopolka-stat--count{flex:1 1 auto}
+      @media(max-width:1180px),(max-height:700px){
+        .kinopolka-screen{padding-top:.55rem}
+        .kinopolka-hero{margin:0 2.2vw;border-radius:.95rem}
+        .kinopolka-hero__inner{padding:.55rem .9rem .4rem}
+        .kinopolka-hero__logo{width:2.65rem;height:2.65rem;border-radius:.8rem}
+        .kinopolka-hero__logo svg{width:1.6rem;height:1.6rem}
+        .kinopolka-hero__copy{padding-left:.7rem}
+        .kinopolka-hero__eyebrow{font-size:.5rem;letter-spacing:.14em}
+        .kinopolka-hero__title{margin-top:.24rem;font-size:1.32rem}
+        .kinopolka-hero__subtitle{display:none}
+        .kinopolka-hero__stats{margin-left:.7rem}
+        .kinopolka-stat{min-height:2.5rem;padding:.25rem .55rem;margin-left:.35rem;border-radius:.7rem}
+        .kinopolka-stat--count{padding:.25rem .55rem .25rem .5rem}
+        .kinopolka-stat__value{font-size:1.32rem;margin-right:.42rem}
+        .kinopolka-stat__label{font-size:.6rem}
+        .kinopolka-stat__sub{margin-top:.14rem;font-size:.5rem}
+        .kinopolka-stat__kicker{font-size:.46rem;letter-spacing:.1em;margin-bottom:.2rem}
+        .kinopolka-stat__text{font-size:.62rem;max-width:7rem}
+        .kinopolka-hero__foot{min-height:1rem;padding:.06rem .9rem .28rem;font-size:.56rem}
+        .kinopolka-hero__dot{width:.3rem;height:.3rem;margin-right:.35rem}
+        .kinopolka-notice{margin:.5rem 2.2vw 0;padding:.45rem .7rem;font-size:.64rem;border-radius:.7rem}
+        .kinopolka-notice__icon{width:.9rem;height:.9rem;font-size:.54rem;margin-right:.45rem;margin-top:0}
+        .kinopolka__content{margin-top:.4rem}
+        .kinopolka__content:before{height:.6rem}
+        .kinopolka__content .scroll__body{padding:.1rem 2.2vw 1.6rem}
+        .kinopolka-section+.kinopolka-section{margin-top:1.1rem}
+        .kinopolka-section__head{margin-bottom:.5rem}
+        .kinopolka-section__mark{width:.22rem;height:1.05rem}
+        .kinopolka-section__title{margin-left:.5rem;font-size:1.05rem}
+        .kinopolka-section__count{margin-left:.45rem;padding:.16rem .42rem;font-size:.55rem}
+        .kinopolka-section__line{margin-left:.6rem}
+        .kinopolka-section__grid{gap:.95rem .55rem}
+        .kinopolka-card__poster{border-radius:.62rem}
+        .kinopolka-card__placeholder svg{width:1.5rem;height:1.5rem}
+        .kinopolka-card__rating,.kinopolka-card__type{top:.4rem;height:1.42rem;padding:0 .44rem;border-radius:.44rem}
+        .kinopolka-card__rating{left:.4rem}
+        .kinopolka-card__type{right:.4rem}
+        .kinopolka-card__rating-label{font-size:.5rem;margin-right:.2rem}
+        .kinopolka-card__rating-value{font-size:.76rem}
+        .kinopolka-card__type{font-size:.56rem;letter-spacing:.05em}
+        .kinopolka-card__genres{left:.4rem;right:.4rem;bottom:.4rem}
+        .kinopolka-card__genre{height:1.12rem;line-height:1.08rem;padding:0 .42rem;margin-right:.22rem;font-size:.5rem;max-width:6.5rem}
+        .kinopolka-card__body{padding-top:.35rem}
+        .kinopolka-card__title{font-size:.7rem;min-height:2.54em}
+        .kinopolka-card__meta{margin-top:.16rem;font-size:.54rem}
+        .kinopolka-card.focus .kinopolka-card__poster,.kinopolka-card:hover .kinopolka-card__poster{box-shadow:0 0 0 .1rem rgba(255,209,138,.6),0 0 0 .24rem rgba(167,139,255,.26),0 .8rem 1.6rem rgba(0,0,0,.55)}
+        .kinopolka-empty{padding:2rem 1.4rem;margin-top:1rem}
+        .kinopolka-empty__icon{width:3.2rem;height:3.2rem;border-radius:1rem}
+        .kinopolka-empty__title{font-size:1.05rem}
+        .kinopolka-empty__text{font-size:.74rem}
       }
       @media(max-width:760px){
-        .kinopolka-screen{padding-top:.9rem}
-        .kinopolka-hero{margin:0 1rem;border-radius:1.1rem}
-        .kinopolka-hero__inner{padding:1rem 1rem .8rem}
-        .kinopolka-hero__logo{width:3.2rem;height:3.2rem;border-radius:.95rem}
-        .kinopolka-hero__logo svg{width:1.85rem;height:1.85rem}
-        .kinopolka-hero__copy{padding-left:.8rem}
-        .kinopolka-hero__title{font-size:1.6rem}
-        .kinopolka-hero__eyebrow{font-size:.58rem;letter-spacing:.18em}
-        .kinopolka-hero__subtitle{font-size:.76rem}
-        .kinopolka-hero__stats{flex-wrap:wrap}
-        .kinopolka-stat{min-height:3.4rem;padding:.45rem .8rem;margin-left:.45rem;margin-top:.45rem}
-        .kinopolka-stat--count{flex:1 1 100%;margin-left:0}
-        .kinopolka-stat__value{font-size:1.65rem}
-        .kinopolka-hero__foot{padding:.3rem 1rem .55rem;font-size:.69rem}
-        .kinopolka-notice{margin:.7rem 1rem 0}
-        .kinopolka__content .scroll__body{padding:.25rem 1rem 2rem}
-        .kinopolka-section__title{font-size:1.2rem}
-        .kinopolka-section__grid{gap:1.1rem .55rem}
-        .kinopolka-card__title{font-size:.76rem;min-height:2.56em}
-        .kinopolka-card__meta{font-size:.6rem}
-        .kinopolka-card__rating{font-size:.56rem;padding:.22rem .32rem;top:.32rem;left:.32rem}
-        .kinopolka-card__type{font-size:.5rem;padding:.2rem .3rem;top:.32rem;right:.32rem}
+        .kinopolka-hero__eyebrow{max-width:12rem}
+        .kinopolka-stat--filter{display:none}
       }
       @media(prefers-reduced-motion:reduce){
-        .kinopolka-hero,.kinopolka-hero__dot,.kinopolka-hero__progress:after{animation:none!important}
+        .kinopolka-hero,.kinopolka-hero__dot,.kinopolka-hero__progress:after,.kinopolka-backdrop__beam,.kinopolka-backdrop__dust{animation:none!important}
         .kinopolka-card,.kinopolka-card__poster,.kinopolka-card__img{transition:none!important}
       }
     `;
@@ -1142,6 +1290,7 @@
     const api = this;
     const html = $(
       '<div class="kinopolka-screen">' +
+        buildBackdrop() +
         '<header class="kinopolka-hero">' +
           '<div class="kinopolka-hero__aurora" aria-hidden="true"></div>' +
           '<div class="kinopolka-hero__grid" aria-hidden="true"></div>' +
@@ -1431,15 +1580,34 @@
       if (rating > 0) {
         const badge = document.createElement('span');
         badge.className = 'kinopolka-card__rating' + (rating >= 7 ? ' is-high' : rating < 5.5 ? ' is-low' : '');
-        badge.textContent = t('rating_prefix') + ' ' + rating.toFixed(1);
+        const ratingLabel = document.createElement('span');
+        ratingLabel.className = 'kinopolka-card__rating-label';
+        ratingLabel.textContent = t('rating_prefix');
+        const ratingValue = document.createElement('span');
+        ratingValue.className = 'kinopolka-card__rating-value';
+        ratingValue.textContent = rating.toFixed(1);
+        badge.appendChild(ratingLabel);
+        badge.appendChild(ratingValue);
         poster.appendChild(badge);
       }
 
-      if (item.mediaType === 'tv') {
-        const typeBadge = document.createElement('span');
-        typeBadge.className = 'kinopolka-card__type';
-        typeBadge.textContent = t('badge_series');
-        poster.appendChild(typeBadge);
+      const isTv = item.mediaType === 'tv';
+      const typeBadge = document.createElement('span');
+      typeBadge.className = 'kinopolka-card__type ' + (isTv ? 'kinopolka-card__type--tv' : 'kinopolka-card__type--movie');
+      typeBadge.textContent = isTv ? t('badge_series') : t('badge_movie');
+      poster.appendChild(typeBadge);
+
+      const genres = localizedGenres(item.genres).slice(0, 2);
+      if (genres.length) {
+        const genresNode = document.createElement('div');
+        genresNode.className = 'kinopolka-card__genres';
+        genres.forEach((genre) => {
+          const chip = document.createElement('span');
+          chip.className = 'kinopolka-card__genre';
+          chip.textContent = genre;
+          genresNode.appendChild(chip);
+        });
+        poster.appendChild(genresNode);
       }
 
       const body = document.createElement('div');
@@ -1452,8 +1620,6 @@
       metaNode.className = 'kinopolka-card__meta';
       const metaParts = [];
       if (item.year) metaParts.push(String(item.year));
-      const genres = localizedGenres(item.genres).slice(0, 2);
-      if (genres.length) metaParts.push(genres.join(', '));
       metaNode.textContent = metaParts.join(' · ') || folderTitle(item.folder || 'planned');
       body.appendChild(titleNode);
       body.appendChild(metaNode);
@@ -1466,10 +1632,13 @@
         lastFocusedId = id;
         lastFocusedSection = sectionState.id;
         ensureSectionBatch(sectionState, index);
-        if (scroll) scroll.update(card, true);
+        ensureCardVisible(card);
       });
       card.addEventListener('hover:enter', () => {
         if (!destroyed) openFullCard(item);
+      });
+      card.addEventListener('hover:long', () => {
+        if (!destroyed && !building) showFavoritePicker(item, null);
       });
 
       return card;
@@ -1538,6 +1707,37 @@
       return null;
     }
 
+    // Scrolls only when the focused card is out of view, keeping section headings visible when possible.
+    function ensureCardVisible(card) {
+      if (!scroll || !card) return;
+      const root = scroll.render(true);
+      const view = root.getBoundingClientRect();
+      const rect = card.getBoundingClientRect();
+      if (!view.height) return;
+      const pad = 8;
+      let delta = 0;
+      if (rect.bottom > view.bottom - pad) {
+        delta = rect.bottom - (view.bottom - pad);
+      } else if (rect.top < view.top + pad) {
+        delta = rect.top - (view.top + pad);
+        const parent = card.parentNode;
+        if (parent && parent.children) {
+          let position = -1;
+          for (let i = 0; i < parent.children.length; i++) {
+            if (parent.children[i] === card) { position = i; break; }
+          }
+          if (position >= 0 && position < 5) {
+            const section = parent.parentNode;
+            const head = section && section.querySelector ? section.querySelector('.kinopolka-section__head') : null;
+            if (head) delta = head.getBoundingClientRect().top - (view.top + pad);
+          }
+        }
+      }
+      if (Math.abs(delta) > 1) {
+        try { scroll.wheel(delta); } catch {}
+      }
+    }
+
     function buildContent(force, options) {
       if (!scroll || destroyed) return;
       options = options || {};
@@ -1557,12 +1757,14 @@
       }
 
       let preserveTarget = null;
+      let preserveExact = false;
       if (preserveId) {
         for (let i = 0; i < state.list.length; i++) {
           const section = state.list[i];
           const index = section.items.findIndex((item) => String(item.id) === String(preserveId));
           if (index >= 0) {
             preserveTarget = { sectionId: section.id, index, item: section.items[index] };
+            preserveExact = true;
             break;
           }
         }
@@ -1572,6 +1774,7 @@
         if (fallback && fallback.items.length) preserveTarget = { sectionId: fallback.id, index: 0, item: fallback.items[0] };
       }
 
+      const previousScroll = scroll.position();
       building = true;
       scroll.clear();
       scroll.reset();
@@ -1631,7 +1834,14 @@
         lastFocusedId = targetEl.getAttribute('data-id');
         lastFocusedSection = targetEl.getAttribute('data-section');
         if (document.body && document.body.contains(html[0])) {
-          scroll.immediate(targetEl, true);
+          if (preserveExact) {
+            try {
+              if (previousScroll) scroll.shift(-previousScroll);
+            } catch {}
+          } else {
+            scroll.reset();
+          }
+          ensureCardVisible(targetEl);
           if (isContentActive()) {
             try {
               Lampa.Controller.collectionSet(scroll.render(true));
@@ -1931,7 +2141,7 @@
       try { if (typeof settingsApi.removeParams === 'function') settingsApi.removeParams(PLUGIN_ID); } catch {}
     }
     window.kinopolka_settings_registered = true;
-    settingsApi.addComponent({ component: PLUGIN_ID, name: t('settings_component_name'), icon: ICON, before: 'plugins' });
+    settingsApi.addComponent({ component: PLUGIN_ID, name: t('settings_component_name'), icon: SETTINGS_ICON, before: 'plugins' });
     settingsApi.addParam({
       component: PLUGIN_ID,
       param: { name: 'kinopolka_profile', type: 'input', values: '', placeholder: t('settings_profile_placeholder'), default: DEFAULT_PROFILE },
