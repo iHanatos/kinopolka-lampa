@@ -10,7 +10,7 @@ Russian version: [CHANGELOG.ru.md](CHANGELOG.ru.md) · Repository: [iHanatos/kin
 - **Release year moved onto the poster** next to the KP rating badge; under the poster only the two-line title remains. Badges are pinned to the poster corners and the title keeps a fixed two-line height, so long titles no longer shift the layout.
 - Screenshots and the demo profile `kino_demo` now use a neutral selection of popular titles instead of a real user list, so no personal lists are published in the repository.
 - README (EN/RU) gained a **Your data and privacy** section: no profile is hardcoded, all settings and the cache stay in Lampa's local storage on the device, and the CORS proxy field is empty by default — `proxy/cloudflare-worker.js` is only the Worker source code, so every user deploys their own proxy and nobody's traffic passes through yours.
-- A GitHub Action now clears the jsDelivr cache after every push, and the documented install link uses the `@latest` alias, so one single link always serves the newest release instead of a stale version for hours.
+- A GitHub Action now clears the jsDelivr cache after every push (for the `@main`, `@latest` and default paths), so the single permanent `main` install link updates on its own instead of serving a stale version for hours.
 
 ## [0.4] — 2026-12-18
 

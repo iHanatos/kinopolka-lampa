@@ -68,12 +68,12 @@ In CUB open **My plugins → Add a new plugin** and fill in:
 | Field | Value |
 | --- | --- |
 | Name | `Kinopolka` |
-| URL | `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@latest/plugin.js` |
+| URL | `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/plugin.js` |
 | Profile | `Common` (all profiles) or the Lampa profile you use |
 
 Save the plugin. On Android TV, sign in to the same CUB account (**Settings → Sync**), then open **Settings → Extensions → Installed from CUB**, enable **Kinopolka** and restart Lampa.
 
-> The link above always follows the newest commit of the repository, and a GitHub Action clears the jsDelivr cache right after every push — so a new release reaches your device after you restart Lampa. If you prefer a fixed address for a specific release, use the pinned link `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.5/plugin.js`.
+> This is the single permanent install link: it follows the `main` branch, and a GitHub Action clears the jsDelivr cache right after every push, so a new release reaches your device after you restart Lampa. If you want a fixed address for a specific release, use the pinned link `https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@v0.5/plugin.js`.
 
 **Without a CUB profile:** in Lampa open **Settings → Extensions → Add plugin**, paste the same URL and confirm. Enable the plugin if it is not enabled yet and restart Lampa.
 
